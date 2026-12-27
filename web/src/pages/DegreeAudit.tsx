@@ -3,9 +3,16 @@ import { DisclaimerBanner } from '../components/DisclaimerBanner'
 import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
 import { CourseLabel } from '../components/CourseLabel'
+import { RequirementGroupsPanel } from '../components/RequirementGroupsPanel'
 import { useProfile } from '../context/ProfileContext'
-import { runDegreeAudit } from '../engine/degreeAudit'
+import { runDegreeAudit, resolveEquivalencyPathwayId } from '../engine/degreeAudit'
 import { scheduleCourses } from '../engine/scheduler'
+import {
+  formatAuditScope,
+  formatClassification,
+  formatPathwayHeadline,
+  formatScheduleTerms,
+} from '../lib/formatLabels'
 
 export function DegreeAuditPage() {
   const { activeProfile } = useProfile()
@@ -27,13 +34,13 @@ export function DegreeAuditPage() {
             pathwayRequirements: data.pathwayRequirements,
           })
           const schedule = scheduleCourses(data.courses, audit.remainingCourseIds)
+          const pathway = data.pathways.find((p) => p.id === activeProfile.pathwayId)
+          const eqPathway = resolveEquivalencyPathwayId(activeProfile.pathwayId)
+          const spec = eqPathway ? data.pathwayRequirements.pathways[eqPathway] : undefined
 
           return (
             <>
-              <PageHeader
-                title="Degree Audit"
-                description={audit.unofficialNotice}
-              />
+              <PageHeader title="Degree Audit" description={audit.unofficialNotice} />
               <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
                 {audit.auditScopeNotice}
               </p>
@@ -42,26 +49,38 @@ export function DegreeAuditPage() {
                   <p className="text-2xl font-semibold">{audit.totalCreditsCompleted}</p>
                   <p className="text-sm text-zinc-500">credits completed (catalog rows)</p>
                   <p className="mt-3 text-sm">
-                    Mapped pathway courses remaining: {audit.remainingCourseIds.length} (
+                    Scheduled pathway courses still needed: {audit.remainingCourseIds.length} (
                     {audit.pathwayMappedComplete ? 'mapped groups satisfied' : 'in progress'})
                   </p>
-                  <p className="mt-1 text-xs text-zinc-500">
-                    Associate degree complete:{' '}
-                    {audit.associateDegreeComplete ? 'yes (not supported in this scope)' : 'not verified here'}
-                  </p>
+                  <p className="mt-1 text-xs text-zinc-500">Scope: {formatAuditScope(audit.auditScope)}</p>
                 </Card>
-                <Card title="Equivalency map">
-                  <p className="text-sm font-mono">{audit.equivalencyPathwayId ?? 'No course map linked to this pathway id'}</p>
+                <Card title="Pathway">
+                  {pathway ? (
+                    <p className="text-sm font-medium leading-snug">
+                      {formatPathwayHeadline(pathway, data.institutions)}
+                    </p>
+                  ) : (
+                    <p className="text-sm text-zinc-500">No pathway selected on this profile.</p>
+                  )}
                 </Card>
                 <Card title="Suggested schedule (remaining)">
                   {schedule.feasible ? (
-                    <p className="text-sm">{schedule.terms.length} terms @ max 15 credits</p>
+                    <p className="text-sm">{formatScheduleTerms(schedule.terms.length)}</p>
                   ) : (
                     <p className="text-sm text-amber-700">{schedule.message}</p>
                   )}
                 </Card>
               </div>
-              <Card title="Transfer credit rows" className="mt-4">
+              {spec ? (
+                <Card title="Pathway requirements" className="mt-4">
+                  <RequirementGroupsPanel
+                    spec={spec}
+                    courses={data.courses}
+                    completedCourseIds={new Set(activeProfile.completedCourseIds)}
+                  />
+                </Card>
+              ) : null}
+              <Card title="Equivalency reference (transfer map)" className="mt-4">
                 {audit.transferCreditRows.length === 0 ? (
                   <p className="text-sm">No equivalency rows for this pathway selection.</p>
                 ) : (
@@ -69,24 +88,44 @@ export function DegreeAuditPage() {
                     <thead>
                       <tr className="border-b border-zinc-200 dark:border-zinc-700">
                         <th className="py-2 text-left">BHCC</th>
-                        <th>Status</th>
+                        <th>Map status</th>
                         <th>Destination</th>
                         <th>Classification</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {audit.transferCreditRows.map((row) => (
-                        <tr key={row.sourceCourseId} className="border-b border-zinc-100 dark:border-zinc-800">
-                          <td className="py-2">
-                            <CourseLabel courses={data.courses} courseId={row.sourceCourseId} />
-                          </td>
-                          <td>{row.completed ? 'Completed' : 'Remaining'}</td>
-                          <td>
-                            {row.destinationCourseCode} ({row.destinationCreditsAwarded} cr)
-                          </td>
-                          <td className="text-xs">{row.classification}</td>
-                        </tr>
-                      ))}
+                      {audit.transferCreditRows.map((row) => {
+                        const inRemaining = audit.remainingCourseIds.includes(row.sourceCourseId)
+                        const orAlt =
+                          spec &&
+                          !inRemaining &&
+                          !row.completed &&
+                          spec.requirement_groups.some(
+                            (g) =>
+                              g.one_of?.includes(row.sourceCourseId) &&
+                              g.one_of.some((id) => activeProfile.completedCourseIds.includes(id)),
+                          )
+                        return (
+                          <tr key={row.sourceCourseId} className="border-b border-zinc-100 dark:border-zinc-800">
+                            <td className="py-2">
+                              <CourseLabel courses={data.courses} courseId={row.sourceCourseId} />
+                            </td>
+                            <td>
+                              {row.completed
+                                ? 'Completed'
+                                : orAlt
+                                  ? 'OR alternative (not needed)'
+                                  : inRemaining
+                                    ? 'Still needed'
+                                    : 'On map'}
+                            </td>
+                            <td>
+                              {row.destinationCourseCode} ({row.destinationCreditsAwarded} cr)
+                            </td>
+                            <td className="text-xs">{formatClassification(row.classification)}</td>
+                          </tr>
+                        )
+                      })}
                     </tbody>
                   </table>
                 )}

@@ -4,7 +4,8 @@ import { Card } from '../components/Card'
 import { useProfile } from '../context/ProfileContext'
 import { filterEquivalencies } from '../engine/equivalencies'
 import { PATHWAY_EQ_ALIAS } from '../engine/degreeAudit'
-import { CourseLabel } from '../components/CourseLabel'
+import { RequirementGroupsPanel } from '../components/RequirementGroupsPanel'
+import { formatPathwayHeadline } from '../lib/formatLabels'
 
 export function PathwayBuilder() {
   const { activeProfile, upsertProfile } = useProfile()
@@ -33,9 +34,9 @@ export function PathwayBuilder() {
               const dest = data.institutions.find((i) => i.id === pw.destination_institution_id)
               return (
                 <Card key={pw.id}>
-                  <h3 className="text-base font-semibold">{pw.name}</h3>
+                  <h3 className="text-base font-semibold">{formatPathwayHeadline(pw, data.institutions)}</h3>
                   <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                    {pw.origin_program} → {pw.destination_program}
+                    {pw.origin_program} · {pw.type.replace(/_/g, ' ')}
                   </p>
                   <p className="mt-2 text-xs text-zinc-500">
                     Type: {pw.type}
@@ -73,19 +74,18 @@ export function PathwayBuilder() {
                       </button>
                     ) : null}
                   </div>
-                  {eqId ? (
+                  {eqId && data.pathwayRequirements.pathways[eqId] ? (
                     <div className="mt-3 border-t border-zinc-100 pt-3 dark:border-zinc-800">
-                      <p className="text-xs font-medium uppercase text-zinc-500">Mapped BHCC courses</p>
-                      <ul className="mt-1 text-sm">
-                        {filterEquivalencies(data.equivalencies, { pathwayId: eqId })
-                          .map((r) => r.source_course_id)
-                          .filter((id, i, arr) => arr.indexOf(id) === i)
-                          .map((id) => (
-                            <li key={id}>
-                              <CourseLabel courses={data.courses} courseId={id} />
-                            </li>
-                          ))}
-                      </ul>
+                      <p className="mb-2 text-xs font-medium uppercase text-zinc-500">Requirement groups (OR groups shown once)</p>
+                      <RequirementGroupsPanel
+                        spec={data.pathwayRequirements.pathways[eqId]}
+                        courses={data.courses}
+                        completedCourseIds={
+                          activeProfile?.pathwayId === pw.id
+                            ? new Set(activeProfile.completedCourseIds)
+                            : new Set()
+                        }
+                      />
                     </div>
                   ) : null}
                   {dest ? (

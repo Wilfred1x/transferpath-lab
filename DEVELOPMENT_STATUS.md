@@ -1,4 +1,4 @@
-# Development Status — v1.0.1
+# Development Status — v1.0.2
 
 **Author:** Wilfred Assolloh, Bunker Hill Community College (`wilfred.assolloh@bhcc.edu`)
 
@@ -8,17 +8,18 @@
 
 | Tag | Focus |
 | --- | --- |
+| `v1.0.2` | UI/UX polish — prerequisite subgraph filters, OR requirement cards, grouped nav, tuition display, poster `.md` |
 | `v1.0.1` | Institutional data accuracy audit — OR requirements, BA economics, 330-course BHCC catalog, partial audit scope, CI literature fix |
 | `v1.0.0` | Milestones M1–M6 complete |
 
-## Verification (2026-12-27, v1.0.1)
+## Verification (2026-12-27, v1.0.2)
 
 | Check | Result |
 | --- | --- |
 | `ruff check` | pass |
 | `pytest` | **21 passed** |
 | `npm run typecheck` | pass |
-| `vitest run` | **12 passed** |
+| `vitest run` | **16 passed** |
 | `npm run build` | pass |
 | `scripts/validate_data.py` | valid |
 | `scripts/verify_literature.py` | 18 verified DOIs, 0 errors |

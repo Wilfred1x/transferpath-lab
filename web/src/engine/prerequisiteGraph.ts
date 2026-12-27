@@ -86,14 +86,64 @@ export interface CytoscapeElement {
   classes?: string
 }
 
-export function toCytoscapeElements(courses: Course[], highlightIds?: Set<string>): CytoscapeElement[] {
+export function subjectPrefix(code: string): string {
+  const m = code.match(/^([A-Z]{2,4})/)
+  return m ? m[1]! : code.slice(0, 3)
+}
+
+/** Course ids in seeds plus all prerequisite ancestors in the subgraph. */
+export function subgraphWithPrerequisites(courses: Course[], seedIds: Iterable<string>): Course[] {
+  const coursesMap = Object.fromEntries(courses.map((c) => [c.id, c]))
+  const adj = buildAdjacency(courses)
+  const include = new Set<string>()
+  const stack = [...seedIds]
+  while (stack.length) {
+    const cid = stack.pop()!
+    if (include.has(cid) || !coursesMap[cid]) continue
+    include.add(cid)
+    for (const dep of adj.get(cid) ?? []) stack.push(dep)
+  }
+  return courses.filter((c) => include.has(c.id))
+}
+
+export type NodeStatusClass = 'status-completed' | 'status-remaining' | 'status-inprogress' | 'status-bottleneck'
+
+export function bottleneckCourseIds(courses: Course[]): Set<string> {
+  const adj = buildAdjacency(courses)
+  const dependents = new Map<string, number>()
+  for (const c of courses) dependents.set(c.id, 0)
+  for (const [, deps] of adj) {
+    for (const dep of deps) {
+      dependents.set(dep, (dependents.get(dep) ?? 0) + 1)
+    }
+  }
+  const out = new Set<string>()
+  for (const [id, count] of dependents) {
+    if (count >= 2) out.add(id)
+  }
+  return out
+}
+
+export function toCytoscapeElements(
+  courses: Course[],
+  opts?: {
+    highlightIds?: Set<string>
+    statusById?: Map<string, NodeStatusClass>
+    focusId?: string | null
+  },
+): CytoscapeElement[] {
   const adj = buildAdjacency(courses)
   const elements: CytoscapeElement[] = []
   for (const c of courses) {
-    const highlighted = highlightIds?.has(c.id)
+    const classes: string[] = []
+    if (opts?.highlightIds?.has(c.id) || opts?.focusId === c.id) classes.push('highlight')
+    const st = opts?.statusById?.get(c.id)
+    if (st) classes.push(st)
+    const title =
+      c.title.length > 28 ? `${c.title.slice(0, 26)}…` : c.title
     elements.push({
-      data: { id: c.id, label: `${c.code}\n${c.title}` },
-      classes: highlighted ? 'highlight' : undefined,
+      data: { id: c.id, label: `${c.code}\n${title}` },
+      classes: classes.length ? classes.join(' ') : undefined,
     })
   }
   for (const [cid, deps] of adj) {

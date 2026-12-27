@@ -154,6 +154,16 @@ def main() -> int:
         digest = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
         manifest.append({"file": pdf_path.name, "sha256": digest, "pages": "see pdftotext"})
 
+    poster_body = md_header("Academic Research Poster") + (
+        "## Poster summary\n\n"
+        "One-page poster overview of **TransferPath Lab**: unofficial Massachusetts transfer decision support, "
+        "provenance-tagged institutional data, prerequisite graphs, pathway audits with OR-requirement groups, "
+        "economic projections from verified tuition only, and reproducible scheduling benchmarks.\n\n"
+        f"Latest synthetic benchmark scenarios in bundle: **{scenario_n}**.\n"
+    )
+    write_markdown("academic_research_poster", poster_body)
+    (OUT_WEB / "academic_research_poster.md").write_text((OUT_MD / "academic_research_poster.md").read_text())
+
     poster = poster_pdf()
     manifest.append(
         {

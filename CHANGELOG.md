@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.2] - 2026-12-27
+
+### UI & UX polish (browser audit)
+- Prerequisite Explorer: pathway/department/course-focus subgraphs (no 330-node canvas), zoom controls, status legend.
+- Degree Audit & Pathway Builder: visual `ONE_OF` requirement cards; human-readable pathway titles and classification labels.
+- Publications: `academic_research_poster.md` generated alongside PDF.
+- Navigation: grouped five-column menu (Plan, Transfer, Tools, Research, About) with profile pill — no horizontal clip.
+- Economic Simulator: verified annual vs per-credit tuition display, explicit partial-data warnings, improved chart.
+
 ## [1.0.1] - 2026-12-27
 
 ### Institutional accuracy remediation

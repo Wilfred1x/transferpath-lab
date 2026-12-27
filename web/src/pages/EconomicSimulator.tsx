@@ -1,9 +1,14 @@
 import { useState } from 'react'
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { DataGate } from '../components/DataGate'
 import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
 import { projectTransferCosts } from '../engine/economicModel'
+
+function formatUsd(n: number | null | undefined): string {
+  if (n == null) return 'Not in dataset'
+  return `$${n.toLocaleString(undefined, { maximumFractionDigits: 0 })}`
+}
 
 export function EconomicSimulator() {
   const [ccTerms, setCcTerms] = useState(4)
@@ -14,6 +19,7 @@ export function EconomicSimulator() {
   return (
     <DataGate>
       {(data) => {
+        const uni = data.institutions.find((i) => i.id === uniId)
         const projection = projectTransferCosts(data.institutions, {
           communityCollegeId: 'bhcc',
           universityId: uniId,
@@ -22,18 +28,31 @@ export function EconomicSimulator() {
           universityYears: uniYears,
         })
         const chartData = [
-          { name: 'BHCC (est.)', amount: projection.ccCostUsd ?? 0 },
-          { name: 'University (est.)', amount: projection.uniCostUsd ?? 0 },
+          {
+            name: 'BHCC (direct)',
+            amount: projection.ccCostUsd ?? 0,
+            fill: '#0f766e',
+          },
+          {
+            name: 'University',
+            amount: projection.uniCostUsd ?? 0,
+            fill: '#4f46e5',
+          },
         ].filter((d) => d.amount > 0)
 
         return (
           <>
             <PageHeader
               title="Economic Simulator"
-              description={projection.disclaimer || 'Tuition projection using institutions.json per-credit fields.'}
+              description={projection.disclaimer}
             />
+            {projection.uniTuitionWarning ? (
+              <p className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
+                {projection.uniTuitionWarning}
+              </p>
+            ) : null}
             <div className="grid gap-4 lg:grid-cols-2">
-              <Card title="Inputs">
+              <Card title="Inputs (your planning assumptions)">
                 <label className="block text-sm">
                   CC terms at BHCC
                   <input
@@ -45,7 +64,7 @@ export function EconomicSimulator() {
                   />
                 </label>
                 <label className="mt-3 block text-sm">
-                  Credits per CC term
+                  Credits per CC term (assumption)
                   <input
                     type="number"
                     min={1}
@@ -55,7 +74,7 @@ export function EconomicSimulator() {
                   />
                 </label>
                 <label className="mt-3 block text-sm">
-                  Years at university (after transfer)
+                  Years at university after transfer (assumption)
                   <input
                     type="number"
                     min={0}
@@ -82,41 +101,80 @@ export function EconomicSimulator() {
                   </select>
                 </label>
               </Card>
-              <Card title="Projection">
+              <Card title="Verified tuition basis">
                 {projection.error ? (
                   <p className="text-sm text-red-700">{projection.error}</p>
                 ) : (
-                  <dl className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <dt>BHCC per credit</dt>
-                      <dd>{projection.ccPerCreditUsd != null ? `$${projection.ccPerCreditUsd}` : 'n/a'}</dd>
+                  <dl className="space-y-3 text-sm">
+                    <div>
+                      <dt className="font-medium text-teal-800 dark:text-teal-300">BHCC direct cost (per credit)</dt>
+                      <dd className="mt-1 text-zinc-700 dark:text-zinc-300">
+                        {projection.ccPerCreditUsd != null
+                          ? `${formatUsd(projection.ccPerCreditUsd)} per credit`
+                          : 'Not in dataset'}
+                        {projection.ccTuitionLabel ? (
+                          <span className="block text-xs text-zinc-500">{projection.ccTuitionLabel}</span>
+                        ) : null}
+                      </dd>
+                      <dd className="text-xs text-zinc-500">
+                        {projection.ccCredits} credits × rate → {formatUsd(projection.ccCostUsd)}
+                      </dd>
                     </div>
-                    <div className="flex justify-between">
-                      <dt>University per credit</dt>
-                      <dd>{projection.uniPerCreditUsd != null ? `$${projection.uniPerCreditUsd}` : 'n/a'}</dd>
+                    <div className="border-t border-zinc-200 pt-3 dark:border-zinc-700">
+                      <dt className="font-medium text-indigo-800 dark:text-indigo-300">
+                        {uni?.name ?? 'University'} tuition
+                      </dt>
+                      {projection.uniPricingMethod === 'per_credit' ? (
+                        <>
+                          <dd className="mt-1">
+                            {formatUsd(projection.uniPerCreditUsd)} per credit (verified)
+                          </dd>
+                          <dd className="text-xs text-zinc-500">{projection.uniTuitionLabel}</dd>
+                          <dd className="text-xs text-zinc-500">
+                            {projection.uniCredits} credits × rate → {formatUsd(projection.uniCostUsd)}
+                          </dd>
+                        </>
+                      ) : projection.uniPricingMethod === 'annual' && projection.uniAnnualTuition ? (
+                        <>
+                          <dd className="mt-1">
+                            {formatUsd(projection.uniAnnualTuition.amountUsd)} per academic year (verified)
+                          </dd>
+                          <dd className="text-xs text-zinc-500">{projection.uniTuitionLabel}</dd>
+                          <dd className="text-xs text-zinc-500">
+                            {uniYears} year{uniYears === 1 ? '' : 's'} × annual → {formatUsd(projection.uniCostUsd)}
+                          </dd>
+                        </>
+                      ) : (
+                        <dd className="mt-1 text-zinc-600">No verified per-credit or annual row for this institution.</dd>
+                      )}
                     </div>
                     <div className="flex justify-between border-t border-zinc-200 pt-2 font-semibold dark:border-zinc-700">
-                      <dt>Total (where rates known)</dt>
+                      <dt>Total (known components only)</dt>
                       <dd>
-                        {projection.totalCostUsd != null ? `$${projection.totalCostUsd.toLocaleString()}` : 'Incomplete data'}
+                        {projection.totalCostUsd != null
+                          ? formatUsd(projection.totalCostUsd)
+                          : 'Incomplete — add verified tuition or adjust assumptions'}
                       </dd>
                     </div>
                   </dl>
                 )}
                 {chartData.length > 0 ? (
-                  <div className="mt-4 h-48">
+                  <div className="mt-4 h-52">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={chartData}>
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                        <YAxis tick={{ fontSize: 11 }} />
-                        <Tooltip formatter={(v) => `$${Number(v).toLocaleString()}`} />
-                        <Bar dataKey="amount" fill="#0f766e" />
+                        <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `$${v / 1000}k`} />
+                        <Tooltip formatter={(v) => formatUsd(Number(v))} />
+                        <Legend />
+                        <Bar dataKey="amount" name="Estimated tuition" />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
                 ) : (
-                  <p className="mt-4 text-sm text-zinc-500">Chart requires at least one known per-credit rate.</p>
+                  <p className="mt-4 text-sm text-zinc-500">
+                    Chart appears when at least one verified BHCC or university tuition component is available.
+                  </p>
                 )}
               </Card>
             </div>
