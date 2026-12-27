@@ -1,0 +1,119 @@
+{
+  "label": "Synthetic benchmark scenarios (fictional — not real students)",
+  "seed": 20261227,
+  "archetypes": [
+    {
+      "id": "syn-zero-credits",
+      "archetype": "zero_credits",
+      "completed_course_ids": [],
+      "course_pool_filter": "MAT",
+      "max_terms": 8,
+      "max_credits_per_term": 12,
+      "expected_feasible": true
+    },
+    {
+      "id": "syn-partial-degree",
+      "archetype": "partial_degree",
+      "completed_course_ids": ["bhcc:MAT281", "bhcc:ECO201"],
+      "course_pool_filter": "ALL",
+      "max_terms": 10,
+      "max_credits_per_term": 15,
+      "expected_feasible": true
+    },
+    {
+      "id": "syn-developmental-math",
+      "archetype": "developmental_math",
+      "completed_course_ids": [],
+      "course_pool_filter": "MAT",
+      "max_terms": 6,
+      "max_credits_per_term": 9,
+      "expected_feasible": true
+    },
+    {
+      "id": "syn-full-time",
+      "archetype": "full_time",
+      "completed_course_ids": [],
+      "course_pool_filter": "ALL",
+      "max_terms": 6,
+      "max_credits_per_term": 15,
+      "expected_feasible": true
+    },
+    {
+      "id": "syn-part-time",
+      "archetype": "part_time",
+      "completed_course_ids": [],
+      "course_pool_filter": "ALL",
+      "max_terms": 12,
+      "max_credits_per_term": 6,
+      "expected_feasible": true
+    },
+    {
+      "id": "syn-employment-constraints",
+      "archetype": "employment_constraints",
+      "completed_course_ids": ["bhcc:MAT281"],
+      "course_pool_filter": "MAT",
+      "max_terms": 10,
+      "max_credits_per_term": 9,
+      "expected_feasible": true
+    },
+    {
+      "id": "syn-major-change",
+      "archetype": "major_change",
+      "completed_course_ids": ["bhcc:ECO201", "bhcc:ECO202"],
+      "course_pool_filter": "MAT",
+      "max_terms": 8,
+      "max_credits_per_term": 12,
+      "expected_feasible": true
+    },
+    {
+      "id": "syn-university-comparison",
+      "archetype": "university_comparison",
+      "completed_course_ids": ["bhcc:MAT281", "bhcc:MAT282"],
+      "pathway_id": "map-bhcc-math-concentration-umb",
+      "expected_feasible": true
+    },
+    {
+      "id": "syn-unknown-equivalencies",
+      "archetype": "unknown_equivalencies",
+      "completed_course_ids": ["bhcc:COM101"],
+      "destination_institution_id": "mit",
+      "expected_feasible": true
+    },
+    {
+      "id": "syn-repeated-courses",
+      "archetype": "repeated_courses",
+      "completed_course_ids": ["bhcc:MAT281", "bhcc:MAT281"],
+      "course_pool_filter": "MAT",
+      "max_terms": 6,
+      "max_credits_per_term": 12,
+      "expected_feasible": true
+    },
+    {
+      "id": "syn-alternative-prereqs",
+      "archetype": "alternative_prerequisites",
+      "completed_course_ids": [],
+      "course_pool_filter": "MAT",
+      "max_terms": 8,
+      "max_credits_per_term": 12,
+      "expected_feasible": true
+    },
+    {
+      "id": "syn-concurrent-requirements",
+      "archetype": "concurrent_requirements",
+      "completed_course_ids": ["bhcc:CHM201"],
+      "course_pool_filter": "CHM",
+      "max_terms": 4,
+      "max_credits_per_term": 8,
+      "expected_feasible": true
+    },
+    {
+      "id": "syn-infeasible-plan",
+      "archetype": "intentionally_infeasible",
+      "completed_course_ids": [],
+      "course_pool_filter": "ALL",
+      "max_terms": 1,
+      "max_credits_per_term": 3,
+      "expected_feasible": false
+    }
+  ]
+}

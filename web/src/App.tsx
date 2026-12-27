@@ -17,6 +17,8 @@ import { AdvisorReports } from './pages/AdvisorReports'
 import { DataSources } from './pages/DataSources'
 import { Privacy } from './pages/Privacy'
 import { About } from './pages/About'
+import { ResearchLab } from './pages/ResearchLab'
+import { ScenarioLab } from './pages/ScenarioLab'
 
 export default function App() {
   return (
@@ -40,6 +42,8 @@ export default function App() {
               <Route path="data-sources" element={<DataSources />} />
               <Route path="privacy" element={<Privacy />} />
               <Route path="about" element={<About />} />
+              <Route path="research-lab" element={<ResearchLab />} />
+              <Route path="scenario-lab" element={<ScenarioLab />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
           </Routes>

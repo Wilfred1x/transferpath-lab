@@ -4,22 +4,37 @@
 
 **Live demo:** https://wilfred1x.github.io/transferpath-lab/
 
-## Milestone 1 — Data & validation
+## Milestones (2026-12-27)
 
-| Item | Status |
+| Milestone | Commit (main) | Status |
+| --- | --- | --- |
+| M1 — Data & validation | `9e312d2` | Complete |
+| M2 — Engines & web app | `12a1d7c` | Complete |
+| M3 — Optimizer & benchmarks | (this commit) | Complete |
+
+## Verification (local, 2026-12-27)
+
+| Check | Result |
 | --- | --- |
-| Institutional fetch pipeline | Complete |
-| BHCC course rows from MassTransfer maps | 27 courses |
-| MassTransfer equivalency rows | 41 records |
-| Documented A2B/pathway entries | 6 pathways |
-| `pytest` data integrity | See latest CI run |
+| `ruff check` | pass |
+| `pytest` | **12 passed**, 0 failed |
+| `npm run typecheck` (web) | pass |
+| `vitest run` (web) | **5 passed**, 0 failed |
+| `npm run build` (web) | pass |
+| `scripts/benchmark_algorithms.py` | **13** synthetic scenarios |
 
-## Known data limitations (2026-12-27)
+## Institutional data coverage
 
-- `catalog.bhcc.edu` blocked automated course-catalog scraping (0-byte/202 responses).
-- UMass Lowell tuition tables are JavaScript-rendered; marked `partial`.
-- Private university course equivalencies default to `institutional_review_required`.
+| Source | Coverage |
+| --- | --- |
+| BHCC tuition (Spring 2027 table) | Verified per-credit totals |
+| MassTransfer A2B maps & linked pathways | 6 documented pathways; 41 equivalency rows |
+| BHCC courses | 27 rows from public A2B map parsing (no fabricated CSC catalog rows) |
+| UMass Boston / Amherst / Dartmouth tuition | Verified where HTML tables fetched |
+| UMass Lowell tuition | `partial` (JS-rendered official page) |
+| Private institutions (MIT, Harvard, BU, BC, Northeastern, Tufts, Brandeis) | Transfer URLs fetched; equivalencies default `institutional_review_required` |
 
-## Test counts
+## Known limitations
 
-Updated after each milestone commit (see CI artifacts).
+- `catalog.bhcc.edu` returned empty/blocked responses during acquisition (documented in `data/DATA_DICTIONARY.md`).
+- Browser optimizer is explicitly heuristic; Python path uses SciPy MILP when available in CI.

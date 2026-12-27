@@ -1,18 +1,22 @@
 # Changelog
 
-## [Unreleased]
+## [0.1.0] - 2026-12-27
 
-### Milestone 3 (pending)
+### Milestone 3 (commit pending)
 
-- Advanced MILP optimizer, Pareto analysis, synthetic benchmarks, algorithm benchmarking UI
+- SciPy MILP optimizer with honest heuristic fallback (`engine/optimizer.py`, `web/src/engine/optimizer.ts`)
+- Thirteen fictional synthetic benchmark archetypes (`data/synthetic/scenarios.json`)
+- Benchmark pipeline (`engine/benchmarking.py`, `scripts/benchmark_algorithms.py`, `research/results/*`)
+- Research Lab and Scenario Lab pages (GitHub Pages client)
 
-### Milestone 2 (pending)
+### Milestone 2 — `12a1d7c`
 
-- Python/TypeScript engine parity and full React web application
+- Python/TypeScript engine parity (prerequisite graph, audit, equivalencies, scheduler, economics)
+- Full React HashRouter application with localStorage profiles and public dataset copies
+- Vitest parity smoke + App navigation test (**5** vitest tests)
 
-## [0.1.0] - 2026-12-27 — Milestone 1
+### Milestone 1 — `9e312d2`
 
-- Repository scaffolding (`pyproject.toml`, `Makefile`, docs, CI workflow)
-- `scripts/acquire_data.py` live fetch of public BHCC, MassTransfer, UMass, and private transfer pages
-- Provenance-tagged institutional, course, equivalency, and pathway datasets
-- `engine/validation.py` and `scripts/validate_data.py`
+- Repository scaffolding, live data acquisition, validation (`scripts/acquire_data.py`)
+- Provenance-tagged institutional datasets and CI/GitHub Pages workflow
+- Pytest data integrity suite foundation (**5** tests at M1; **12** pytest after M3)

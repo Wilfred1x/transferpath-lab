@@ -18,6 +18,8 @@ const navItems: Array<{ to: string; label: string }> = [
   { to: '/data-sources', label: 'Data Sources' },
   { to: '/privacy', label: 'Privacy' },
   { to: '/about', label: 'About' },
+  { to: '/research-lab', label: 'Research Lab' },
+  { to: '/scenario-lab', label: 'Scenario Lab' },
 ]
 
 export function Layout() {
