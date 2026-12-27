@@ -1,5 +1,10 @@
 import type { Course } from '../types/data'
 import { buildAdjacency } from './prerequisiteGraph'
+import {
+  qualifyScheduledCourses,
+  scheduledCourseIdsFromTerms,
+  type FeasibilityQualification,
+} from './scheduleQualification'
 
 export interface PlanIssue {
   courseId: string
@@ -13,6 +18,9 @@ export interface PlanValidationResult {
   valid: boolean
   issues: PlanIssue[]
   totalCreditsByTerm: number[]
+  feasibilityQualification: FeasibilityQualification
+  unverifiedPrereqCourses: string[]
+  unverifiedPrereqCourseCount: number
 }
 
 export function validateSemesterPlan(
@@ -91,5 +99,7 @@ export function validateSemesterPlan(
   }
 
   const valid = !issues.some((i) => i.severity === 'error')
-  return { valid, issues, totalCreditsByTerm }
+  const scheduled = scheduledCourseIdsFromTerms(termCourseIds)
+  const q = qualifyScheduledCourses(courses, scheduled, valid)
+  return { valid, issues, totalCreditsByTerm, ...q }
 }

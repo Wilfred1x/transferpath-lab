@@ -6,6 +6,8 @@ import { useProfile } from '../context/ProfileContext'
 import { DataGate } from '../components/DataGate'
 import { formatSavedTimestamp, formatPathwayHeadline, formatAuditScope } from '../lib/formatLabels'
 import { runDegreeAudit } from '../engine/degreeAudit'
+import { scheduleCourses } from '../engine/scheduler'
+import { ScheduleFeasibilityBadge, conditionalFeasibilityNote } from '../components/ScheduleFeasibilityBadge'
 
 export function Dashboard() {
   const { dashboard, activeProfile, setActiveProfileId, deleteProfile, importJson, exportJson, resetStorage, createBlankProfile, upsertProfile } =
@@ -147,12 +149,30 @@ export function Dashboard() {
                 ? formatPathwayHeadline(pw, data.institutions)
                 : activeProfile.pathwayId ?? 'Pathway not set'
               const scopeLabel = audit ? formatAuditScope(audit.auditScope) : null
+              const sched =
+                audit && audit.remainingCourseIds.length
+                  ? scheduleCourses(data.courses, audit.remainingCourseIds)
+                  : null
               return (
                 <>
                   Pathway: {pathwayLabel}
                   {scopeLabel ? <span className="ml-1 text-xs text-amber-800 dark:text-amber-200">({scopeLabel})</span> : null}
                   <br />
                   Destination: {activeProfile.destinationInstitutionId ?? 'not set'}
+                  {sched?.feasible ? (
+                    <p className="mt-2">
+                      <ScheduleFeasibilityBadge
+                        qualification={sched.feasibilityQualification}
+                        unverifiedCount={sched.unverifiedPrereqCourseCount}
+                        compact
+                      />
+                      {sched.unverifiedPrereqCourseCount > 0 ? (
+                        <span className="mt-1 block text-xs text-amber-900 dark:text-amber-100">
+                          {conditionalFeasibilityNote(sched.unverifiedPrereqCourseCount)}
+                        </span>
+                      ) : null}
+                    </p>
+                  ) : null}
                 </>
               )
             })()}

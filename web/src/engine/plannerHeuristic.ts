@@ -2,10 +2,12 @@ import type { PlanIssue } from './planValidation'
 
 export type PlannerHeuristicMode = 'manual_drag' | 'validation_only'
 
+import { CONDITIONAL_FEASIBILITY_LABEL, type FeasibilityQualification } from './scheduleQualification'
+
 export interface PlannerHeuristicBanner {
-  state: 'empty' | 'arranging' | 'feasible' | 'blocked'
+  state: 'empty' | 'arranging' | 'feasible' | 'conditional' | 'blocked'
   mode: PlannerHeuristicMode
-  feasibility: 'unknown' | 'feasible' | 'infeasible'
+  feasibility: 'unknown' | 'feasible' | 'conditional' | 'infeasible'
   assumptions: string[]
   message: string
 }
@@ -15,6 +17,8 @@ export function buildPlannerHeuristicBanner(input: {
   scheduledCount: number
   issues: PlanIssue[]
   maxCreditsPerTerm: number
+  feasibilityQualification?: FeasibilityQualification
+  unverifiedPrereqCourseCount?: number
 }): PlannerHeuristicBanner {
   const errors = input.issues.filter((i) => i.severity === 'error')
   const assumptions = [
@@ -53,11 +57,27 @@ export function buildPlannerHeuristicBanner(input: {
     }
   }
 
+  if (
+    input.feasibilityQualification === 'conditional_on_available_data' &&
+    (input.unverifiedPrereqCourseCount ?? 0) > 0
+  ) {
+    return {
+      state: 'conditional',
+      mode: 'manual_drag',
+      feasibility: 'conditional',
+      assumptions: [
+        ...assumptions,
+        `${input.unverifiedPrereqCourseCount} planned course(s) have unverified_missing prerequisite data`,
+      ],
+      message: `${CONDITIONAL_FEASIBILITY_LABEL}: ${input.scheduledCount} course(s) pass catalog AST checks, but ${input.unverifiedPrereqCourseCount} require official BHCC prerequisite confirmation.`,
+    }
+  }
+
   return {
     state: 'feasible',
     mode: 'manual_drag',
     feasibility: 'feasible',
     assumptions,
-    message: `Manual plan covers ${input.scheduledCount} course(s); validation passed under catalog prerequisites.`,
+    message: `Manual plan covers ${input.scheduledCount} course(s); validation passed under verified or catalog AST prerequisites.`,
   }
 }

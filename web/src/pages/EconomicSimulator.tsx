@@ -14,6 +14,7 @@ export function EconomicSimulator() {
   const [ccTerms, setCcTerms] = useState(4)
   const [ccCredits, setCcCredits] = useState(12)
   const [uniYears, setUniYears] = useState(2)
+  const [uniCreditsPerTerm, setUniCreditsPerTerm] = useState(15)
   const [uniId, setUniId] = useState('umass-amherst')
 
   return (
@@ -26,6 +27,7 @@ export function EconomicSimulator() {
           ccTerms,
           ccCreditsPerTerm: ccCredits,
           universityYears: uniYears,
+          universityCreditsPerSemester: uniCreditsPerTerm,
         })
         const chartData = [
           projection.ccCostUsd != null
@@ -67,6 +69,18 @@ export function EconomicSimulator() {
                     className="mt-1 w-full rounded border border-zinc-300 px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
                     value={ccCredits}
                     onChange={(e) => setCcCredits(Math.max(1, parsePositiveInput(Number(e.target.value), ccCredits)))}
+                  />
+                </label>
+                <label className="mt-3 block text-sm">
+                  University credits per term (assumption)
+                  <input
+                    type="number"
+                    min={1}
+                    className="mt-1 w-full rounded border border-zinc-300 px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
+                    value={uniCreditsPerTerm}
+                    onChange={(e) =>
+                      setUniCreditsPerTerm(Math.max(1, parsePositiveInput(Number(e.target.value), uniCreditsPerTerm)))
+                    }
                   />
                 </label>
                 <label className="mt-3 block text-sm">
@@ -120,7 +134,23 @@ export function EconomicSimulator() {
                       <dt className="font-medium text-indigo-800 dark:text-indigo-300">
                         {uni?.name ?? 'University'} tuition
                       </dt>
-                      {projection.uniPricingMethod === 'per_credit' ? (
+                      {projection.uniBillingMethodLabel ? (
+                        <dd className="text-xs font-medium text-indigo-900 dark:text-indigo-200">
+                          Billing method: {projection.uniBillingMethodLabel}
+                        </dd>
+                      ) : null}
+                      {projection.uniPricingMethod === 'full_time_flat_band' ? (
+                        <>
+                          <dd className="mt-1">
+                            {formatUsd(projection.uniFullTimeSemesterUsd)} per full-time semester (verified)
+                          </dd>
+                          <dd className="text-xs text-zinc-500">{projection.uniTuitionLabel}</dd>
+                          <dd className="text-xs text-zinc-500">
+                            {projection.universitySemesters} full-time semesters ({projection.universityCreditsPerSemester}{' '}
+                            cr/term) → {formatUsd(projection.uniCostUsd)}
+                          </dd>
+                        </>
+                      ) : projection.uniPricingMethod === 'part_time_per_credit' ? (
                         <>
                           <dd className="mt-1">
                             {formatUsd(projection.uniPerCreditUsd)} per credit (verified)

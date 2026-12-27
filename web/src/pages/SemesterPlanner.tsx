@@ -65,6 +65,8 @@ function SemesterPlannerInner({
     scheduledCount,
     issues: validation.issues,
     maxCreditsPerTerm: maxCredits,
+    feasibilityQualification: validation.feasibilityQualification,
+    unverifiedPrereqCourseCount: validation.unverifiedPrereqCourseCount,
   })
 
   const persistTerms = (next: PlannedTerm[]) => {
@@ -95,7 +97,9 @@ function SemesterPlannerInner({
             ? 'border-red-300 bg-red-50 dark:border-red-900 dark:bg-red-950/40'
             : banner.state === 'feasible'
               ? 'border-teal-300 bg-teal-50 dark:border-teal-900 dark:bg-teal-950/40'
-              : 'border-zinc-300 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900'
+              : banner.state === 'conditional'
+                ? 'border-amber-300 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/40'
+                : 'border-zinc-300 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900'
         }`}
         role="status"
       >

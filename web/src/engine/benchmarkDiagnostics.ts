@@ -35,3 +35,46 @@ export function sentinelExplanation(row: BenchmarkRow, catalogCourseCount?: numb
 export function rowsForComparison(rows: BenchmarkRow[]): BenchmarkRow[] {
   return rows.filter((r) => !isTermSentinel(r))
 }
+
+/** Valid feasible runs only — excludes infeasible, incomplete_cutoff, and horizon sentinels. */
+export function rowsForComparativeChart(rows: BenchmarkRow[]): BenchmarkRow[] {
+  return rows.filter((r) => {
+    if (isTermSentinel(r)) return false
+    const status = r.scenario_status ?? ''
+    if (status === 'infeasible' || status === 'incomplete_cutoff') return false
+    return true
+  })
+}
+
+export function scenarioStatusBadge(status: string | undefined): {
+  label: string
+  className: string
+} {
+  switch (status) {
+    case 'infeasible':
+      return {
+        label: 'infeasible',
+        className: 'bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-100',
+      }
+    case 'incomplete_cutoff':
+      return {
+        label: 'incomplete cutoff',
+        className: 'bg-amber-100 text-amber-950 dark:bg-amber-950 dark:text-amber-100',
+      }
+    case 'valid_optimal':
+      return {
+        label: 'valid optimal',
+        className: 'bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-100',
+      }
+    case 'valid_heuristic':
+      return {
+        label: 'valid heuristic',
+        className: 'bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-100',
+      }
+    default:
+      return {
+        label: status ?? '—',
+        className: 'bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200',
+      }
+  }
+}

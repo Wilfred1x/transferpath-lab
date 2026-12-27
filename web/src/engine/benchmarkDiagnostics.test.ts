@@ -1,19 +1,26 @@
 import { describe, expect, it } from 'vitest'
-import { isTermSentinel, rowsForComparison, TERM_SENTINEL_THRESHOLD } from './benchmarkDiagnostics'
+import benchmarkRows from '../../public/data/research/benchmark_results.json'
+import {
+  isTermSentinel,
+  rowsForComparativeChart,
+  type BenchmarkRow,
+} from './benchmarkDiagnostics'
 
-describe('benchmarkDiagnostics', () => {
-  it('flags 41-term sentinel runs', () => {
-    expect(
-      isTermSentinel({ scenario_id: 'x', archetype: 't', baseline_terms: TERM_SENTINEL_THRESHOLD, advanced_terms: 5 }),
-    ).toBe(true)
+describe('rowsForComparativeChart', () => {
+  const rows = benchmarkRows.rows as BenchmarkRow[]
+
+  it('excludes syn-infeasible-plan from comparative chart series', () => {
+    const chart = rowsForComparativeChart(rows)
+    expect(chart.some((r) => r.scenario_id === 'syn-infeasible-plan')).toBe(false)
+    expect(rows.some((r) => r.scenario_id === 'syn-infeasible-plan')).toBe(true)
   })
 
-  it('excludes sentinels from comparison rows', () => {
-    const rows = [
-      { scenario_id: 'ok', archetype: 'a', baseline_terms: 5, advanced_terms: 4 },
-      { scenario_id: 'bad', archetype: 'b', baseline_terms: 41, advanced_terms: 41 },
-    ]
-    expect(rowsForComparison(rows)).toHaveLength(1)
-    expect(rowsForComparison(rows)[0]!.scenario_id).toBe('ok')
+  it('excludes infeasible and incomplete_cutoff statuses', () => {
+    const chart = rowsForComparativeChart(rows)
+    for (const r of chart) {
+      expect(r.scenario_status).not.toBe('infeasible')
+      expect(r.scenario_status).not.toBe('incomplete_cutoff')
+      expect(isTermSentinel(r)).toBe(false)
+    }
   })
 })

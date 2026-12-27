@@ -4,7 +4,23 @@
 
 **AI disclosure:** This report and remediation were produced with AI assistance (Cursor Cloud Agent); all institutional claims were checked against cited public sources before merge.
 
-**Release audited:** `v1.0.1` · **Date:** 2026-12-27
+**Release audited:** `v1.1.2` (freeze) · **Date:** 2026-12-27
+
+---
+
+## v1.1.2 freeze — three final fixes (2026-12-27)
+
+| # | Issue | Fix | Verification |
+|---|--------|-----|--------------|
+| 1 | Research Lab caption excluded infeasible runs but chart still plotted `syn-infeasible-plan` | `rowsForComparativeChart` filters `infeasible`, `incomplete_cutoff`, and sentinels | `web/src/engine/benchmarkDiagnostics.test.ts` |
+| 2 | Schedules labeled “Feasible” despite `unverified_missing` prerequisite coverage | `feasibility_qualification` on Python/TS schedulers and plan validation; UI badges | `tests/test_v112.py`, `scheduleQualification.test.ts` |
+| 3 | UMass full-time modeled as 60 × per-credit ($75,390) instead of 4 × $9,606 semester flat band ($38,424) | `full_time_flat_band` vs `part_time_per_credit` in `economic_model.py` / `economicModel.ts` | `tests/test_v112.py`, `economicModel.test.ts` |
+
+**UMass Amherst AY 2026–27 source:** [Bursar undergraduate tuition](https://www.umass.edu/bursar/tuition/undergraduate-tuition) — 12+ credits/semester **$9,606.00**; 1 credit **$1,256.50** total (retrieval 2026-12-27).
+
+---
+
+**Prior release audited:** `v1.0.1` · **Date:** 2026-12-27
 
 ---
 

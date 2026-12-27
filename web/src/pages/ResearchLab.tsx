@@ -7,7 +7,8 @@ import { downloadText } from '../lib/download'
 import { dataUrl } from '../lib/paths'
 import {
   isTermSentinel,
-  rowsForComparison,
+  rowsForComparativeChart,
+  scenarioStatusBadge,
   sentinelExplanation,
   SCHEDULER_HORIZON_TERMS,
   type BenchmarkRow,
@@ -30,7 +31,7 @@ export function ResearchLab() {
   }, [])
 
   const sentinels = useMemo(() => rows.filter((r) => isTermSentinel(r)), [rows])
-  const comparable = useMemo(() => rowsForComparison(rows), [rows])
+  const comparable = useMemo(() => rowsForComparativeChart(rows), [rows])
   const infeasible = useMemo(() => rows.filter((r) => r.scenario_status === 'infeasible'), [rows])
   const chartData = useMemo(
     () =>
@@ -162,7 +163,14 @@ export function ResearchLab() {
                   {filteredTable.map((r) => (
                     <tr key={r.scenario_id} className="border-b border-zinc-100 dark:border-zinc-800">
                       <td className="p-1 font-mono">{r.scenario_id}</td>
-                      <td className="p-1">{r.scenario_status ?? '—'}</td>
+                      <td className="p-1">
+                        {(() => {
+                          const b = scenarioStatusBadge(r.scenario_status)
+                          return (
+                            <span className={`rounded-full px-1.5 py-0.5 ${b.className}`}>{b.label}</span>
+                          )
+                        })()}
+                      </td>
                       <td className="p-1 tabular-nums">{r.baseline_terms}</td>
                       <td className="p-1">{isTermSentinel(r) ? 'yes' : 'no'}</td>
                       <td className="p-1">{r.course_pool_filter}</td>

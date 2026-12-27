@@ -1,5 +1,10 @@
 import type { Course } from '../types/data'
 import { buildAdjacency } from './prerequisiteGraph'
+import {
+  qualifyScheduledCourses,
+  scheduledCourseIdsFromSchedule,
+  type FeasibilityQualification,
+} from './scheduleQualification'
 
 export interface ScheduleTerm {
   termIndex: number
@@ -12,6 +17,15 @@ export interface ScheduleResult {
   terms: ScheduleTerm[]
   unscheduled: string[]
   message: string | null
+  feasibilityQualification: FeasibilityQualification
+  unverifiedPrereqCourses: string[]
+  unverifiedPrereqCourseCount: number
+}
+
+function finalizeSchedule(courses: Course[], result: Omit<ScheduleResult, 'feasibilityQualification' | 'unverifiedPrereqCourses' | 'unverifiedPrereqCourseCount'>): ScheduleResult {
+  const ids = scheduledCourseIdsFromSchedule(result.terms)
+  const q = qualifyScheduledCourses(courses, ids, result.feasible)
+  return { ...result, ...q }
 }
 
 export function scheduleCourses(
@@ -37,12 +51,12 @@ export function scheduleCourses(
       return true
     })
     if (!ready.length) {
-      return {
+      return finalizeSchedule(courses, {
         feasible: false,
         terms,
         unscheduled: [...remaining],
         message: 'No courses ready; prerequisite deadlock or cycle.',
-      }
+      })
     }
     ready.sort((a, b) => {
       const cr = coursesById[b]!.credits - coursesById[a]!.credits
@@ -76,14 +90,19 @@ export function scheduleCourses(
     terms.push({ termIndex, courseIds: termCourses, credits })
     termIndex += 1
     if (termIndex - startTermIndex > 40) {
-      return {
+      return finalizeSchedule(courses, {
         feasible: false,
         terms,
         unscheduled: [...remaining],
         message: 'Exceeded term horizon.',
-      }
+      })
     }
   }
 
-  return { feasible: true, terms, unscheduled: [], message: null }
+  return finalizeSchedule(courses, {
+    feasible: true,
+    terms,
+    unscheduled: [],
+    message: null,
+  })
 }

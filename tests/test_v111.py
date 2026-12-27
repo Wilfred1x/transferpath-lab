@@ -52,9 +52,9 @@ def test_umass_amherst_verified_tuition_combined_cost():
         university_years=2,
         university_credits_per_year=30,
     )
+    assert econ["uni_pricing_method"] == "full_time_flat_band"
+    assert econ["uni_cost_usd"] == 38424.0
     assert econ["total_cost_usd"] is not None
-    assert econ["uni_per_credit_usd"] == 1256.5
-    assert econ["total_cost_usd"] > 0
 
 
 def test_data_quality_completeness_warnings_separate_from_schema():

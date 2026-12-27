@@ -14,6 +14,7 @@ import {
   formatScheduleTerms,
 } from '../lib/formatLabels'
 import { prerequisiteStatusLabel } from '../lib/prerequisiteStatus'
+import { ScheduleFeasibilityBadge, conditionalFeasibilityNote } from '../components/ScheduleFeasibilityBadge'
 
 export function DegreeAuditPage() {
   const { activeProfile } = useProfile()
@@ -77,7 +78,20 @@ export function DegreeAuditPage() {
                 </Card>
                 <Card title="Suggested schedule (remaining)">
                   {schedule.feasible ? (
-                    <p className="text-sm">{formatScheduleTerms(schedule.terms.length)}</p>
+                    <>
+                      <p className="text-sm">{formatScheduleTerms(schedule.terms.length)}</p>
+                      <p className="mt-2">
+                        <ScheduleFeasibilityBadge
+                          qualification={schedule.feasibilityQualification}
+                          unverifiedCount={schedule.unverifiedPrereqCourseCount}
+                        />
+                      </p>
+                      {schedule.unverifiedPrereqCourseCount > 0 ? (
+                        <p className="mt-2 text-xs text-amber-900 dark:text-amber-100">
+                          {conditionalFeasibilityNote(schedule.unverifiedPrereqCourseCount)}
+                        </p>
+                      ) : null}
+                    </>
                   ) : (
                     <p className="text-sm text-amber-700">{schedule.message}</p>
                   )}

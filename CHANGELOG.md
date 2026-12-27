@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.2] - 2026-12-27
+
+### Final freeze fixes
+- **Research Lab chart:** comparative Recharts series use `rowsForComparativeChart` (excludes `infeasible`, `incomplete_cutoff`, and horizon sentinels); full table retains all 13 scenarios with status badges.
+- **Conditional schedule feasibility:** Python/TS schedulers expose `feasibility_qualification` and unverified prerequisite counts; UI badges in Dashboard, Semester Planner, Degree Audit, and Advisor Reports.
+- **University tuition billing:** full-time (≥12 cr/term) uses verified flat semester rate ($9,606/semester UMass Amherst → $38,424 for 4 semesters); part-time uses per-credit ($1,256.50).
+
+### Tests
+- Pytest `test_v112.py`; Vitest benchmark chart filter, schedule qualification, and UMass full-time vs part-time economics.
+
 ## [1.1.1] - 2026-12-27
 
 ### Verified data & diagnostics

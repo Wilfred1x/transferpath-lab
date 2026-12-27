@@ -7,7 +7,7 @@ import { projectTransferCosts, verifiedAnnualTuition } from './economicModel'
 describe('economicModel tuition display', () => {
   const institutions = institutionsDoc.institutions as Institution[]
 
-  it('computes combined BHCC + UMass Amherst cost with verified per-credit tuition', () => {
+  it('uses full-time flat-band for UMass Amherst (15 cr/term × 4 semesters ≠ per-credit × 60)', () => {
     const umass = institutions.find((i) => i.id === 'umass-amherst')!
     const proj = projectTransferCosts(institutions, {
       communityCollegeId: 'bhcc',
@@ -15,15 +15,31 @@ describe('economicModel tuition display', () => {
       ccTerms: 4,
       ccCreditsPerTerm: 12,
       universityYears: 2,
+      universityCreditsPerSemester: 15,
     })
-    expect(proj.uniPerCreditUsd).toBe(1256.5)
-    expect(proj.totalCostUsd).not.toBeNull()
-    expect(proj.totalCostUsd).toBeGreaterThan(0)
+    expect(proj.uniPricingMethod).toBe('full_time_flat_band')
+    expect(proj.uniCostUsd).toBe(38424)
+    expect(proj.uniCostUsd).not.toBe(60 * 1256.5)
     const tuitionProv = umass.tuition_fees?.provenance as { verification_status?: string } | undefined
     expect(tuitionProv?.verification_status).toBe('verified')
   })
 
-  it('uses verified annual tuition for UMass Dartmouth', () => {
+  it('uses part-time per-credit when university credits per term < 12', () => {
+    const proj = projectTransferCosts(institutions, {
+      communityCollegeId: 'bhcc',
+      universityId: 'umass-amherst',
+      ccTerms: 4,
+      ccCreditsPerTerm: 12,
+      universityYears: 2,
+      universityCreditsPerSemester: 9,
+      universityCreditsPerYear: 18,
+    })
+    expect(proj.uniPricingMethod).toBe('part_time_per_credit')
+    expect(proj.uniPerCreditUsd).toBe(1256.5)
+    expect(proj.uniCostUsd).toBe(18 * 2 * 1256.5)
+  })
+
+  it('uses full-time flat-band for UMass Dartmouth at 15 credits per term', () => {
     const uni = institutions.find((i) => i.id === 'umass-dartmouth')!
     const annual = verifiedAnnualTuition(uni)
     expect(annual?.amountUsd).toBeGreaterThan(0)
@@ -33,9 +49,10 @@ describe('economicModel tuition display', () => {
       ccTerms: 4,
       ccCreditsPerTerm: 12,
       universityYears: 2,
+      universityCreditsPerSemester: 15,
     })
-    expect(proj.uniPricingMethod).toBe('annual')
-    expect(proj.uniCostUsd).toBe(2 * (annual!.amountUsd))
+    expect(proj.uniPricingMethod).toBe('full_time_flat_band')
+    expect(proj.uniCostUsd).toBe(4 * (annual!.amountUsd / 2))
   })
 
   it('withholds combined total unless both CC and university costs known', () => {

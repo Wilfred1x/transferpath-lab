@@ -1,5 +1,7 @@
 import type { Institution } from '../types/data'
 
+export const FULL_TIME_CREDITS_PER_TERM = 12
+
 export function perCreditTotal(inst: Institution): number | null {
   const tf = inst.tuition_fees as Record<string, unknown> | undefined
   if (!tf) return null
@@ -43,6 +45,19 @@ export function verifiedAnnualTuition(inst: Institution): VerifiedAnnualTuition 
   return null
 }
 
+export function fullTimeSemesterUsd(inst: Institution): number | null {
+  const tf = inst.tuition_fees as Record<string, unknown> | undefined
+  if (!tf) return null
+  const annual = tf.annual as Record<string, number | null> | undefined
+  if (!annual) return null
+  if (annual.full_time_semester_usd != null) return annual.full_time_semester_usd
+  if (annual.tuition_plus_mandatory_fees_usd != null) {
+    return annual.tuition_plus_mandatory_fees_usd / 2
+  }
+  if (annual.tuition_usd != null) return annual.tuition_usd / 2
+  return null
+}
+
 export function tuitionDataQuality(inst: Institution): 'verified' | 'partial' | 'unavailable' {
   const tf = inst.tuition_fees as Record<string, unknown> | undefined
   if (!tf) return 'unavailable'
@@ -51,17 +66,27 @@ export function tuitionDataQuality(inst: Institution): 'verified' | 'partial' | 
   return 'unavailable'
 }
 
+export type UniPricingMethod =
+  | 'full_time_flat_band'
+  | 'part_time_per_credit'
+  | 'annual'
+  | 'none'
+
 export interface CostProjection {
   communityCollegeId: string
   universityId: string
   ccPerCreditUsd: number | null
   uniPerCreditUsd: number | null
+  uniFullTimeSemesterUsd: number | null
   uniAnnualTuition: VerifiedAnnualTuition | null
-  uniPricingMethod: 'per_credit' | 'annual' | 'none'
+  uniPricingMethod: UniPricingMethod
+  uniBillingMethodLabel: string | null
   ccTuitionLabel: string | null
   uniTuitionLabel: string | null
   ccCredits: number
   uniCredits: number
+  universitySemesters: number
+  universityCreditsPerSemester: number
   ccCostUsd: number | null
   uniCostUsd: number | null
   totalCostUsd: number | null
@@ -79,6 +104,7 @@ export function projectTransferCosts(
     ccCreditsPerTerm: number
     universityYears: number
     universityCreditsPerYear?: number
+    universityCreditsPerSemester?: number
   },
 ): CostProjection {
   const byId = Object.fromEntries(institutions.map((i) => [i.id, i]))
@@ -90,12 +116,16 @@ export function projectTransferCosts(
       universityId: params.universityId,
       ccPerCreditUsd: null,
       uniPerCreditUsd: null,
+      uniFullTimeSemesterUsd: null,
       uniAnnualTuition: null,
       uniPricingMethod: 'none',
+      uniBillingMethodLabel: null,
       ccTuitionLabel: null,
       uniTuitionLabel: null,
       ccCredits: 0,
       uniCredits: 0,
+      universitySemesters: 0,
+      universityCreditsPerSemester: 0,
       ccCostUsd: null,
       uniCostUsd: null,
       totalCostUsd: null,
@@ -108,36 +138,54 @@ export function projectTransferCosts(
   const ccRate = perCreditTotal(cc)
   const uniRate = perCreditTotal(uni)
   const uniAnnual = verifiedAnnualTuition(uni)
+  const semesterFt = fullTimeSemesterUsd(uni)
   const ccTf = cc.tuition_fees as Record<string, unknown> | undefined
   const ccTuitionLabel = (ccTf?.ay_label as string) ?? null
 
   const uniCreditsPerYear = params.universityCreditsPerYear ?? 30
+  const universitySemesters = Math.max(0, Math.round(params.universityYears * 2))
+  const creditsPerSemester =
+    params.universityCreditsPerSemester ?? uniCreditsPerYear / 2
   const ccCredits = params.ccTerms * params.ccCreditsPerTerm
   const uniCredits = params.universityYears * uniCreditsPerYear
 
   const ccCost = ccRate != null ? ccCredits * ccRate : null
 
   let uniCost: number | null = null
-  let uniPricingMethod: CostProjection['uniPricingMethod'] = 'none'
+  let uniPricingMethod: UniPricingMethod = 'none'
   let uniTuitionLabel: string | null = null
+  let uniBillingMethodLabel: string | null = null
   let uniTuitionWarning: string | null = null
 
   const uniQuality = tuitionDataQuality(uni)
+  const isFullTime = creditsPerSemester >= FULL_TIME_CREDITS_PER_TERM
 
-  if (uniRate != null) {
-    uniPricingMethod = 'per_credit'
+  if (isFullTime && semesterFt != null) {
+    uniPricingMethod = 'full_time_flat_band'
+    uniCost = universitySemesters * semesterFt
+    uniBillingMethodLabel = 'Full-time flat band'
+    uniTuitionLabel =
+      'Full-time flat-band tuition + mandatory fees (≥ 12 cr/term)'
+    void uniAnnual
+  } else if (!isFullTime && uniRate != null) {
+    uniPricingMethod = 'part_time_per_credit'
     uniCost = uniCredits * uniRate
-    uniTuitionLabel = `Per-credit (${((uni.tuition_fees as Record<string, unknown>)?.ay_label as string) ?? 'published rate'})`
-  } else if (uniAnnual) {
+    uniBillingMethodLabel = 'Part-time per-credit'
+    uniTuitionLabel = `Part-time per-credit rate (< ${FULL_TIME_CREDITS_PER_TERM} cr/term)`
+  } else if (uniAnnual && isFullTime) {
     uniPricingMethod = 'annual'
     uniCost = params.universityYears * uniAnnual.amountUsd
-    uniTuitionLabel = `${uniAnnual.label}${uniAnnual.includesFees ? ' (tuition + mandatory fees)' : ' (tuition)'}`
+    uniBillingMethodLabel = 'Full-time annual (no semester table)'
+    uniTuitionLabel = `${uniAnnual.label}${uniAnnual.includesFees ? ' (tuition + mandatory fees)' : ''}`
+  } else if (!isFullTime && semesterFt != null && !uniRate) {
+    uniTuitionWarning =
+      'Only full-time semester/annual rates are published for this institution; part-time per-credit billing is not modeled.'
   } else if (uniQuality === 'partial') {
     uniTuitionWarning =
-      'University tuition in this dataset is marked partial — official tables may require JavaScript or institutional review. No university total is included below.'
+      'University tuition in this dataset is marked partial — official tables may require institutional review. No university total is included below.'
   } else {
     uniTuitionWarning =
-      'No verified per-credit or annual tuition row for this university in institutions.json. University cost is omitted from the total (not estimated).'
+      'No verified billing row matches your credit load (full-time flat band or part-time per-credit). University cost is omitted from the total.'
   }
 
   let totalCostUsd: number | null = null
@@ -150,17 +198,21 @@ export function projectTransferCosts(
     universityId: params.universityId,
     ccPerCreditUsd: ccRate,
     uniPerCreditUsd: uniRate,
+    uniFullTimeSemesterUsd: semesterFt,
     uniAnnualTuition: uniAnnual,
     uniPricingMethod,
+    uniBillingMethodLabel,
     ccTuitionLabel,
     uniTuitionLabel,
     ccCredits,
     uniCredits,
+    universitySemesters,
+    universityCreditsPerSemester: creditsPerSemester,
     ccCostUsd: ccCost,
     uniCostUsd: uniCost,
     totalCostUsd,
     uniTuitionWarning,
     disclaimer:
-      'Illustrative model using only verified published tuition fields from institutions.json; fees, housing, and aid vary.',
+      'Illustrative model using verified published tuition from institutions.json: full-time (≥12 cr/term) uses flat semester rates when available; part-time uses per-credit rows.',
   }
 }

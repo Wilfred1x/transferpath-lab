@@ -7,6 +7,7 @@ import { ErrorAlert } from '../components/ErrorAlert'
 import { useProfile } from '../context/ProfileContext'
 import { runDegreeAudit } from '../engine/degreeAudit'
 import { scheduleCourses } from '../engine/scheduler'
+import { ScheduleFeasibilityBadge, conditionalFeasibilityNote } from '../components/ScheduleFeasibilityBadge'
 import { downloadBlob, downloadText } from '../lib/download'
 import {
   ADVISOR_CONFIRMATION_QUESTIONS,
@@ -154,6 +155,17 @@ export function AdvisorReports() {
                 {schedule.feasible ? (
                   <section className="mt-4">
                     <h4 className="font-medium">Suggested term plan (remaining)</h4>
+                    <p className="mt-1">
+                      <ScheduleFeasibilityBadge
+                        qualification={schedule.feasibilityQualification}
+                        unverifiedCount={schedule.unverifiedPrereqCourseCount}
+                      />
+                    </p>
+                    {schedule.unverifiedPrereqCourseCount > 0 ? (
+                      <p className="mt-1 text-xs text-amber-900 dark:text-amber-100">
+                        {conditionalFeasibilityNote(schedule.unverifiedPrereqCourseCount)}
+                      </p>
+                    ) : null}
                     <ol className="mt-2 list-decimal pl-5 text-sm">
                       {schedule.terms.map((t) => (
                         <li key={t.termIndex}>

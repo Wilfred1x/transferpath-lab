@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+FULL_TIME_CREDITS_PER_TERM = 12
+
 
 def per_credit_total(inst: dict[str, Any]) -> float | None:
     tf = inst.get("tuition_fees") or {}
@@ -17,6 +19,18 @@ def per_credit_total(inst: dict[str, Any]) -> float | None:
     return None
 
 
+def full_time_semester_usd(inst: dict[str, Any]) -> float | None:
+    tf = inst.get("tuition_fees") or {}
+    annual = tf.get("annual") or {}
+    if annual.get("full_time_semester_usd") is not None:
+        return float(annual["full_time_semester_usd"])
+    if annual.get("tuition_plus_mandatory_fees_usd") is not None:
+        return float(annual["tuition_plus_mandatory_fees_usd"]) / 2.0
+    if annual.get("tuition_usd") is not None:
+        return float(annual["tuition_usd"]) / 2.0
+    return None
+
+
 def project_transfer_costs(
     institutions: dict[str, Any],
     *,
@@ -26,6 +40,7 @@ def project_transfer_costs(
     cc_credits_per_term: float,
     university_years: float,
     university_credits_per_year: float = 30.0,
+    university_credits_per_semester: float | None = None,
 ) -> dict[str, Any]:
     by_id = {i["id"]: i for i in institutions.get("institutions", [])}
     cc = by_id.get(community_college_id)
@@ -35,11 +50,46 @@ def project_transfer_costs(
 
     cc_rate = per_credit_total(cc)
     uni_rate = per_credit_total(uni)
+    semester_ft = full_time_semester_usd(uni)
+    credits_per_semester = (
+        university_credits_per_semester
+        if university_credits_per_semester is not None
+        else university_credits_per_year / 2.0
+    )
+    university_semesters = max(0, int(round(university_years * 2)))
     cc_credits = cc_terms * cc_credits_per_term
     uni_credits = university_years * university_credits_per_year
 
     cc_cost = cc_credits * cc_rate if cc_rate is not None else None
-    uni_cost = uni_credits * uni_rate if uni_rate is not None else None
+
+    uni_cost: float | None = None
+    uni_pricing_method = "none"
+    uni_billing_method_label: str | None = None
+    uni_tuition_label: str | None = None
+
+    is_full_time = credits_per_semester >= FULL_TIME_CREDITS_PER_TERM
+
+    if is_full_time and semester_ft is not None:
+        uni_pricing_method = "full_time_flat_band"
+        uni_cost = university_semesters * semester_ft
+        uni_billing_method_label = "Full-time flat band"
+        uni_tuition_label = (
+            "Full-time flat-band tuition + mandatory fees (≥ 12 cr/term)"
+        )
+    elif not is_full_time and uni_rate is not None:
+        uni_pricing_method = "part_time_per_credit"
+        uni_cost = uni_credits * uni_rate
+        uni_billing_method_label = "Part-time per-credit"
+        uni_tuition_label = f"Part-time per-credit rate (< {FULL_TIME_CREDITS_PER_TERM} cr/term)"
+    elif is_full_time:
+        annual = (uni.get("tuition_fees") or {}).get("annual") or {}
+        annual_total = annual.get("tuition_plus_mandatory_fees_usd") or annual.get("tuition_usd")
+        if annual_total is not None:
+            uni_pricing_method = "annual"
+            uni_cost = university_years * float(annual_total)
+            uni_billing_method_label = "Full-time annual"
+            uni_tuition_label = "Published academic-year total (tuition + fees where stated)"
+
     total = (cc_cost or 0) + (uni_cost or 0) if cc_cost is not None or uni_cost is not None else None
 
     return {
@@ -47,12 +97,21 @@ def project_transfer_costs(
         "university_id": university_id,
         "cc_per_credit_usd": cc_rate,
         "uni_per_credit_usd": uni_rate,
+        "uni_full_time_semester_usd": semester_ft,
         "cc_credits": cc_credits,
         "uni_credits": uni_credits,
+        "university_semesters": university_semesters,
+        "university_credits_per_semester": credits_per_semester,
         "cc_cost_usd": cc_cost,
         "uni_cost_usd": uni_cost,
+        "uni_pricing_method": uni_pricing_method,
+        "uni_billing_method_label": uni_billing_method_label,
+        "uni_tuition_label": uni_tuition_label,
         "total_cost_usd": total,
-        "disclaimer": "Illustrative model using published per-credit tuition where available; fees vary.",
+        "disclaimer": (
+            "Illustrative model: full-time (≥12 cr/term) uses flat semester rates when published; "
+            "part-time uses per-credit rows."
+        ),
     }
 
 
@@ -87,4 +146,6 @@ def project_pathway_remaining_cc_cost(
         "credits_priced": credits,
         "cc_cost_usd": cost,
         "feasible": sched.get("feasible"),
+        "feasibility_qualification": sched.get("feasibility_qualification"),
+        "unverified_prereq_course_count": sched.get("unverified_prereq_course_count", 0),
     }
