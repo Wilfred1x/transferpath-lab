@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TransferPath Lab</title>
+    <script>
+      // GitHub Pages SPA fallback for project pages base path
+      const base = '/transferpath-lab/'
+      const path = location.pathname.replace(base, '/') + location.search + location.hash
+      sessionStorage.setItem('redirect', path)
+      location.replace(base)
+    </script>
+  </head>
+  <body></body>
+</html>

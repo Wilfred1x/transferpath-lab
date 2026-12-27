@@ -1,0 +1,285 @@
+{
+  "generated_at": "2026-12-27T07:13:48.000736+00:00",
+  "retrieval_date": "2026-12-27",
+  "sources": [
+    {
+      "id": "bhcc_tuition",
+      "url": "https://www.bhcc.edu/tuition/",
+      "local_snapshot": "data/raw/bhcc_tuition.html",
+      "http_status": 200,
+      "bytes": 113268,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "bhcc_cs_stem",
+      "url": "https://www.bhcc.edu/stem/computerscience/",
+      "local_snapshot": "data/raw/bhcc_cs_stem.html",
+      "http_status": 200,
+      "bytes": 102120,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "bhcc_transfer",
+      "url": "https://www.bhcc.edu/transfer/",
+      "local_snapshot": "data/raw/bhcc_transfer.html",
+      "http_status": 200,
+      "bytes": 112781,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "masstransfer_a2b_home",
+      "url": "https://www.mass.edu/masstransfer/a2b/home.asp",
+      "local_snapshot": "data/raw/masstransfer_a2b_home.html",
+      "http_status": 200,
+      "bytes": 31648,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "a2b_linked_6809",
+      "url": "https://www.mass.edu/masstransfer/a2b/linked.asp?rv=6809",
+      "local_snapshot": "data/raw/a2b_linked_6809.html",
+      "http_status": 200,
+      "bytes": 22530,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "a2b_linked_6810",
+      "url": "https://www.mass.edu/masstransfer/a2b/linkedother.asp?rv=6810",
+      "local_snapshot": "data/raw/a2b_linked_6810.html",
+      "http_status": 200,
+      "bytes": 22903,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "a2b_linked_2410",
+      "url": "https://www.mass.edu/masstransfer/a2b/linkedother.asp?rv=2410",
+      "local_snapshot": "data/raw/a2b_linked_2410.html",
+      "http_status": 200,
+      "bytes": 22623,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "umb_transfer",
+      "url": "https://www.umb.edu/admissions/transfer-students/",
+      "local_snapshot": "data/raw/umb_transfer.html",
+      "http_status": 200,
+      "bytes": 59077,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "umb_tuition",
+      "url": "https://www.umb.edu/bursar/tuition-fees/tuition-mandatory-fees/",
+      "local_snapshot": "data/raw/umb_tuition.html",
+      "http_status": 200,
+      "bytes": 48907,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "umass_transfer",
+      "url": "https://www.umass.edu/admissions/transfer-students",
+      "local_snapshot": "data/raw/umass_transfer.html",
+      "http_status": 200,
+      "bytes": 270077,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "umass_masstransfer_admission",
+      "url": "https://www.umass.edu/umccc/masstransfer-admission",
+      "local_snapshot": "data/raw/umass_masstransfer_admission.html",
+      "http_status": 200,
+      "bytes": 255289,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "umass_tuition",
+      "url": "https://www.umass.edu/bursar/tuition/undergraduate-tuition",
+      "local_snapshot": "data/raw/umass_tuition.html",
+      "http_status": 200,
+      "bytes": 55344,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "uml_transfer",
+      "url": "https://www.uml.edu/admissions/transfers/default.aspx",
+      "local_snapshot": "data/raw/uml_transfer.html",
+      "http_status": 200,
+      "bytes": 27668,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "umassd_transfer",
+      "url": "https://www.umassd.edu/transfer/",
+      "local_snapshot": "data/raw/umassd_transfer.html",
+      "http_status": 200,
+      "bytes": 103979,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "umassd_tuition",
+      "url": "https://www.umassd.edu/undergraduate/tuition/",
+      "local_snapshot": "data/raw/umassd_tuition.html",
+      "http_status": 200,
+      "bytes": 83971,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "bu_transfer",
+      "url": "https://www.bu.edu/admissions/apply/transfer/",
+      "local_snapshot": "data/raw/bu_transfer.html",
+      "http_status": 200,
+      "bytes": 135827,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "harvard_transfer",
+      "url": "https://college.harvard.edu/admissions/apply/transfer-applicants",
+      "local_snapshot": "data/raw/harvard_transfer.html",
+      "http_status": 200,
+      "bytes": 414400,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "bc_transfer",
+      "url": "https://www.bc.edu/content/bc-web/admission/apply/transfer.html",
+      "local_snapshot": "data/raw/bc_transfer.html",
+      "http_status": 200,
+      "bytes": 138655,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "northeastern_transfer",
+      "url": "https://admissions.northeastern.edu/application-information/transfer-applicants/",
+      "local_snapshot": "data/raw/northeastern_transfer.html",
+      "http_status": 200,
+      "bytes": 316436,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "tufts_transfer",
+      "url": "https://admissions.tufts.edu/apply/applying-as-a-transfer-candida/",
+      "local_snapshot": "data/raw/tufts_transfer.html",
+      "http_status": 200,
+      "bytes": 25835,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "brandeis_transfer",
+      "url": "https://www.brandeis.edu/admissions/apply/application-process/transfer/index.html",
+      "local_snapshot": "data/raw/brandeis_transfer.html",
+      "http_status": 403,
+      "bytes": 118,
+      "retrieval_date": "2026-12-27",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "mit_admissions",
+      "url": "https://www.mit.edu/admissions/",
+      "local_snapshot": "data/raw/mit_admissions.html",
+      "http_status": 200,
+      "bytes": 115,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "mapped_biology_umboston.asp",
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "local_snapshot": "data/raw/mapped_biology_umboston.asp.html",
+      "http_status": 200,
+      "bytes": 33281,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "mapped_chemistry_umboston.asp",
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/chemistry_umboston.asp?from=3&ccprog=Chemical+Science+Concentration+(AA)",
+      "local_snapshot": "data/raw/mapped_chemistry_umboston.asp.html",
+      "http_status": 200,
+      "bytes": 29576,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "mapped_communications_umboston.asp",
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/communications_umboston.asp?from=3&ccprog=Communication+Concentration+(AA)",
+      "local_snapshot": "data/raw/mapped_communications_umboston.asp.html",
+      "http_status": 200,
+      "bytes": 27340,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "mapped_math_umboston.asp",
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)",
+      "local_snapshot": "data/raw/mapped_math_umboston.asp.html",
+      "http_status": 200,
+      "bytes": 28122,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "mapped_economics_umamherst.asp",
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umamherst.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "local_snapshot": "data/raw/mapped_economics_umamherst.asp.html",
+      "http_status": 200,
+      "bytes": 30248,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "mapped_economics_umboston.asp",
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "local_snapshot": "data/raw/mapped_economics_umboston.asp.html",
+      "http_status": 200,
+      "bytes": 26866,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "mapped_economics_umlowell.asp",
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umlowell.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "local_snapshot": "data/raw/mapped_economics_umlowell.asp.html",
+      "http_status": 200,
+      "bytes": 27186,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "mapped_economics_umdartmouth.asp",
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umdartmouth.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "local_snapshot": "data/raw/mapped_economics_umdartmouth.asp.html",
+      "http_status": 200,
+      "bytes": 27019,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "mapped_business_umboston.asp",
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/business_umboston.asp?from=3&ccprog=Business+Transfer+(AA)",
+      "local_snapshot": "data/raw/mapped_business_umboston.asp.html",
+      "http_status": 200,
+      "bytes": 30214,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    }
+  ]
+}

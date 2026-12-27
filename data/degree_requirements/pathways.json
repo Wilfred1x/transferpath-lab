@@ -1,0 +1,145 @@
+{
+  "pathways": [
+    {
+      "id": "a2b-bhcc-cs-transfer-umass-amherst",
+      "type": "a2b_linked",
+      "name": "BHCC Computer Science Transfer Option \u2192 UMass Amherst Computer Science (CNS)",
+      "origin_institution_id": "bhcc",
+      "origin_program": "Computer Science Transfer Option",
+      "destination_institution_id": "umass-amherst",
+      "destination_program": "Computer Science major, College of Natural Sciences",
+      "masstransfer_rv": 6810,
+      "pathway_url": "https://www.mass.edu/masstransfer/a2b/linkedother.asp?rv=6810",
+      "advisor_notes": [
+        "Encouraged to complete discrete math and linear algebra prior to transferring (MassTransfer page)."
+      ],
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/linkedother.asp?rv=6810",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "a2b-bhcc-cs-concentration-umass-amherst",
+      "type": "a2b_linked",
+      "name": "BHCC Computer Science Concentration \u2192 UMass Amherst Computer Science (CNS)",
+      "origin_institution_id": "bhcc",
+      "origin_program": "Computer Science Concentration",
+      "destination_institution_id": "umass-amherst",
+      "destination_program": "Computer Science major, College of Natural Sciences",
+      "masstransfer_rv": 6809,
+      "pathway_url": "https://www.mass.edu/masstransfer/a2b/linked.asp?rv=6809",
+      "advisor_notes": [
+        "Encouraged to complete discrete math and linear algebra prior to transferring."
+      ],
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/linked.asp?rv=6809",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "a2b-bhcc-cit-cs-transfer-umb",
+      "type": "a2b_linked_other",
+      "name": "BHCC CIT Computer Science Transfer Option \u2192 UMass Boston College of Science & Math",
+      "origin_institution_id": "bhcc",
+      "origin_program": "Computer Information Technology: Computer Science Transfer Option",
+      "destination_institution_id": "umb",
+      "destination_program": "College of Science & Mathematics (linked pathway)",
+      "masstransfer_rv": 2410,
+      "pathway_url": "https://www.mass.edu/masstransfer/a2b/linkedother.asp?rv=2410",
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/linkedother.asp?rv=2410",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "map-bhcc-economics-liberal-arts-umass-amherst",
+      "type": "a2b_campus_map",
+      "name": "BHCC Liberal Arts (AA) Economics pathway \u2192 UMass Amherst Economics (BS)",
+      "origin_institution_id": "bhcc",
+      "origin_program": "Liberal Arts (AA)",
+      "destination_institution_id": "umass-amherst",
+      "destination_program": "Economics (BS)",
+      "pathway_url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umamherst.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umamherst.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "map-bhcc-math-concentration-umb",
+      "type": "a2b_campus_map",
+      "name": "BHCC Mathematics Concentration (AA) \u2192 UMass Boston Mathematics pathway",
+      "origin_institution_id": "bhcc",
+      "origin_program": "Mathematics Concentration (AA)",
+      "destination_institution_id": "umb",
+      "destination_program": "Mathematics (BS pathway courses in map)",
+      "pathway_url": "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)",
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "map-bhcc-business-transfer-umb",
+      "type": "a2b_campus_map",
+      "name": "BHCC Business Transfer (AA) \u2192 UMass Boston Business Administration",
+      "origin_institution_id": "bhcc",
+      "origin_program": "Business Transfer (AA)",
+      "destination_institution_id": "umb",
+      "destination_program": "Business Administration",
+      "pathway_url": "https://www.mass.edu/masstransfer/a2b/mapped/business_umboston.asp?from=3&ccprog=Business+Transfer+(AA)",
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/business_umboston.asp?from=3&ccprog=Business+Transfer+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    }
+  ]
+}

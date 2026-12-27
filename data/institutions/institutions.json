@@ -1,0 +1,652 @@
+{
+  "institutions": [
+    {
+      "id": "bhcc",
+      "name": "Bunker Hill Community College",
+      "type": "community_college",
+      "masstransfer_participant": true,
+      "official_urls": [
+        "https://www.bhcc.edu/",
+        "https://www.bhcc.edu/transfer/",
+        "https://catalog.bhcc.edu/"
+      ],
+      "tuition_fees": {
+        "ay_label": "Spring 2027 (per-credit table, Massachusetts in-state)",
+        "per_credit": {
+          "tuition_usd": 24.0,
+          "mandatory_fees_usd": 265.0,
+          "total_usd": 289.0
+        },
+        "provenance": {
+          "source_institution": "Bunker Hill Community College",
+          "source_url": "https://www.bhcc.edu/tuition/",
+          "publication_date": null,
+          "retrieval_date": "2026-12-27",
+          "catalog_year": null,
+          "effective_date": null,
+          "record_version": "1.0.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "automated_http_fetch"
+        }
+      },
+      "transfer_admissions_urls": [
+        "https://www.bhcc.edu/transfer/"
+      ],
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://www.bhcc.edu/",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      },
+      "masstransfer_ids": {
+        "a2b_maps_from_inst_id": 5,
+        "equivalencies_from_inst_id": 3
+      }
+    },
+    {
+      "id": "umb",
+      "name": "University of Massachusetts Boston",
+      "type": "public_university",
+      "masstransfer_participant": true,
+      "official_urls": [
+        "https://www.umb.edu/",
+        "https://www.umb.edu/admissions/transfer-students/"
+      ],
+      "tuition_fees": {
+        "ay_label": "2026-2027 first-year full-time undergraduate (page table)",
+        "annual": {
+          "tuition_usd": null,
+          "tuition_plus_mandatory_fees_usd": null
+        },
+        "provenance": {
+          "source_institution": "University of Massachusetts Boston",
+          "source_url": "https://www.umb.edu/bursar/tuition-fees/tuition-mandatory-fees/",
+          "publication_date": null,
+          "retrieval_date": "2026-12-27",
+          "catalog_year": null,
+          "effective_date": null,
+          "record_version": "1.0.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "automated_http_fetch"
+        }
+      },
+      "transfer_admissions_urls": [
+        "https://www.umb.edu/admissions/transfer-students/"
+      ],
+      "provenance": {
+        "source_institution": "University of Massachusetts Boston",
+        "source_url": "https://www.umb.edu/",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "umass-amherst",
+      "name": "University of Massachusetts Amherst",
+      "type": "public_university",
+      "masstransfer_participant": true,
+      "official_urls": [
+        "https://www.umass.edu/",
+        "https://www.umass.edu/admissions/transfer-students",
+        "https://www.umass.edu/umccc/masstransfer-admission"
+      ],
+      "tuition_fees": {
+        "ay_label": "In-state undergraduate per-credit (1 credit row)",
+        "per_credit": {
+          "tuition_usd": null,
+          "total_tuition_fees_usd": null
+        },
+        "provenance": {
+          "source_institution": "University of Massachusetts Amherst",
+          "source_url": "https://www.umass.edu/bursar/tuition/undergraduate-tuition",
+          "publication_date": null,
+          "retrieval_date": "2026-12-27",
+          "catalog_year": null,
+          "effective_date": null,
+          "record_version": "1.0.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "automated_http_fetch"
+        }
+      },
+      "transfer_admissions_urls": [
+        "https://www.umass.edu/admissions/transfer-students",
+        "https://www.umass.edu/umccc/masstransfer-admission"
+      ],
+      "provenance": {
+        "source_institution": "University of Massachusetts Amherst",
+        "source_url": "https://www.umass.edu/",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "umass-lowell",
+      "name": "University of Massachusetts Lowell",
+      "type": "public_university",
+      "masstransfer_participant": true,
+      "official_urls": [
+        "https://www.uml.edu/",
+        "https://www.uml.edu/admissions/transfers/default.aspx"
+      ],
+      "tuition_fees": {
+        "verification_status": "partial",
+        "known_limitations": [
+          "Tuition tables require JavaScript rendering on official site."
+        ],
+        "provenance": {
+          "source_institution": "University of Massachusetts Lowell",
+          "source_url": "https://www.uml.edu/thesolutioncenter/bill/tuition-fees/",
+          "publication_date": null,
+          "retrieval_date": "2026-12-27",
+          "catalog_year": null,
+          "effective_date": null,
+          "record_version": "1.0.0",
+          "verification_status": "partial",
+          "known_limitations": [],
+          "collection_method": "automated_http_fetch"
+        }
+      },
+      "transfer_admissions_urls": [
+        "https://www.uml.edu/admissions/transfers/default.aspx"
+      ],
+      "provenance": {
+        "source_institution": "University of Massachusetts Lowell",
+        "source_url": "https://www.uml.edu/",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "umass-dartmouth",
+      "name": "University of Massachusetts Dartmouth",
+      "type": "public_university",
+      "masstransfer_participant": true,
+      "official_urls": [
+        "https://www.umassd.edu/",
+        "https://www.umassd.edu/transfer/"
+      ],
+      "tuition_fees": {
+        "ay_label": "2026-2027 full academic year undergraduate",
+        "annual": {
+          "tuition_usd": 16773.0
+        },
+        "provenance": {
+          "source_institution": "University of Massachusetts Dartmouth",
+          "source_url": "https://www.umassd.edu/undergraduate/tuition/",
+          "publication_date": null,
+          "retrieval_date": "2026-12-27",
+          "catalog_year": null,
+          "effective_date": null,
+          "record_version": "1.0.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "automated_http_fetch"
+        }
+      },
+      "transfer_admissions_urls": [
+        "https://www.umassd.edu/transfer/"
+      ],
+      "provenance": {
+        "source_institution": "University of Massachusetts Dartmouth",
+        "source_url": "https://www.umassd.edu/",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "mit",
+      "name": "Massachusetts Institute of Technology",
+      "type": "private",
+      "masstransfer_participant": false,
+      "official_urls": [
+        "https://www.mit.edu/admissions/"
+      ],
+      "tuition_fees": null,
+      "transfer_admissions_urls": [
+        "https://www.mit.edu/admissions/"
+      ],
+      "provenance": {
+        "source_institution": "Massachusetts Institute of Technology",
+        "source_url": "https://www.mit.edu/admissions/",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      },
+      "course_equivalency_default_classification": "institutional_review_required",
+      "known_limitations": [
+        "No public MassTransfer course-by-course equivalency tables; individual BHCC course applicability requires institutional review."
+      ]
+    },
+    {
+      "id": "harvard",
+      "name": "Harvard University",
+      "type": "private",
+      "masstransfer_participant": false,
+      "official_urls": [
+        "https://college.harvard.edu/admissions/apply/transfer-applicants"
+      ],
+      "tuition_fees": null,
+      "transfer_admissions_urls": [
+        "https://college.harvard.edu/admissions/apply/transfer-applicants"
+      ],
+      "provenance": {
+        "source_institution": "Harvard University",
+        "source_url": "https://college.harvard.edu/admissions/apply/transfer-applicants",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      },
+      "course_equivalency_default_classification": "institutional_review_required",
+      "known_limitations": [
+        "No public MassTransfer course-by-course equivalency tables; individual BHCC course applicability requires institutional review."
+      ]
+    },
+    {
+      "id": "bu",
+      "name": "Boston University",
+      "type": "private",
+      "masstransfer_participant": false,
+      "official_urls": [
+        "https://www.bu.edu/admissions/apply/transfer/"
+      ],
+      "tuition_fees": null,
+      "transfer_admissions_urls": [
+        "https://www.bu.edu/admissions/apply/transfer/"
+      ],
+      "provenance": {
+        "source_institution": "Boston University",
+        "source_url": "https://www.bu.edu/admissions/apply/transfer/",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      },
+      "course_equivalency_default_classification": "institutional_review_required",
+      "known_limitations": [
+        "No public MassTransfer course-by-course equivalency tables; individual BHCC course applicability requires institutional review."
+      ]
+    },
+    {
+      "id": "bc",
+      "name": "Boston College",
+      "type": "private",
+      "masstransfer_participant": false,
+      "official_urls": [
+        "https://www.bc.edu/content/bc-web/admission/apply/transfer.html"
+      ],
+      "tuition_fees": null,
+      "transfer_admissions_urls": [
+        "https://www.bc.edu/content/bc-web/admission/apply/transfer.html"
+      ],
+      "provenance": {
+        "source_institution": "Boston College",
+        "source_url": "https://www.bc.edu/content/bc-web/admission/apply/transfer.html",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      },
+      "course_equivalency_default_classification": "institutional_review_required",
+      "known_limitations": [
+        "No public MassTransfer course-by-course equivalency tables; individual BHCC course applicability requires institutional review."
+      ]
+    },
+    {
+      "id": "northeastern",
+      "name": "Northeastern University",
+      "type": "private",
+      "masstransfer_participant": false,
+      "official_urls": [
+        "https://admissions.northeastern.edu/application-information/transfer-applicants/"
+      ],
+      "tuition_fees": null,
+      "transfer_admissions_urls": [
+        "https://admissions.northeastern.edu/application-information/transfer-applicants/"
+      ],
+      "provenance": {
+        "source_institution": "Northeastern University",
+        "source_url": "https://admissions.northeastern.edu/application-information/transfer-applicants/",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      },
+      "course_equivalency_default_classification": "institutional_review_required",
+      "known_limitations": [
+        "No public MassTransfer course-by-course equivalency tables; individual BHCC course applicability requires institutional review."
+      ]
+    },
+    {
+      "id": "tufts",
+      "name": "Tufts University",
+      "type": "private",
+      "masstransfer_participant": false,
+      "official_urls": [
+        "https://admissions.tufts.edu/apply/applying-as-a-transfer-candida/"
+      ],
+      "tuition_fees": null,
+      "transfer_admissions_urls": [
+        "https://admissions.tufts.edu/apply/applying-as-a-transfer-candida/"
+      ],
+      "provenance": {
+        "source_institution": "Tufts University",
+        "source_url": "https://admissions.tufts.edu/apply/applying-as-a-transfer-candida/",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      },
+      "course_equivalency_default_classification": "institutional_review_required",
+      "known_limitations": [
+        "No public MassTransfer course-by-course equivalency tables; individual BHCC course applicability requires institutional review."
+      ]
+    },
+    {
+      "id": "brandeis",
+      "name": "Brandeis University",
+      "type": "private",
+      "masstransfer_participant": false,
+      "official_urls": [
+        "https://www.brandeis.edu/admissions/apply/application-process/transfer/index.html"
+      ],
+      "tuition_fees": null,
+      "transfer_admissions_urls": [
+        "https://www.brandeis.edu/admissions/apply/application-process/transfer/index.html"
+      ],
+      "provenance": {
+        "source_institution": "Brandeis University",
+        "source_url": "https://www.brandeis.edu/admissions/apply/application-process/transfer/index.html",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      },
+      "course_equivalency_default_classification": "institutional_review_required",
+      "known_limitations": [
+        "No public MassTransfer course-by-course equivalency tables; individual BHCC course applicability requires institutional review."
+      ]
+    }
+  ],
+  "fetch_log": [
+    {
+      "url": "https://www.bhcc.edu/tuition/",
+      "status": 200,
+      "bytes": 113268,
+      "error": null,
+      "file": "bhcc_tuition.html"
+    },
+    {
+      "url": "https://www.bhcc.edu/stem/computerscience/",
+      "status": 200,
+      "bytes": 102120,
+      "error": null,
+      "file": "bhcc_cs_stem.html"
+    },
+    {
+      "url": "https://www.bhcc.edu/transfer/",
+      "status": 200,
+      "bytes": 112781,
+      "error": null,
+      "file": "bhcc_transfer.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/home.asp",
+      "status": 200,
+      "bytes": 31648,
+      "error": null,
+      "file": "masstransfer_a2b_home.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/linked.asp?rv=6809",
+      "status": 200,
+      "bytes": 22530,
+      "error": null,
+      "file": "a2b_linked_6809.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/linkedother.asp?rv=6810",
+      "status": 200,
+      "bytes": 22903,
+      "error": null,
+      "file": "a2b_linked_6810.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/linkedother.asp?rv=2410",
+      "status": 200,
+      "bytes": 22623,
+      "error": null,
+      "file": "a2b_linked_2410.html"
+    },
+    {
+      "url": "https://www.umb.edu/admissions/transfer-students/",
+      "status": 200,
+      "bytes": 59077,
+      "error": null,
+      "file": "umb_transfer.html"
+    },
+    {
+      "url": "https://www.umb.edu/bursar/tuition-fees/tuition-mandatory-fees/",
+      "status": 200,
+      "bytes": 48907,
+      "error": null,
+      "file": "umb_tuition.html"
+    },
+    {
+      "url": "https://www.umass.edu/admissions/transfer-students",
+      "status": 200,
+      "bytes": 270077,
+      "error": null,
+      "file": "umass_transfer.html"
+    },
+    {
+      "url": "https://www.umass.edu/umccc/masstransfer-admission",
+      "status": 200,
+      "bytes": 255289,
+      "error": null,
+      "file": "umass_masstransfer_admission.html"
+    },
+    {
+      "url": "https://www.umass.edu/bursar/tuition/undergraduate-tuition",
+      "status": 200,
+      "bytes": 55344,
+      "error": null,
+      "file": "umass_tuition.html"
+    },
+    {
+      "url": "https://www.uml.edu/admissions/transfers/default.aspx",
+      "status": 200,
+      "bytes": 27668,
+      "error": null,
+      "file": "uml_transfer.html"
+    },
+    {
+      "url": "https://www.umassd.edu/transfer/",
+      "status": 200,
+      "bytes": 103979,
+      "error": null,
+      "file": "umassd_transfer.html"
+    },
+    {
+      "url": "https://www.umassd.edu/undergraduate/tuition/",
+      "status": 200,
+      "bytes": 83971,
+      "error": null,
+      "file": "umassd_tuition.html"
+    },
+    {
+      "url": "https://www.bu.edu/admissions/apply/transfer/",
+      "status": 200,
+      "bytes": 135827,
+      "error": null,
+      "file": "bu_transfer.html"
+    },
+    {
+      "url": "https://college.harvard.edu/admissions/apply/transfer-applicants",
+      "status": 200,
+      "bytes": 414400,
+      "error": null,
+      "file": "harvard_transfer.html"
+    },
+    {
+      "url": "https://www.bc.edu/content/bc-web/admission/apply/transfer.html",
+      "status": 200,
+      "bytes": 138655,
+      "error": null,
+      "file": "bc_transfer.html"
+    },
+    {
+      "url": "https://admissions.northeastern.edu/application-information/transfer-applicants/",
+      "status": 200,
+      "bytes": 316436,
+      "error": null,
+      "file": "northeastern_transfer.html"
+    },
+    {
+      "url": "https://admissions.tufts.edu/apply/applying-as-a-transfer-candida/",
+      "status": 200,
+      "bytes": 25835,
+      "error": null,
+      "file": "tufts_transfer.html"
+    },
+    {
+      "url": "https://www.brandeis.edu/admissions/apply/application-process/transfer/index.html",
+      "status": 403,
+      "bytes": 118,
+      "error": "HTTP Error 403: Forbidden",
+      "file": "brandeis_transfer.html"
+    },
+    {
+      "url": "https://www.mit.edu/admissions/",
+      "status": 200,
+      "bytes": 115,
+      "error": null,
+      "file": "mit_admissions.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "status": 200,
+      "bytes": 33281,
+      "error": null,
+      "file": "mapped_biology_umboston.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/chemistry_umboston.asp?from=3&ccprog=Chemical+Science+Concentration+(AA)",
+      "status": 200,
+      "bytes": 29576,
+      "error": null,
+      "file": "mapped_chemistry_umboston.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/communications_umboston.asp?from=3&ccprog=Communication+Concentration+(AA)",
+      "status": 200,
+      "bytes": 27340,
+      "error": null,
+      "file": "mapped_communications_umboston.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)",
+      "status": 200,
+      "bytes": 28122,
+      "error": null,
+      "file": "mapped_math_umboston.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umamherst.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "status": 200,
+      "bytes": 30248,
+      "error": null,
+      "file": "mapped_economics_umamherst.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "status": 200,
+      "bytes": 26866,
+      "error": null,
+      "file": "mapped_economics_umboston.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umlowell.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "status": 200,
+      "bytes": 27186,
+      "error": null,
+      "file": "mapped_economics_umlowell.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umdartmouth.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "status": 200,
+      "bytes": 27019,
+      "error": null,
+      "file": "mapped_economics_umdartmouth.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/business_umboston.asp?from=3&ccprog=Business+Transfer+(AA)",
+      "status": 200,
+      "bytes": 30214,
+      "error": null,
+      "file": "mapped_business_umboston.asp.html"
+    }
+  ]
+}
