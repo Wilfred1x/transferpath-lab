@@ -125,7 +125,7 @@ export function Layout() {
         >
           <div className="sticky top-0 flex max-h-screen flex-col gap-3 overflow-y-auto p-3">
             <div className="border-b border-zinc-100 pb-3 dark:border-zinc-800">
-              <NavLink to="/" className="block hover:opacity-90">
+              <NavLink to="/" className="block hover:opacity-90" aria-label="TransferPath Lab v1.1.3">
                 {!sidebarCollapsed ? (
                   <>
                     <p className="text-xs font-medium uppercase tracking-wide text-teal-700 dark:text-teal-400">

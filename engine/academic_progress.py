@@ -145,6 +145,10 @@ def summarize_credits(
     return {
         "credits_attempted": attempted,
         "credits_earned": earned,
-        "passing_course_count": len(passing_completed_set(completed_course_ids, grades, attempts_by_course=attempts_by_course)),
+        "passing_course_count": len(
+            passing_completed_set(
+                completed_course_ids, grades, attempts_by_course=attempts_by_course
+            )
+        ),
         "satisfied_degree_slots": satisfied_degree_slots,
     }
