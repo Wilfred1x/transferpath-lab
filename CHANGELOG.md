@@ -1,6 +1,13 @@
 # Changelog
 
-## [Unreleased] — Milestone 4 (pending SHA)
+## [Unreleased] — Milestone 5 (pending SHA)
+
+- Crossref-verified literature review (18 DOIs), `paper/references.bib`, study protocol, executed notebooks.
+- `scripts/build_publications.py` PDFs in `paper/output/` and `web/public/publications/`.
+- Full `docs/` set including 49-section `MASTERY_GUIDE.md`.
+- Publications, Methodology, Documentation web routes; CI literature/benchmark/publication steps.
+
+## [Unreleased] — Milestone 4 — `5abe7e4`
 
 - Semester Planner, Scenario Lab charts, university comparison export, advisor JSON/CSV, data quality dashboard, feedback page, expanded tests.
 

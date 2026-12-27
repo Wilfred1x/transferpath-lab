@@ -1,0 +1,24 @@
+{
+  "description": "DOI seeds for verify_literature.py — every entry verified via api.crossref.org at build time.",
+  "retrieval_date": "2026-12-27",
+  "seeds": [
+    { "doi": "10.1177/0091552117724197", "theme": "community_college_transfer" },
+    { "doi": "10.1632/adfl.44.2.69", "theme": "transfer_credit" },
+    { "doi": "10.1080/10668926.2013.861375", "theme": "reverse_transfer" },
+    { "doi": "10.1080/10668920500248845", "theme": "transfer_transition" },
+    { "doi": "10.1371/journal.pone.0174683", "theme": "transfer_outcomes" },
+    { "doi": "10.1353/rhe.1995.0022", "theme": "community_college_transfer" },
+    { "doi": "10.1177/0091552115594880", "theme": "transfer_pathways" },
+    { "doi": "10.1080/10668926.2018.1556358", "theme": "reverse_transfer" },
+    { "doi": "10.1080/10668920050137228", "theme": "transfer_shock" },
+    { "doi": "10.1080/1066892970210301", "theme": "transfer_shock" },
+    { "doi": "10.7208/chicago/9780226041223.001.0001", "theme": "human_capital" },
+    { "doi": "10.1177/0091552116633293", "theme": "academic_advising" },
+    { "doi": "10.1080/10668926.2020.1798304", "theme": "academic_advising" },
+    { "doi": "10.3390/a19040308", "theme": "prerequisite_curriculum" },
+    { "doi": "10.21203/rs.3.rs-12103297/v1", "theme": "operations_research_education" },
+    { "doi": "10.3982/ecta10984", "theme": "information_frictions" },
+    { "doi": "10.1016/j.jebo.2018.04.006", "theme": "behavioral_economics" },
+    { "doi": "10.1257/jep.28.3.127", "theme": "opportunity_cost_education" }
+  ]
+}

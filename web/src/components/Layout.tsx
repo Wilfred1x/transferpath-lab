@@ -22,6 +22,9 @@ const navItems: Array<{ to: string; label: string }> = [
   { to: '/privacy', label: 'Privacy' },
   { to: '/about', label: 'About' },
   { to: '/research-lab', label: 'Research Lab' },
+  { to: '/publications', label: 'Publications' },
+  { to: '/methodology', label: 'Methodology' },
+  { to: '/documentation', label: 'Documentation' },
   { to: '/scenario-lab', label: 'Scenario Lab' },
 ]
 

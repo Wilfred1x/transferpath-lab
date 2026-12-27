@@ -1,0 +1,31 @@
+[
+  {
+    "file": "executive_research_brief.pdf",
+    "sha256": "28e7de1babc3cb425537b4966105b1bcb79eae7dd5b17cce7f48914b25f3ee60",
+    "pages": "see pdftotext"
+  },
+  {
+    "file": "main_working_paper.pdf",
+    "sha256": "0ee2a6ed6755006b87fc2b741c833b1e1e64d343202345fa1d4e46ae7eca76b0",
+    "pages": "see pdftotext"
+  },
+  {
+    "file": "technical_appendix.pdf",
+    "sha256": "dd90d6fc1db54bf9cd6e2ca670cf4e408847240b783b3c7dec6068251a4a7a08",
+    "pages": "see pdftotext"
+  },
+  {
+    "file": "algorithm_benchmark_report.pdf",
+    "sha256": "ffb2954319d4588b2aef4cc59d7942a51d61cdaabea237fe26ee8d89c558c7d1",
+    "pages": "see pdftotext"
+  },
+  {
+    "file": "proposed_empirical_study_protocol.pdf",
+    "sha256": "198e48188eae7ce910811b5cf1a5a48c67cb58c08e5ea00006531eab8dad1f38",
+    "pages": "see pdftotext"
+  },
+  {
+    "file": "academic_research_poster.pdf",
+    "sha256": "3ec409eef64f68ffb33587661cd8791f7dc092d2f402ddda3439336fb7bea784"
+  }
+]

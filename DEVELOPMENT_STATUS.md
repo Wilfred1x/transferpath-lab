@@ -11,16 +11,17 @@
 | M1 — Data & validation | `9e312d2` | Complete |
 | M2 — Engines & web app | `12a1d7c` | Complete |
 | M3 — Optimizer & benchmarks | `23ed32b` | Complete |
-| M4 — Product maturity | (pending push) | Complete locally |
+| M4 — Product maturity | `5abe7e4` | Complete |
+| M5 — Research & publications | (pending push) | Complete locally |
 
 ## Verification (local, 2026-12-27)
 
 | Check | Result |
 | --- | --- |
 | `ruff check` | pass |
-| `pytest` | **12 passed**, 0 failed |
+| `pytest` | **16 passed**, 0 failed |
 | `npm run typecheck` (web) | pass |
-| `vitest run` (web) | **5 passed**, 0 failed |
+| `vitest run` (web) | **9 passed**, 0 failed |
 | `npm run build` (web) | pass |
 | `scripts/benchmark_algorithms.py` | **13** synthetic scenarios |
 

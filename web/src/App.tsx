@@ -21,6 +21,9 @@ import { ResearchLab } from './pages/ResearchLab'
 import { ScenarioLab } from './pages/ScenarioLab'
 import { SemesterPlanner } from './pages/SemesterPlanner'
 import { Feedback } from './pages/Feedback'
+import { Publications } from './pages/Publications'
+import { Methodology } from './pages/Methodology'
+import { Documentation } from './pages/Documentation'
 
 export default function App() {
   return (
@@ -47,6 +50,9 @@ export default function App() {
               <Route path="privacy" element={<Privacy />} />
               <Route path="about" element={<About />} />
               <Route path="research-lab" element={<ResearchLab />} />
+              <Route path="publications" element={<Publications />} />
+              <Route path="methodology" element={<Methodology />} />
+              <Route path="documentation" element={<Documentation />} />
               <Route path="scenario-lab" element={<ScenarioLab />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>

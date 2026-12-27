@@ -31,6 +31,15 @@ web-build:
 benchmark:
 	python3 scripts/benchmark_algorithms.py
 
-pipeline: acquire validate lint test web-typecheck web-test web-build benchmark
+literature:
+	python3 scripts/verify_literature.py
 
-ci: lint test validate web-typecheck web-test web-build
+notebooks:
+	PYTHONPATH=. python3 scripts/execute_notebooks.py
+
+publications:
+	PYTHONPATH=. python3 scripts/build_publications.py
+
+pipeline: acquire validate lint test literature benchmark notebooks publications web-typecheck web-test web-build
+
+ci: lint test validate literature benchmark publications web-typecheck web-test web-build

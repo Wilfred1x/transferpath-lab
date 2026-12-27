@@ -26,7 +26,7 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev,optimize]"
+          pip install -e ".[dev,optimize,publish]"
       - name: Acquire data (verify fetch pipeline)
         run: python scripts/acquire_data.py
       - name: Ruff
@@ -35,6 +35,14 @@ jobs:
         run: python -m pytest tests -q
       - name: Validate data
         run: python scripts/validate_data.py
+      - name: Verify literature (Crossref)
+        run: python scripts/verify_literature.py
+      - name: Benchmark algorithms
+        run: python scripts/benchmark_algorithms.py
+      - name: Build publications
+        run: python scripts/build_publications.py
+      - name: Execute notebooks
+        run: PYTHONPATH=. python scripts/execute_notebooks.py
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

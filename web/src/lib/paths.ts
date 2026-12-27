@@ -5,6 +5,11 @@ export function dataUrl(relative: string): string {
   return `${base}${clean}`
 }
 
+export function pubUrl(relative: string): string {
+  const clean = relative.replace(/^\//, '')
+  return `${base}publications/${clean}`
+}
+
 export const DATA_PATHS = {
   institutions: 'data/institutions/institutions.json',
   sourceRegistry: 'data/institutions/source_registry.json',

@@ -10,8 +10,8 @@
       "advanced_terms": 3,
       "baseline_cost_usd": 10404.0,
       "advanced_cost_usd": 10404.0,
-      "baseline_runtime_ms": 0.09,
-      "advanced_runtime_ms": 526.22,
+      "baseline_runtime_ms": 0.1,
+      "advanced_runtime_ms": 535.84,
       "advanced_optimality": "Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",
       "constraint_violations": 0
     },
@@ -25,8 +25,8 @@
       "advanced_terms": 7,
       "baseline_cost_usd": 17340.0,
       "advanced_cost_usd": 24276.0,
-      "baseline_runtime_ms": 0.25,
-      "advanced_runtime_ms": 68.91,
+      "baseline_runtime_ms": 0.29,
+      "advanced_runtime_ms": 68.3,
       "advanced_optimality": "Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",
       "constraint_violations": 0
     },
@@ -40,8 +40,8 @@
       "advanced_terms": 5,
       "baseline_cost_usd": 17340.0,
       "advanced_cost_usd": 17340.0,
-      "baseline_runtime_ms": 0.11,
-      "advanced_runtime_ms": 38.0,
+      "baseline_runtime_ms": 0.12,
+      "advanced_runtime_ms": 39.74,
       "advanced_optimality": "Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",
       "constraint_violations": 0
     },
@@ -55,8 +55,8 @@
       "advanced_terms": 7,
       "baseline_cost_usd": 24276.0,
       "advanced_cost_usd": 24276.0,
-      "baseline_runtime_ms": 0.22,
-      "advanced_runtime_ms": 26.61,
+      "baseline_runtime_ms": 0.36,
+      "advanced_runtime_ms": 25.8,
       "advanced_optimality": "MILP infeasible or solver failed; heuristic schedule returned",
       "constraint_violations": 0
     },
@@ -70,8 +70,8 @@
       "advanced_terms": 22,
       "baseline_cost_usd": 76296.0,
       "advanced_cost_usd": 76296.0,
-      "baseline_runtime_ms": 0.4,
-      "advanced_runtime_ms": 71.62,
+      "baseline_runtime_ms": 0.47,
+      "advanced_runtime_ms": 71.75,
       "advanced_optimality": "MILP infeasible or solver failed; heuristic schedule returned",
       "constraint_violations": 0
     },
@@ -85,8 +85,8 @@
       "advanced_terms": 4,
       "baseline_cost_usd": 6936.0,
       "advanced_cost_usd": 13872.0,
-      "baseline_runtime_ms": 0.08,
-      "advanced_runtime_ms": 47.3,
+      "baseline_runtime_ms": 0.09,
+      "advanced_runtime_ms": 48.0,
       "advanced_optimality": "Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",
       "constraint_violations": 0
     },
@@ -100,8 +100,8 @@
       "advanced_terms": 3,
       "baseline_cost_usd": 10404.0,
       "advanced_cost_usd": 10404.0,
-      "baseline_runtime_ms": 0.1,
-      "advanced_runtime_ms": 29.17,
+      "baseline_runtime_ms": 0.11,
+      "advanced_runtime_ms": 28.7,
       "advanced_optimality": "Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",
       "constraint_violations": 0
     },
@@ -115,8 +115,8 @@
       "advanced_terms": 6,
       "baseline_cost_usd": 20808.0,
       "advanced_cost_usd": 20808.0,
-      "baseline_runtime_ms": 0.26,
-      "advanced_runtime_ms": 68.66,
+      "baseline_runtime_ms": 0.19,
+      "advanced_runtime_ms": 67.06,
       "advanced_optimality": "Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",
       "constraint_violations": 0
     },
@@ -130,8 +130,8 @@
       "advanced_terms": 7,
       "baseline_cost_usd": 24276.0,
       "advanced_cost_usd": 24276.0,
-      "baseline_runtime_ms": 0.25,
-      "advanced_runtime_ms": 74.61,
+      "baseline_runtime_ms": 0.26,
+      "advanced_runtime_ms": 73.19,
       "advanced_optimality": "Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",
       "constraint_violations": 0
     },
@@ -146,7 +146,7 @@
       "baseline_cost_usd": 6936.0,
       "advanced_cost_usd": 10404.0,
       "baseline_runtime_ms": 0.1,
-      "advanced_runtime_ms": 20.9,
+      "advanced_runtime_ms": 19.99,
       "advanced_optimality": "Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",
       "constraint_violations": 0
     },
@@ -161,7 +161,7 @@
       "baseline_cost_usd": 10404.0,
       "advanced_cost_usd": 10404.0,
       "baseline_runtime_ms": 0.09,
-      "advanced_runtime_ms": 29.26,
+      "advanced_runtime_ms": 27.84,
       "advanced_optimality": "Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",
       "constraint_violations": 0
     },
@@ -176,7 +176,7 @@
       "baseline_cost_usd": 3468.0,
       "advanced_cost_usd": 6936.0,
       "baseline_runtime_ms": 0.07,
-      "advanced_runtime_ms": 14.35,
+      "advanced_runtime_ms": 13.1,
       "advanced_optimality": "Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",
       "constraint_violations": 0
     },
@@ -190,8 +190,8 @@
       "advanced_terms": 27,
       "baseline_cost_usd": 93636.0,
       "advanced_cost_usd": 93636.0,
-      "baseline_runtime_ms": 0.52,
-      "advanced_runtime_ms": 2.62,
+      "baseline_runtime_ms": 0.51,
+      "advanced_runtime_ms": 2.49,
       "advanced_optimality": "MILP infeasible or solver failed; heuristic schedule returned",
       "constraint_violations": 0
     }
