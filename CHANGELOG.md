@@ -1,6 +1,11 @@
 # Changelog
 
-## [Unreleased] — Milestone 5 (pending SHA)
+## [1.0.0] - 2026-12-27
+
+### Milestone 6
+- `AUDIT_REPORT.md`, `scripts/verify_pdfs.py`, version bump, requirement matrix in `DEVELOPMENT_STATUS.md`.
+
+### Milestone 5 — `83485ec`
 
 - Crossref-verified literature review (18 DOIs), `paper/references.bib`, study protocol, executed notebooks.
 - `scripts/build_publications.py` PDFs in `paper/output/` and `web/public/publications/`.

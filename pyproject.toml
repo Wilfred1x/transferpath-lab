@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "transferpath-lab"
-version = "0.1.0"
+version = "1.0.0"
 description = "Information Frictions and the Economic Costs of Community College Transfer"
 readme = "README.md"
 license = { text = "MIT" }
@@ -17,7 +17,7 @@ dependencies = [
 [project.optional-dependencies]
 optimize = ["scipy>=1.11", "ortools>=9.9"]
 dev = ["pytest>=8.0", "ruff>=0.6"]
-publish = ["reportlab>=4.0"]
+publish = ["reportlab>=4.0", "pypdf>=4.0"]
 research = ["nbconvert>=7.0", "jupyter>=1.0"]
 
 [tool.setuptools.packages.find]

@@ -40,6 +40,9 @@ notebooks:
 publications:
 	PYTHONPATH=. python3 scripts/build_publications.py
 
-pipeline: acquire validate lint test literature benchmark notebooks publications web-typecheck web-test web-build
+verify-pdfs:
+	python3 scripts/verify_pdfs.py
 
-ci: lint test validate literature benchmark publications web-typecheck web-test web-build
+pipeline: acquire validate lint test literature benchmark notebooks publications verify-pdfs web-typecheck web-test web-build
+
+ci: lint test validate literature benchmark publications verify-pdfs web-typecheck web-test web-build

@@ -28,11 +28,11 @@ TransferPath Lab is not affiliated with or endorsed by BHCC, the Massachusetts D
 
 ```bash
 make install-dev
-make acquire
-make validate
-make test
-cd web && npm ci && npm run build
+make pipeline    # acquire, validate, tests, literature, benchmarks, publications, web build
 ```
+
+Publications: `make publications` → `paper/output/` and `web/public/publications/`.  
+Audit: see `AUDIT_REPORT.md` (v1.0.0 self-audit).
 
 ## Citation
 

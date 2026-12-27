@@ -1,31 +1,31 @@
 [
   {
     "file": "executive_research_brief.pdf",
-    "sha256": "28e7de1babc3cb425537b4966105b1bcb79eae7dd5b17cce7f48914b25f3ee60",
+    "sha256": "29b462d064a1dc59798addbf2dd3d03448fda1912dc1e3489ead6dabbba05658",
     "pages": "see pdftotext"
   },
   {
     "file": "main_working_paper.pdf",
-    "sha256": "0ee2a6ed6755006b87fc2b741c833b1e1e64d343202345fa1d4e46ae7eca76b0",
+    "sha256": "012d4300e1f82d5dbb05c47734214d0836ba09dab0f05e0a2b072768a34da99e",
     "pages": "see pdftotext"
   },
   {
     "file": "technical_appendix.pdf",
-    "sha256": "dd90d6fc1db54bf9cd6e2ca670cf4e408847240b783b3c7dec6068251a4a7a08",
+    "sha256": "043aec53d354f7e51e9e2647c1144fe966b5cbe6569cdc2e385c49848a990ea5",
     "pages": "see pdftotext"
   },
   {
     "file": "algorithm_benchmark_report.pdf",
-    "sha256": "ffb2954319d4588b2aef4cc59d7942a51d61cdaabea237fe26ee8d89c558c7d1",
+    "sha256": "1476e901e7973fc57f113ac632e56d2e3cc4d8a68cfec0fa68d3975be9366332",
     "pages": "see pdftotext"
   },
   {
     "file": "proposed_empirical_study_protocol.pdf",
-    "sha256": "198e48188eae7ce910811b5cf1a5a48c67cb58c08e5ea00006531eab8dad1f38",
+    "sha256": "f3c089b5f25f37534f196a72c9de02103df61591f2ae10420f99177c385d0eae",
     "pages": "see pdftotext"
   },
   {
     "file": "academic_research_poster.pdf",
-    "sha256": "3ec409eef64f68ffb33587661cd8791f7dc092d2f402ddda3439336fb7bea784"
+    "sha256": "d7ce9b8d9cc252748a73f9820059102db95cee625c25a5a63b00c969214b8af1"
   }
 ]

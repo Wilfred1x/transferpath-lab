@@ -1,42 +1,49 @@
-# Development Status
+# Development Status — v1.0.0
 
 **Author:** Wilfred Assolloh, Bunker Hill Community College (`wilfred.assolloh@bhcc.edu`)
 
 **Live demo:** https://wilfred1x.github.io/transferpath-lab/
 
-## Milestones (2026-12-27)
+## Milestones
 
-| Milestone | Commit (main) | Status |
+| Milestone | Commit | Status |
 | --- | --- | --- |
 | M1 — Data & validation | `9e312d2` | Complete |
 | M2 — Engines & web app | `12a1d7c` | Complete |
 | M3 — Optimizer & benchmarks | `23ed32b` | Complete |
 | M4 — Product maturity | `5abe7e4` | Complete |
-| M5 — Research & publications | (pending push) | Complete locally |
+| M5 — Research & publications | `83485ec` | Complete |
+| M6 — Audit & v1.0.0 | (pending push) | Complete locally |
 
-## Verification (local, 2026-12-27)
+## Verification (2026-12-27)
 
 | Check | Result |
 | --- | --- |
 | `ruff check` | pass |
-| `pytest` | **16 passed**, 0 failed |
-| `npm run typecheck` (web) | pass |
-| `vitest run` (web) | **9 passed**, 0 failed |
-| `npm run build` (web) | pass |
-| `scripts/benchmark_algorithms.py` | **13** synthetic scenarios |
+| `pytest` | **17 passed**, 0 failed |
+| `npm run typecheck` | pass |
+| `vitest run` | **9 passed**, 0 failed |
+| `npm run build` | pass |
+| `scripts/validate_data.py` | valid |
+| `scripts/verify_literature.py` | 18 verified DOIs |
+| `scripts/benchmark_algorithms.py` | 13 scenarios |
+| `scripts/verify_pdfs.py` | pass (pdftotext) |
 
-## Institutional data coverage
+## Requirement matrix
 
-| Source | Coverage |
-| --- | --- |
-| BHCC tuition (Spring 2027 table) | Verified per-credit totals |
-| MassTransfer A2B maps & linked pathways | 6 documented pathways; 41 equivalency rows |
-| BHCC courses | 27 rows from public A2B map parsing (no fabricated CSC catalog rows) |
-| UMass Boston / Amherst / Dartmouth tuition | Verified where HTML tables fetched |
-| UMass Lowell tuition | `partial` (JS-rendered official page) |
-| Private institutions (MIT, Harvard, BU, BC, Northeastern, Tufts, Brandeis) | Transfer URLs fetched; equivalencies default `institutional_review_required` |
+| Requirement | Status | Notes |
+| --- | --- | --- |
+| Provenance-tagged institutional data | **Verified** | `validate_data.py`; 27 BHCC courses from public maps |
+| Dual Python/TS engines | **Tested** | pytest + vitest parity |
+| MILP optimizer (Python) | **Implemented** | SciPy; heuristic browser fallback labeled |
+| Pareto frontier optimizer | **Deferred** | See `AUDIT_REPORT.md` M1 |
+| Full BHCC catalog scrape | **Blocked** | catalog.bhcc.edu blocked to bot |
+| Literature review (Crossref) | **Verified** | 18 DOIs, `verification_report.json` |
+| Publication PDFs | **Implemented** | `paper/output/`, `web/public/publications/` |
+| Executed notebooks | **Implemented** | `scripts/execute_notebooks.py` |
+| WCAG-oriented UI | **Implemented** | Skip link, ARIA, themes (M4) |
+| IRB / human subjects | **N/A** | Protocol proposed only, unapproved |
 
 ## Known limitations
 
-- `catalog.bhcc.edu` returned empty/blocked responses during acquisition (documented in `data/DATA_DICTIONARY.md`).
-- Browser optimizer is explicitly heuristic; Python path uses SciPy MILP when available in CI.
+See `docs/LIMITATIONS.md` and `AUDIT_REPORT.md`.

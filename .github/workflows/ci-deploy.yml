@@ -39,8 +39,12 @@ jobs:
         run: python scripts/verify_literature.py
       - name: Benchmark algorithms
         run: python scripts/benchmark_algorithms.py
+      - name: Install poppler (pdftotext)
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Build publications
         run: python scripts/build_publications.py
+      - name: Verify PDFs
+        run: python scripts/verify_pdfs.py
       - name: Execute notebooks
         run: PYTHONPATH=. python scripts/execute_notebooks.py
       - uses: actions/setup-node@v4
