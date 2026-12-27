@@ -13,7 +13,7 @@
 | M3 — Optimizer & benchmarks | `23ed32b` | Complete |
 | M4 — Product maturity | `5abe7e4` | Complete |
 | M5 — Research & publications | `83485ec` | Complete |
-| M6 — Audit & v1.0.0 | (pending push) | Complete locally |
+| M6 — Audit & v1.0.0 | `5a737d9` (tag `v1.0.0`) | Complete |
 
 ## Verification (2026-12-27)
 
