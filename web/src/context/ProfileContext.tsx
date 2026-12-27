@@ -67,7 +67,10 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     resetStorage: () => persist({ version: 1, profiles: [], activeProfileId: null, updatedAt: new Date().toISOString() }),
     loadSyntheticDemo: (id) => {
       const demo = SYNTHETIC_DEMO_PROFILES.find((p) => p.id === id)
-      if (demo) upsertProfile({ ...demo, id: `${demo.id}-${Date.now()}` })
+      if (!demo) return
+      const duplicate = dashboard.profiles.some((p) => p.synthetic && p.label === demo.label)
+      if (duplicate) return
+      upsertProfile({ ...demo, id: `${demo.id}-${Date.now()}` })
     },
     demoProfiles: SYNTHETIC_DEMO_PROFILES,
     createBlankProfile: blankProfile,

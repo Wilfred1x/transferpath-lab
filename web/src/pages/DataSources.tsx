@@ -32,7 +32,7 @@ export function DataSources() {
         <>
           <PageHeader
             title="Data Quality & Provenance Dashboard"
-            description="Static JSON copied from the repository data/ folder. Retrieval date 2026-12-27 on provenance fields."
+            description="Static JSON copied from the repository data/ folder (v1.1.0). Retrieval date 2026-12-27 on provenance fields."
           />
           <div className="grid gap-4 md:grid-cols-2">
             <Card title="Validation summary">

@@ -4,6 +4,7 @@ import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
 import { downloadText } from '../lib/download'
 import { perCreditTotal } from '../engine/economicModel'
+import { formatUsdOrUnknown } from '../lib/money'
 import type { Institution } from '../types/data'
 import {
   DEFAULT_COMPARE_WEIGHTS,
@@ -136,7 +137,8 @@ export function UniversityExplorer() {
                           {inst.type} · MassTransfer: {inst.masstransfer_participant ? 'yes' : 'no'}
                         </p>
                         <p className="mt-1">
-                          Per-credit: {rate != null ? `$${rate.toFixed(2)}` : 'not in dataset'}
+                          Per-credit (official):{' '}
+                          {rate != null ? `$${rate.toFixed(2)}` : formatUsdOrUnknown(null)}
                         </p>
                         {inst.known_limitations?.length ? (
                           <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">{inst.known_limitations[0]}</p>

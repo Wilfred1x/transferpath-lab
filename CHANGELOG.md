@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.0] - 2026-12-27
+
+### Application overhaul
+- **Navigation:** collapsible vertical sidebar (My Workspace, Explore, Research, Support), mobile drawer, breadcrumbs, profile switcher, persistent theme toggle.
+- **Performance:** route-level `React.lazy` + Suspense; Vite manual vendor chunks; main entry bundle split (no chunk-size warnings).
+- **Prerequisite Explorer:** reverse-adjacency downstream unlocks in focus mode; Unconnected tab; critical-path highlighting; zoom/fit/reset/fullscreen; searchable topological order; table/list toggle.
+- **Tuition integrity:** `null` rates stay missing (`Unknown / Verify`); combined totals only when both CC and university costs known; university comparison excludes null tuition from weighted tuition dimension; negative inputs rejected in Economic Simulator.
+- **Benchmark diagnostics:** flag 41-term horizon sentinels (`course_pool_filter: ALL`); omit from Research Lab charts; search + CSV/JSON export; Python benchmark costs omit sentinels.
+- **Workspace pages:** dashboard timestamps and delete confirmations; duplicate demo profile guard; paginated academic profile manager; semester planner four-state heuristic banner; Transfer Tracker checklist (`localStorage`) + ONE_OF panel.
+
+### Tests
+- Vitest: reverse adjacency (MAT 281, BIO 195, CHM 201), tuition totals, sentinel exclusion, university compare.
+- Pytest: `test_v110_prereq_reverse.py`, `test_v110_benchmark_sentinels.py`.
+
 ## [1.0.2] - 2026-12-27
 
 ### UI & UX polish (browser audit)

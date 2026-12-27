@@ -91,6 +91,47 @@ export function subjectPrefix(code: string): string {
   return m ? m[1]! : code.slice(0, 3)
 }
 
+/** Forward: course -> prerequisite courses required before it. */
+export function buildReverseAdjacency(courses: Course[]): Map<string, Set<string>> {
+  const forward = buildAdjacency(courses)
+  const reverse = new Map<string, Set<string>>()
+  for (const c of courses) reverse.set(c.id, new Set())
+  for (const [cid, deps] of forward) {
+    for (const dep of deps) {
+      if (!reverse.has(dep)) reverse.set(dep, new Set())
+      reverse.get(dep)!.add(cid)
+    }
+  }
+  return reverse
+}
+
+/** Seeds plus prerequisite ancestors and/or downstream unlocks (dependents). */
+export function subgraphAroundSeeds(
+  courses: Course[],
+  seedIds: Iterable<string>,
+  opts?: { includeUpstream?: boolean; includeDownstream?: boolean },
+): Course[] {
+  const includeUpstream = opts?.includeUpstream !== false
+  const includeDownstream = opts?.includeDownstream !== false
+  const coursesMap = Object.fromEntries(courses.map((c) => [c.id, c]))
+  const forward = buildAdjacency(courses)
+  const reverse = buildReverseAdjacency(courses)
+  const include = new Set<string>()
+  const stack = [...seedIds]
+  while (stack.length) {
+    const cid = stack.pop()!
+    if (!coursesMap[cid] || include.has(cid)) continue
+    include.add(cid)
+    if (includeUpstream) {
+      for (const dep of forward.get(cid) ?? []) stack.push(dep)
+    }
+    if (includeDownstream) {
+      for (const child of reverse.get(cid) ?? []) stack.push(child)
+    }
+  }
+  return courses.filter((c) => include.has(c.id))
+}
+
 /** Course ids in seeds plus all prerequisite ancestors in the subgraph. */
 export function subgraphWithPrerequisites(courses: Course[], seedIds: Iterable<string>): Course[] {
   const coursesMap = Object.fromEntries(courses.map((c) => [c.id, c]))
@@ -109,25 +150,86 @@ export function subgraphWithPrerequisites(courses: Course[], seedIds: Iterable<s
 export type NodeStatusClass = 'status-completed' | 'status-remaining' | 'status-inprogress' | 'status-bottleneck'
 
 export function bottleneckCourseIds(courses: Course[]): Set<string> {
-  const adj = buildAdjacency(courses)
-  const dependents = new Map<string, number>()
-  for (const c of courses) dependents.set(c.id, 0)
-  for (const [, deps] of adj) {
-    for (const dep of deps) {
-      dependents.set(dep, (dependents.get(dep) ?? 0) + 1)
-    }
-  }
+  const reverse = buildReverseAdjacency(courses)
   const out = new Set<string>()
-  for (const [id, count] of dependents) {
-    if (count >= 2) out.add(id)
+  for (const [id, children] of reverse) {
+    if (children.size >= 2) out.add(id)
   }
   return out
+}
+
+/** Courses with no prereqs and no dependents (isolated in prereq graph). */
+export function unconnectedCourses(courses: Course[]): Course[] {
+  const forward = buildAdjacency(courses)
+  const reverse = buildReverseAdjacency(courses)
+  return courses.filter((c) => {
+    const up = forward.get(c.id)?.size ?? 0
+    const down = reverse.get(c.id)?.size ?? 0
+    return up === 0 && down === 0
+  })
+}
+
+export function downstreamCourseIds(courses: Course[], seedId: string): string[] {
+  const reverse = buildReverseAdjacency(courses)
+  const out: string[] = []
+  const stack = [seedId]
+  const seen = new Set<string>()
+  while (stack.length) {
+    const cid = stack.pop()!
+    for (const child of reverse.get(cid) ?? []) {
+      if (seen.has(child)) continue
+      seen.add(child)
+      out.push(child)
+      stack.push(child)
+    }
+  }
+  return out.sort()
+}
+
+/** Longest prerequisite chain ending at target (critical path highlight). */
+export function criticalPathToTarget(courses: Course[], targetId: string): string[] {
+  const adj = buildAdjacency(courses)
+  const memo = new Map<string, number>()
+  const prev = new Map<string, string | null>()
+
+  function longestFrom(node: string): number {
+    if (memo.has(node)) return memo.get(node)!
+    const deps = [...(adj.get(node) ?? [])]
+    if (!deps.length) {
+      memo.set(node, 0)
+      prev.set(node, null)
+      return 0
+    }
+    let best = -1
+    let bestDep: string | null = null
+    for (const d of deps) {
+      const len = longestFrom(d) + 1
+      if (len > best) {
+        best = len
+        bestDep = d
+      }
+    }
+    prev.set(node, bestDep)
+    memo.set(node, best)
+    return best
+  }
+
+  longestFrom(targetId)
+  const path: string[] = []
+  let cur: string | null = targetId
+  while (cur) {
+    path.unshift(cur)
+    cur = prev.get(cur) ?? null
+    if (path.length > 64) break
+  }
+  return path
 }
 
 export function toCytoscapeElements(
   courses: Course[],
   opts?: {
     highlightIds?: Set<string>
+    criticalPathIds?: Set<string>
     statusById?: Map<string, NodeStatusClass>
     focusId?: string | null
   },
@@ -137,6 +239,7 @@ export function toCytoscapeElements(
   for (const c of courses) {
     const classes: string[] = []
     if (opts?.highlightIds?.has(c.id) || opts?.focusId === c.id) classes.push('highlight')
+    if (opts?.criticalPathIds?.has(c.id)) classes.push('critical-path')
     const st = opts?.statusById?.get(c.id)
     if (st) classes.push(st)
     const title =

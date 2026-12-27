@@ -26,7 +26,7 @@ export function Publications() {
     <>
       <PageHeader
         title="Publications"
-        description="Preliminary, unpublished research PDFs generated from repository outputs. Author: Wilfred Assolloh, BHCC."
+        description="Preliminary, unpublished research PDFs (v1.1.0 build). Author: Wilfred Assolloh, BHCC."
       />
       <Card title="Downloads">
         <ul className="list-disc pl-5 text-sm">

@@ -4,6 +4,8 @@ import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
 import { useProfile } from '../context/ProfileContext'
 import { DataGate } from '../components/DataGate'
+import { formatSavedTimestamp, formatPathwayHeadline, formatAuditScope } from '../lib/formatLabels'
+import { runDegreeAudit } from '../engine/degreeAudit'
 
 export function Dashboard() {
   const { dashboard, activeProfile, setActiveProfileId, deleteProfile, importJson, exportJson, resetStorage, createBlankProfile, upsertProfile } =
@@ -13,7 +15,7 @@ export function Dashboard() {
 
   return (
   <DataGate>
-    {() => (
+    {(data) => (
     <>
       <PageHeader
         title="Dashboard"
@@ -47,6 +49,7 @@ export function Dashboard() {
                     type="button"
                     className="text-xs text-red-700 underline dark:text-red-400"
                     onClick={() => {
+                      if (!window.confirm(`Delete profile "${p.label}" from this browser?`)) return
                       deleteProfile(p.id)
                       setMessage('Profile deleted.')
                     }}
@@ -119,7 +122,7 @@ export function Dashboard() {
               }
             }}
           />
-          <p className="mt-3 text-xs text-zinc-500">Last updated: {dashboard.updatedAt}</p>
+          <p className="mt-3 text-xs text-zinc-500">Last updated: {formatSavedTimestamp(dashboard.updatedAt)}</p>
         </Card>
       </div>
       {activeProfile ? (
@@ -128,8 +131,31 @@ export function Dashboard() {
             <strong>{activeProfile.label}</strong> — {activeProfile.name || 'No name set'}
           </p>
           <p className="mt-2 text-sm text-zinc-600">
-            Pathway: {activeProfile.pathwayId ?? 'not set'} · Destination:{' '}
-            {activeProfile.destinationInstitutionId ?? 'not set'}
+            {(() => {
+              const pw = data.pathways.find((p) => p.id === activeProfile.pathwayId)
+              const audit = activeProfile.pathwayId
+                ? runDegreeAudit({
+                    completedCourseIds: new Set(activeProfile.completedCourseIds),
+                    grades: activeProfile.grades,
+                    pathwayDocumentId: activeProfile.pathwayId,
+                    equivalencies: data.equivalencies,
+                    courses: data.courses,
+                    pathwayRequirements: data.pathwayRequirements,
+                  })
+                : null
+              const pathwayLabel = pw
+                ? formatPathwayHeadline(pw, data.institutions)
+                : activeProfile.pathwayId ?? 'Pathway not set'
+              const scopeLabel = audit ? formatAuditScope(audit.auditScope) : null
+              return (
+                <>
+                  Pathway: {pathwayLabel}
+                  {scopeLabel ? <span className="ml-1 text-xs text-amber-800 dark:text-amber-200">({scopeLabel})</span> : null}
+                  <br />
+                  Destination: {activeProfile.destinationInstitutionId ?? 'not set'}
+                </>
+              )
+            })()}
           </p>
           <Link className="mt-3 inline-block text-sm text-teal-700 underline dark:text-teal-400" to="/profile">
             Edit academic profile

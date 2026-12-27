@@ -1,12 +1,35 @@
+import { useEffect, useState } from 'react'
 import { DataGate } from '../components/DataGate'
 import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
+import { RequirementGroupsPanel } from '../components/RequirementGroupsPanel'
 import { useProfile } from '../context/ProfileContext'
 import { runDegreeAudit } from '../engine/degreeAudit'
 import { filterEquivalencies } from '../engine/equivalencies'
+import { resolveEquivalencyPathwayId } from '../engine/degreeAudit'
+import { loadTransferChecklist, saveTransferChecklist } from '../lib/transferChecklist'
+
+const DEFAULT_CHECKLIST = [
+  'Confirm destination admissions deadline',
+  'Request official BHCC transcript',
+  'Verify MassTransfer GPA rule on transferadvisor.org',
+  'Review ONE_OF arts / humanities choices on pathway sheet',
+  'Schedule department review for any departmental_review_required courses',
+  'Submit degree audit questions to BHCC advising',
+]
 
 export function TransferTracker() {
   const { activeProfile } = useProfile()
+  const [checklist, setChecklist] = useState<Record<string, boolean>>({})
+
+  useEffect(() => {
+    if (activeProfile) setChecklist(loadTransferChecklist(activeProfile.id))
+  }, [activeProfile?.id])
+
+  const persistChecklist = (next: Record<string, boolean>) => {
+    setChecklist(next)
+    if (activeProfile) saveTransferChecklist(activeProfile.id, next)
+  }
 
   return (
     <DataGate>
@@ -32,11 +55,14 @@ export function TransferTracker() {
           ? filterEquivalencies(data.equivalencies, { destinationInstitutionId: destId })
           : []
 
+        const eqPathway = resolveEquivalencyPathwayId(activeProfile?.pathwayId ?? null)
+        const spec = eqPathway ? data.pathwayRequirements.pathways[eqPathway] : undefined
+
         return (
           <>
             <PageHeader
-              title="Transfer Tracker"
-              description="Track completed courses with verified MassTransfer rows versus items needing institutional review."
+              title="Transfer Requirements Tracker"
+              description="Persistent checklist plus structured ONE_OF pathway requirements (v1.1.0)."
             />
             {!activeProfile ? (
               <p className="text-sm">Load a profile from Getting Started or Dashboard.</p>
@@ -53,6 +79,35 @@ export function TransferTracker() {
                 </Card>
               </div>
             )}
+            {activeProfile ? (
+              <Card title="Transfer checklist (saved in this browser)" className="mt-4">
+                <ul className="space-y-2 text-sm">
+                  {DEFAULT_CHECKLIST.map((item) => (
+                    <li key={item}>
+                      <label className="flex items-start gap-2">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(checklist[item])}
+                          onChange={(e) =>
+                            persistChecklist({ ...checklist, [item]: e.target.checked })
+                          }
+                        />
+                        <span>{item}</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            ) : null}
+            {spec ? (
+              <div className="mt-4">
+                <RequirementGroupsPanel
+                  spec={spec}
+                  courses={data.courses}
+                  completedCourseIds={new Set(activeProfile?.completedCourseIds ?? [])}
+                />
+              </div>
+            ) : null}
             {dest?.course_equivalency_default_classification ? (
               <Card title="Private / limited public equivalency" className="mt-4">
                 <p className="text-sm">
@@ -62,7 +117,8 @@ export function TransferTracker() {
             ) : null}
             {pendingReview.length > 0 && destId !== 'bhcc' ? (
               <p className="mt-4 text-xs text-zinc-500">
-                {pendingReview.length} rows tagged to destination id in dataset (many maps use &quot;unknown&quot; institution id).
+                {pendingReview.length} rows tagged to destination id in dataset (many maps use &quot;unknown&quot;
+                institution id).
               </p>
             ) : null}
           </>

@@ -4,10 +4,10 @@ import { DataGate } from '../components/DataGate'
 import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
 import { projectTransferCosts } from '../engine/economicModel'
+import { formatUsdOrUnknown, parsePositiveInput } from '../lib/money'
 
 function formatUsd(n: number | null | undefined): string {
-  if (n == null) return 'Not in dataset'
-  return `$${n.toLocaleString(undefined, { maximumFractionDigits: 0 })}`
+  return formatUsdOrUnknown(n)
 }
 
 export function EconomicSimulator() {
@@ -28,17 +28,13 @@ export function EconomicSimulator() {
           universityYears: uniYears,
         })
         const chartData = [
-          {
-            name: 'BHCC (direct)',
-            amount: projection.ccCostUsd ?? 0,
-            fill: '#0f766e',
-          },
-          {
-            name: 'University',
-            amount: projection.uniCostUsd ?? 0,
-            fill: '#4f46e5',
-          },
-        ].filter((d) => d.amount > 0)
+          projection.ccCostUsd != null
+            ? { name: 'BHCC (direct)', amount: projection.ccCostUsd, fill: '#0f766e' }
+            : null,
+          projection.uniCostUsd != null
+            ? { name: 'University', amount: projection.uniCostUsd, fill: '#4f46e5' }
+            : null,
+        ].filter((d): d is { name: string; amount: number; fill: string } => d != null)
 
         return (
           <>
@@ -60,7 +56,7 @@ export function EconomicSimulator() {
                     min={1}
                     className="mt-1 w-full rounded border border-zinc-300 px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
                     value={ccTerms}
-                    onChange={(e) => setCcTerms(Number(e.target.value))}
+                    onChange={(e) => setCcTerms(Math.max(1, parsePositiveInput(Number(e.target.value), ccTerms)))}
                   />
                 </label>
                 <label className="mt-3 block text-sm">
@@ -70,7 +66,7 @@ export function EconomicSimulator() {
                     min={1}
                     className="mt-1 w-full rounded border border-zinc-300 px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
                     value={ccCredits}
-                    onChange={(e) => setCcCredits(Number(e.target.value))}
+                    onChange={(e) => setCcCredits(Math.max(1, parsePositiveInput(Number(e.target.value), ccCredits)))}
                   />
                 </label>
                 <label className="mt-3 block text-sm">
@@ -81,7 +77,7 @@ export function EconomicSimulator() {
                     step={0.5}
                     className="mt-1 w-full rounded border border-zinc-300 px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
                     value={uniYears}
-                    onChange={(e) => setUniYears(Number(e.target.value))}
+                    onChange={(e) => setUniYears(Math.max(0, parsePositiveInput(Number(e.target.value), uniYears)))}
                   />
                 </label>
                 <label className="mt-3 block text-sm">

@@ -7,6 +7,7 @@ import { ErrorAlert } from '../components/ErrorAlert'
 import { useProfile } from '../context/ProfileContext'
 import { runDegreeAudit } from '../engine/degreeAudit'
 import { validateSemesterPlan } from '../engine/planValidation'
+import { buildPlannerHeuristicBanner } from '../engine/plannerHeuristic'
 import type { Course, EquivalencyRecord, PlannedTerm } from '../types/data'
 
 function newTerm(index: number): PlannedTerm {
@@ -56,6 +57,13 @@ function SemesterPlannerInner({
     terms.map((t) => t.courseIds),
     maxCredits,
   )
+  const scheduledCount = terms.reduce((n, t) => n + t.courseIds.length, 0)
+  const banner = buildPlannerHeuristicBanner({
+    poolCount: pool.length,
+    scheduledCount,
+    issues: validation.issues,
+    maxCreditsPerTerm: maxCredits,
+  })
 
   const persistTerms = (next: PlannedTerm[]) => {
     upsertProfile({ ...activeProfile, plannedTerms: next })
@@ -79,6 +87,26 @@ function SemesterPlannerInner({
         title="Interactive Semester Planner"
         description="Drag courses or use keyboard controls to arrange remaining pathway courses. Validates prerequisites and credit limits using catalog data only."
       />
+      <div
+        className={`mb-4 rounded-lg border px-3 py-2 text-sm ${
+          banner.state === 'blocked'
+            ? 'border-red-300 bg-red-50 dark:border-red-900 dark:bg-red-950/40'
+            : banner.state === 'feasible'
+              ? 'border-teal-300 bg-teal-50 dark:border-teal-900 dark:bg-teal-950/40'
+              : 'border-zinc-300 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900'
+        }`}
+        role="status"
+      >
+        <p className="font-medium">
+          {banner.state.toUpperCase()} · {banner.mode.replace(/_/g, ' ')} · {banner.feasibility}
+        </p>
+        <p className="mt-1">{banner.message}</p>
+        <ul className="mt-2 list-disc pl-5 text-xs text-zinc-600 dark:text-zinc-400">
+          {banner.assumptions.map((a) => (
+            <li key={a}>{a}</li>
+          ))}
+        </ul>
+      </div>
       {!validation.valid ? (
         <ErrorAlert
           title="Plan has blocking issues"
@@ -88,11 +116,7 @@ function SemesterPlannerInner({
             .map((i) => i.message)
             .join(' ')}
         />
-      ) : (
-        <p className="mb-4 text-sm text-teal-800 dark:text-teal-300" role="status">
-          Current plan passes prerequisite and credit-limit checks.
-        </p>
-      )}
+      ) : null}
       <div className="mb-4 flex flex-wrap gap-2">
         <label className="text-sm">
           Max credits per term

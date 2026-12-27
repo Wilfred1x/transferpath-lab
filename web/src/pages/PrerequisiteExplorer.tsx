@@ -10,15 +10,20 @@ import { activeCoursesForPathway } from '../engine/requirementGroups'
 import {
   bottleneckCourseIds,
   detectPrerequisiteCycles,
+  criticalPathToTarget,
+  downstreamCourseIds,
+  subgraphAroundSeeds,
   subgraphWithPrerequisites,
   subjectPrefix,
   toCytoscapeElements,
   topologicalOrder,
+  unconnectedCourses,
   type NodeStatusClass,
 } from '../engine/prerequisiteGraph'
 import { pathwaySeedCourseIds } from '../lib/pathwayCourses'
 
 type ViewMode = 'pathway' | 'department' | 'focus'
+type ContentTab = 'graph' | 'unconnected' | 'list'
 
 const DEPT_OPTIONS = ['MAT', 'ECO', 'ENG', 'BIO', 'CHM', 'ACC', 'COM', 'CIS', 'PSY'] as const
 
@@ -29,6 +34,8 @@ export function PrerequisiteExplorer() {
   const [viewMode, setViewMode] = useState<ViewMode>('pathway')
   const [department, setDepartment] = useState<string>('MAT')
   const [searchId, setSearchId] = useState('')
+  const [contentTab, setContentTab] = useState<ContentTab>('graph')
+  const [topoFilter, setTopoFilter] = useState('')
   const { activeProfile } = useProfile()
 
   return (
@@ -62,14 +69,28 @@ export function PrerequisiteExplorer() {
           const deptCourses = data.courses.filter((c) => subjectPrefix(c.code) === department)
           filtered = subgraphWithPrerequisites(data.courses, deptCourses.map((c) => c.id))
         } else if (viewMode === 'focus' && searchId) {
-          filtered = subgraphWithPrerequisites(data.courses, [searchId])
+          filtered = subgraphAroundSeeds(data.courses, [searchId], {
+            includeUpstream: true,
+            includeDownstream: true,
+          })
         } else if (viewMode === 'focus') {
-          filtered = selected ? subgraphWithPrerequisites(data.courses, [selected]) : []
+          filtered = selected
+            ? subgraphAroundSeeds(data.courses, [selected], {
+                includeUpstream: true,
+                includeDownstream: true,
+              })
+            : []
         }
+
+        const disconnected = unconnectedCourses(data.courses)
 
         const cycles = detectPrerequisiteCycles(filtered)
         const order = topologicalOrder(filtered)
         const bottlenecks = bottleneckCourseIds(filtered)
+        const focusId = searchId || selected
+        const criticalIds = focusId
+          ? new Set(criticalPathToTarget(filtered, focusId))
+          : undefined
         const completed = new Set(activeProfile?.completedCourseIds ?? [])
         const remainingSet = new Set(remaining)
 
@@ -99,6 +120,13 @@ export function PrerequisiteExplorer() {
             searchId={searchId}
             setSearchId={setSearchId}
             pathwayActive={Boolean(activeProfile?.pathwayId && seeds.size > 0)}
+            contentTab={contentTab}
+            setContentTab={setContentTab}
+            topoFilter={topoFilter}
+            setTopoFilter={setTopoFilter}
+            disconnected={disconnected}
+            criticalIds={criticalIds}
+            focusId={focusId}
           />
         )
       }}
@@ -123,6 +151,13 @@ function PrereqGraphView({
   searchId,
   setSearchId,
   pathwayActive,
+  contentTab,
+  setContentTab,
+  topoFilter,
+  setTopoFilter,
+  disconnected,
+  criticalIds,
+  focusId,
 }: {
   allCourses: import('../types/data').Course[]
   courses: import('../types/data').Course[]
@@ -140,7 +175,15 @@ function PrereqGraphView({
   searchId: string
   setSearchId: (s: string) => void
   pathwayActive: boolean
+  contentTab: ContentTab
+  setContentTab: (t: ContentTab) => void
+  topoFilter: string
+  setTopoFilter: (s: string) => void
+  disconnected: import('../types/data').Course[]
+  criticalIds?: Set<string>
+  focusId: string | null
 }) {
+  const graphShellRef = useRef<HTMLDivElement>(null)
   const highlight = useMemo(() => (selected ? new Set([selected]) : undefined), [selected])
 
   useEffect(() => {
@@ -154,6 +197,7 @@ function PrereqGraphView({
     }
     const elements = toCytoscapeElements(courses, {
       highlightIds: highlight,
+      criticalPathIds: criticalIds,
       statusById,
       focusId: selected,
     })
@@ -193,6 +237,10 @@ function PrereqGraphView({
           style: { 'border-width': '3px', 'border-color': '#fbbf24' },
         },
         {
+          selector: 'node.critical-path',
+          style: { 'border-width': '3px', 'border-color': '#e11d48' },
+        },
+        {
           selector: 'edge',
           style: {
             width: '2px',
@@ -219,10 +267,29 @@ function PrereqGraphView({
       cy.destroy()
       cyRef.current = null
     }
-  }, [courses, highlight, statusById, selected, containerRef, cyRef, setSelected])
+  }, [courses, highlight, criticalIds, statusById, selected, containerRef, cyRef, setSelected])
 
   const zoom = (factor: number) => cyRef.current?.zoom(cyRef.current.zoom() * factor)
   const fit = () => cyRef.current?.fit(undefined, 40)
+  const resetView = () => {
+    cyRef.current?.zoom(1)
+    cyRef.current?.center()
+  }
+  const toggleFullscreen = async () => {
+    const el = graphShellRef.current
+    if (!el) return
+    if (document.fullscreenElement) await document.exitFullscreen()
+    else await el.requestFullscreen()
+  }
+
+  const filteredOrder = order?.filter((id) => {
+    if (!topoFilter.trim()) return true
+    const c = allCourses.find((x) => x.id === id)
+    const q = topoFilter.toLowerCase()
+    return (c?.code ?? id).toLowerCase().includes(q) || (c?.title ?? '').toLowerCase().includes(q)
+  })
+
+  const downstream = focusId ? downstreamCourseIds(allCourses, focusId) : []
 
   return (
     <>
@@ -315,37 +382,118 @@ function PrereqGraphView({
         </div>
         <p className="mt-2 text-xs text-zinc-500">
           Showing {courses.length} course{courses.length === 1 ? '' : 's'} in this subgraph.
+          {focusId && downstream.length ? (
+            <span className="ml-1">
+              Downstream unlocks from focus: {downstream.length} course(s).
+            </span>
+          ) : null}
         </p>
+        <div className="mt-3 flex flex-wrap gap-2 text-sm">
+          {(
+            [
+              ['graph', 'Graph'],
+              ['unconnected', `Unconnected (${disconnected.length})`],
+              ['list', 'Table / list'],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className={`rounded-lg border px-3 py-1 text-xs ${
+                contentTab === id ? 'border-teal-600 bg-teal-50 dark:bg-teal-950/30' : 'border-zinc-300 dark:border-zinc-600'
+              }`}
+              onClick={() => setContentTab(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </Card>
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card title="Graph" className="lg:col-span-2">
-          <div className="mb-2 flex flex-wrap gap-2">
-            <button type="button" className="rounded border px-2 py-1 text-xs" onClick={() => zoom(1.2)}>
-              Zoom in
-            </button>
-            <button type="button" className="rounded border px-2 py-1 text-xs" onClick={() => zoom(0.85)}>
-              Zoom out
-            </button>
-            <button type="button" className="rounded border px-2 py-1 text-xs" onClick={fit}>
-              Fit to screen
-            </button>
-            {selected ? (
-              <button type="button" className="rounded border px-2 py-1 text-xs" onClick={() => setSelected(null)}>
-                Clear selection
-              </button>
-            ) : null}
-          </div>
-          {courses.length === 0 ? (
-            <p className="text-sm text-zinc-500">Choose a scope and course to render the graph.</p>
+        <Card title={contentTab === 'graph' ? 'Graph' : contentTab === 'unconnected' ? 'Unconnected courses' : 'Course list'} className="lg:col-span-2">
+          {contentTab === 'graph' ? (
+            <>
+              <div className="mb-2 flex flex-wrap gap-2">
+                <button type="button" className="rounded border px-2 py-1 text-xs" onClick={() => zoom(1.2)}>
+                  Zoom in
+                </button>
+                <button type="button" className="rounded border px-2 py-1 text-xs" onClick={() => zoom(0.85)}>
+                  Zoom out
+                </button>
+                <button type="button" className="rounded border px-2 py-1 text-xs" onClick={fit}>
+                  Fit
+                </button>
+                <button type="button" className="rounded border px-2 py-1 text-xs" onClick={resetView}>
+                  Reset view
+                </button>
+                <button type="button" className="rounded border px-2 py-1 text-xs" onClick={() => void toggleFullscreen()}>
+                  Fullscreen
+                </button>
+                {selected ? (
+                  <button type="button" className="rounded border px-2 py-1 text-xs" onClick={() => setSelected(null)}>
+                    Clear selection
+                  </button>
+                ) : null}
+              </div>
+              {courses.length === 0 ? (
+                <p className="text-sm text-zinc-500">Choose a scope and course to render the graph.</p>
+              ) : (
+                <div ref={graphShellRef} className="rounded-lg border border-zinc-200 dark:border-zinc-700">
+                  <div
+                    ref={containerRef}
+                    className="h-[520px] w-full bg-zinc-100 dark:bg-zinc-950"
+                  />
+                </div>
+              )}
+            </>
+          ) : contentTab === 'unconnected' ? (
+            <ul className="max-h-[540px] list-disc overflow-auto pl-5 text-sm">
+              {disconnected.slice(0, 500).map((c) => (
+                <li key={c.id}>
+                  {c.code} — {c.title}
+                </li>
+              ))}
+            </ul>
           ) : (
-            <div
-              ref={containerRef}
-              className="h-[520px] w-full rounded-lg border border-zinc-200 bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-950"
-            />
+            <div className="max-h-[540px] overflow-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-zinc-200 dark:border-zinc-700">
+                    <th className="py-1 pr-2">Code</th>
+                    <th className="py-1">Title</th>
+                    <th className="py-1">Credits</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {courses.map((c) => (
+                    <tr key={c.id} className="border-b border-zinc-100 dark:border-zinc-800">
+                      <td className="py-1 pr-2 font-mono">{c.code}</td>
+                      <td className="py-1">{c.title}</td>
+                      <td className="py-1 tabular-nums">{c.credits}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
           {selected ? (
             <p className="mt-2 text-sm">
               Selected: <CourseLabel courses={allCourses} courseId={selected} />
+              {criticalIds && criticalIds.size > 1 ? (
+                <span className="ml-2 text-xs text-rose-700 dark:text-rose-300">
+                  Critical path length: {criticalIds.size} nodes (red border).
+                </span>
+              ) : null}
+            </p>
+          ) : null}
+          {focusId && downstream.length ? (
+            <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
+              Unlocks:{' '}
+              {downstream
+                .slice(0, 8)
+                .map((id) => allCourses.find((c) => c.id === id)?.code ?? id)
+                .join(', ')}
+              {downstream.length > 8 ? ` +${downstream.length - 8} more` : ''}
             </p>
           ) : null}
         </Card>
@@ -362,9 +510,19 @@ function PrereqGraphView({
             )}
           </Card>
           <Card title="Topological order (subgraph)">
-            {order ? (
+            <label className="mb-2 block text-xs">
+              Search order
+              <input
+                type="search"
+                className="mt-1 w-full rounded border border-zinc-300 px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
+                value={topoFilter}
+                onChange={(e) => setTopoFilter(e.target.value)}
+                placeholder="Filter by code or title"
+              />
+            </label>
+            {order && filteredOrder ? (
               <ol className="max-h-64 list-decimal pl-5 text-xs">
-                {order.map((id) => {
+                {filteredOrder.map((id) => {
                   const c = allCourses.find((x) => x.id === id)
                   return <li key={id}>{c ? c.code : id}</li>
                 })}

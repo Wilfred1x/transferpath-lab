@@ -141,8 +141,8 @@ export function projectTransferCosts(
   }
 
   let totalCostUsd: number | null = null
-  if (ccCost != null || uniCost != null) {
-    totalCostUsd = (ccCost ?? 0) + (uniCost ?? 0)
+  if (ccCost != null && uniCost != null) {
+    totalCostUsd = ccCost + uniCost
   }
 
   return {

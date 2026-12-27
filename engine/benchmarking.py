@@ -11,6 +11,30 @@ from engine.economic_model import per_credit_total
 from engine.optimizer import optimize_schedule
 from engine.scheduler import schedule_courses
 
+SCHEDULER_HORIZON_TERMS = 40
+TERM_SENTINEL_THRESHOLD = SCHEDULER_HORIZON_TERMS + 1
+
+
+def _term_sentinel(sched: dict[str, Any]) -> bool:
+    terms = len(sched.get("terms", []))
+    if terms >= TERM_SENTINEL_THRESHOLD:
+        return True
+    if sched.get("message") == "Exceeded term horizon.":
+        return True
+    unscheduled = sched.get("unscheduled") or []
+    return bool(unscheduled) and terms >= TERM_SENTINEL_THRESHOLD - 1
+
+
+def _schedule_cost(rate: float | None, sched: dict[str, Any]) -> float | None:
+    if rate is None:
+        return None
+    if _term_sentinel(sched):
+        return None
+    if not sched.get("feasible"):
+        return None
+    terms = len(sched.get("terms", []))
+    return terms * 12 * rate
+
 
 def _pool(catalog: dict[str, Any], filt: str | None) -> list[str]:
     courses = catalog.get("courses", [])
@@ -26,7 +50,8 @@ def run_benchmarks(
 ) -> dict[str, Any]:
     rows = []
     for sc in scenarios.get("archetypes", []):
-        pool = _pool(catalog, sc.get("course_pool_filter"))
+        pool_filter = sc.get("course_pool_filter")
+        pool = _pool(catalog, pool_filter)
         completed = set(sc.get("completed_course_ids", []))
         remaining = [cid for cid in pool if cid not in completed]
 
@@ -48,11 +73,13 @@ def run_benchmarks(
         advanced_ms = (time.perf_counter() - t1) * 1000
 
         bhcc = next(i for i in institutions.get("institutions", []) if i["id"] == "bhcc")
-        rate = per_credit_total(bhcc) or 0.0
+        rate = per_credit_total(bhcc)
         baseline_terms = len(baseline.get("terms", []))
         adv_terms = len(advanced.get("terms", []))
-        baseline_cost = baseline_terms * 12 * rate
-        adv_cost = adv_terms * 12 * rate
+        baseline_sentinel = _term_sentinel(baseline)
+        advanced_sentinel = _term_sentinel(advanced)
+        baseline_cost = _schedule_cost(rate, baseline)
+        adv_cost = _schedule_cost(rate, advanced)
 
         rows.append(
             {
@@ -65,6 +92,9 @@ def run_benchmarks(
                 "advanced_terms": adv_terms,
                 "baseline_cost_usd": baseline_cost,
                 "advanced_cost_usd": adv_cost,
+                "course_pool_filter": pool_filter or "ALL",
+                "course_pool_size": len(pool),
+                "term_horizon_sentinel": baseline_sentinel or advanced_sentinel,
                 "baseline_runtime_ms": round(baseline_ms, 2),
                 "advanced_runtime_ms": round(advanced_ms, 2),
                 "advanced_optimality": advanced.get("optimality_label") or advanced.get("method"),

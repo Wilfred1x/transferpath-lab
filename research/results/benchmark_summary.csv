@@ -1,14 +1,14 @@
-scenario_id,archetype,expected_feasible,baseline_feasible,advanced_feasible,baseline_terms,advanced_terms,baseline_cost_usd,advanced_cost_usd,baseline_runtime_ms,advanced_runtime_ms,advanced_optimality,constraint_violations
-syn-zero-credits,zero_credits,True,True,True,5,4,17340.0,13872.0,0.51,575.58,"Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",0
-syn-partial-degree,partial_degree,True,False,False,41,41,142188.0,142188.0,9.56,201.53,MILP infeasible or solver failed; heuristic schedule returned,0
-syn-developmental-math,developmental_math,True,True,True,6,6,20808.0,20808.0,0.5,167.97,"Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",0
-syn-full-time,full_time,True,False,False,41,41,142188.0,142188.0,10.25,94.08,MILP infeasible or solver failed; heuristic schedule returned,0
-syn-part-time,part_time,True,False,False,41,41,142188.0,142188.0,11.29,710.93,MILP infeasible or solver failed; heuristic schedule returned,0
-syn-employment-constraints,employment_constraints,True,False,True,4,6,13872.0,20808.0,0.57,124.56,"Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",0
-syn-major-change,major_change,True,True,True,5,4,17340.0,13872.0,0.58,26.53,"Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",0
-syn-university-comparison,university_comparison,True,False,False,41,41,142188.0,142188.0,9.69,135.33,MILP infeasible or solver failed; heuristic schedule returned,0
-syn-unknown-equivalencies,unknown_equivalencies,True,False,False,41,41,142188.0,142188.0,10.4,173.94,MILP infeasible or solver failed; heuristic schedule returned,0
-syn-repeated-courses,repeated_courses,True,False,True,3,4,10404.0,13872.0,0.49,19.2,"Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",0
-syn-alternative-prereqs,alternative_prerequisites,True,True,True,5,4,17340.0,13872.0,0.44,53.5,"Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",0
-syn-concurrent-requirements,concurrent_requirements,True,False,True,2,3,6936.0,10404.0,0.59,13.64,"Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",0
-syn-infeasible-plan,intentionally_infeasible,False,False,False,41,41,142188.0,142188.0,10.67,16.74,MILP infeasible or solver failed; heuristic schedule returned,0
+scenario_id,archetype,expected_feasible,baseline_feasible,advanced_feasible,baseline_terms,advanced_terms,baseline_cost_usd,advanced_cost_usd,course_pool_filter,course_pool_size,term_horizon_sentinel,baseline_runtime_ms,advanced_runtime_ms,advanced_optimality,constraint_violations
+syn-zero-credits,zero_credits,True,True,True,5,4,17340.0,13872.0,MAT,13,False,0.41,635.7,"Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",0
+syn-partial-degree,partial_degree,True,False,False,41,41,,,ALL,330,True,9.67,238.64,MILP infeasible or solver failed; heuristic schedule returned,0
+syn-developmental-math,developmental_math,True,True,True,6,6,20808.0,20808.0,MAT,13,False,0.48,169.51,"Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",0
+syn-full-time,full_time,True,False,False,41,41,,,ALL,330,True,9.69,92.21,MILP infeasible or solver failed; heuristic schedule returned,0
+syn-part-time,part_time,True,False,False,41,41,,,ALL,330,True,11.46,748.2,MILP infeasible or solver failed; heuristic schedule returned,0
+syn-employment-constraints,employment_constraints,True,False,True,4,6,,20808.0,MAT,13,False,0.49,125.32,"Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",0
+syn-major-change,major_change,True,True,True,5,4,17340.0,13872.0,MAT,13,False,0.54,26.68,"Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",0
+syn-university-comparison,university_comparison,True,False,False,41,41,,,ALL,330,True,9.54,128.3,MILP infeasible or solver failed; heuristic schedule returned,0
+syn-unknown-equivalencies,unknown_equivalencies,True,False,False,41,41,,,ALL,330,True,9.64,169.4,MILP infeasible or solver failed; heuristic schedule returned,0
+syn-repeated-courses,repeated_courses,True,False,True,3,4,,13872.0,MAT,13,False,0.44,19.22,"Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",0
+syn-alternative-prereqs,alternative_prerequisites,True,True,True,5,4,17340.0,13872.0,MAT,13,False,0.41,49.73,"Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",0
+syn-concurrent-requirements,concurrent_requirements,True,False,True,2,3,,10404.0,CHM,6,False,0.49,13.71,"Optimal under documented MILP assumptions (no corequisite timing, availability simplified)",0
+syn-infeasible-plan,intentionally_infeasible,False,False,False,41,41,,,ALL,330,True,10.63,16.49,MILP infeasible or solver failed; heuristic schedule returned,0

@@ -43,6 +43,15 @@ export function formatScheduleTerms(termCount: number, maxCredits = 15): string 
   return `${pluralize(termCount, 'term')} @ max ${maxCredits} credits`
 }
 
+export function formatSavedTimestamp(iso: string | undefined): string {
+  if (!iso) return 'Not saved yet'
+  try {
+    return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso))
+  } catch {
+    return iso
+  }
+}
+
 export function formatAuditScope(scope: string): string {
   if (scope === 'partial_transfer_pathway') return 'Partial transfer-pathway audit'
   if (scope === 'complete_associate_degree') return 'Complete associate degree audit'

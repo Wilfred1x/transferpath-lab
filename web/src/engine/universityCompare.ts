@@ -19,11 +19,12 @@ export interface CompareRow {
   tuitionPerCredit: number | null
   masstransfer: boolean
   dataScore: number
+  tuitionExcludedFromScore: boolean
   breakdown: { label: string; weighted: number }[]
 }
 
-function tuitionScore(rate: number | null): number {
-  if (rate == null) return 0
+function tuitionScore(rate: number | null): number | null {
+  if (rate == null) return null
   const capped = Math.min(rate, 2000)
   return 1 - capped / 2000
 }
@@ -41,8 +42,6 @@ export function compareUniversities(
   ids: string[],
   weights: CompareWeights = DEFAULT_COMPARE_WEIGHTS,
 ): CompareRow[] {
-  const wSum = weights.tuition + weights.masstransfer + weights.dataCompleteness
-  const norm = wSum > 0 ? wSum : 1
   const picked = institutions.filter((i) => ids.includes(i.id))
   return picked
     .map((institution) => {
@@ -50,10 +49,20 @@ export function compareUniversities(
       const tScore = tuitionScore(tuitionPerCredit)
       const mScore = institution.masstransfer_participant ? 1 : 0
       const dScore = dataCompletenessScore(institution)
+      const tuitionExcludedFromScore = tScore == null
+      const wT = tuitionExcludedFromScore ? 0 : weights.tuition
+      const wM = weights.masstransfer
+      const wD = weights.dataCompleteness
+      const denom = wT + wM + wD || 1
       const breakdown = [
-        { label: 'Tuition (lower better)', weighted: (weights.tuition / norm) * tScore },
-        { label: 'MassTransfer participation', weighted: (weights.masstransfer / norm) * mScore },
-        { label: 'Published data in dataset', weighted: (weights.dataCompleteness / norm) * dScore },
+        {
+          label: tuitionExcludedFromScore
+            ? 'Tuition (missing — excluded from score)'
+            : 'Tuition (lower better, official published rate)',
+          weighted: (wT / denom) * (tScore ?? 0),
+        },
+        { label: 'MassTransfer participation', weighted: (wM / denom) * mScore },
+        { label: 'Published data in dataset', weighted: (wD / denom) * dScore },
       ]
       const score = breakdown.reduce((a, b) => a + b.weighted, 0)
       return {
@@ -62,6 +71,7 @@ export function compareUniversities(
         tuitionPerCredit,
         masstransfer: institution.masstransfer_participant,
         dataScore: dScore,
+        tuitionExcludedFromScore,
         breakdown,
       }
     })

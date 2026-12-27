@@ -1,33 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { compareUniversities } from './universityCompare'
+import institutionsDoc from '../../public/data/institutions/institutions.json'
 import type { Institution } from '../types/data'
+import { compareUniversities, DEFAULT_COMPARE_WEIGHTS } from './universityCompare'
+import { perCreditTotal } from './economicModel'
 
-const baseProv = {
-  source_institution: 'x',
-  source_url: 'https://example.com',
-  publication_date: null,
-  retrieval_date: '2026-12-27',
-  catalog_year: null,
-  effective_date: null,
-  record_version: '1',
-  verification_status: 'verified',
-  known_limitations: [],
-  collection_method: 'test',
-}
+describe('universityCompare tuition integrity', () => {
+  const institutions = institutionsDoc.institutions as Institution[]
 
-const inst = (id: string, rate: number | null, mt: boolean): Institution => ({
-  id,
-  name: id,
-  type: 'public_university',
-  masstransfer_participant: mt,
-  official_urls: rate != null ? ['https://example.com'] : [],
-  tuition_fees: rate != null ? { per_credit: { total_usd: rate } } : {},
-  provenance: baseProv,
-})
-
-describe('compareUniversities', () => {
-  it('ranks lower tuition higher when weighted', () => {
-    const rows = compareUniversities([inst('cheap', 200, true), inst('costly', 800, true)], ['cheap', 'costly'])
-    expect(rows[0]!.institution.id).toBe('cheap')
+  it('does not treat null tuition as zero in score', () => {
+    const lowell = institutions.find((i) => i.id === 'umass-lowell')!
+    expect(perCreditTotal(lowell)).toBeNull()
+    const rows = compareUniversities(institutions, ['bhcc', 'umass-lowell', 'umass-amherst'], DEFAULT_COMPARE_WEIGHTS)
+    const lowellRow = rows.find((r) => r.institution.id === 'umass-lowell')!
+    expect(lowellRow.tuitionExcludedFromScore).toBe(true)
+    expect(lowellRow.breakdown[0]!.weighted).toBe(0)
   })
 })

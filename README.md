@@ -32,6 +32,7 @@ make pipeline    # acquire, validate, tests, literature, benchmarks, publication
 ```
 
 Publications: `make publications` → `paper/output/` and `web/public/publications/`.  
+**Release:** v1.1.0 — collapsible sidebar navigation, lazy routes, prerequisite downstream unlocks, tuition/sentinel integrity.  
 Audit: see `AUDIT_REPORT.md` (**v1.0.1** institutional accuracy remediation).
 
 ## Citation

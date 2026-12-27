@@ -1,29 +1,39 @@
+import { lazy } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { ProfileProvider } from './context/ProfileContext'
 import { ThemeProvider } from './context/ThemeContext'
 import { Home } from './pages/Home'
-import { GettingStarted } from './pages/GettingStarted'
-import { Dashboard } from './pages/Dashboard'
-import { AcademicProfilePage } from './pages/AcademicProfile'
-import { PathwayBuilder } from './pages/PathwayBuilder'
-import { DegreeAuditPage } from './pages/DegreeAudit'
-import { PrerequisiteExplorer } from './pages/PrerequisiteExplorer'
-import { UniversityExplorer } from './pages/UniversityExplorer'
-import { EquivalencyExplorer } from './pages/EquivalencyExplorer'
-import { TransferTracker } from './pages/TransferTracker'
-import { EconomicSimulator } from './pages/EconomicSimulator'
-import { AdvisorReports } from './pages/AdvisorReports'
-import { DataSources } from './pages/DataSources'
-import { Privacy } from './pages/Privacy'
-import { About } from './pages/About'
-import { ResearchLab } from './pages/ResearchLab'
-import { ScenarioLab } from './pages/ScenarioLab'
-import { SemesterPlanner } from './pages/SemesterPlanner'
-import { Feedback } from './pages/Feedback'
-import { Publications } from './pages/Publications'
-import { Methodology } from './pages/Methodology'
-import { Documentation } from './pages/Documentation'
+
+const GettingStarted = lazy(() => import('./pages/GettingStarted').then((m) => ({ default: m.GettingStarted })))
+const Dashboard = lazy(() => import('./pages/Dashboard').then((m) => ({ default: m.Dashboard })))
+const AcademicProfilePage = lazy(() =>
+  import('./pages/AcademicProfile').then((m) => ({ default: m.AcademicProfilePage })),
+)
+const PathwayBuilder = lazy(() => import('./pages/PathwayBuilder').then((m) => ({ default: m.PathwayBuilder })))
+const DegreeAuditPage = lazy(() => import('./pages/DegreeAudit').then((m) => ({ default: m.DegreeAuditPage })))
+const PrerequisiteExplorer = lazy(() =>
+  import('./pages/PrerequisiteExplorer').then((m) => ({ default: m.PrerequisiteExplorer })),
+)
+const UniversityExplorer = lazy(() =>
+  import('./pages/UniversityExplorer').then((m) => ({ default: m.UniversityExplorer })),
+)
+const EquivalencyExplorer = lazy(() =>
+  import('./pages/EquivalencyExplorer').then((m) => ({ default: m.EquivalencyExplorer })),
+)
+const TransferTracker = lazy(() => import('./pages/TransferTracker').then((m) => ({ default: m.TransferTracker })))
+const EconomicSimulator = lazy(() => import('./pages/EconomicSimulator').then((m) => ({ default: m.EconomicSimulator })))
+const AdvisorReports = lazy(() => import('./pages/AdvisorReports').then((m) => ({ default: m.AdvisorReports })))
+const DataSources = lazy(() => import('./pages/DataSources').then((m) => ({ default: m.DataSources })))
+const Privacy = lazy(() => import('./pages/Privacy').then((m) => ({ default: m.Privacy })))
+const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })))
+const ResearchLab = lazy(() => import('./pages/ResearchLab').then((m) => ({ default: m.ResearchLab })))
+const ScenarioLab = lazy(() => import('./pages/ScenarioLab').then((m) => ({ default: m.ScenarioLab })))
+const SemesterPlanner = lazy(() => import('./pages/SemesterPlanner').then((m) => ({ default: m.SemesterPlanner })))
+const Feedback = lazy(() => import('./pages/Feedback').then((m) => ({ default: m.Feedback })))
+const Publications = lazy(() => import('./pages/Publications').then((m) => ({ default: m.Publications })))
+const Methodology = lazy(() => import('./pages/Methodology').then((m) => ({ default: m.Methodology })))
+const Documentation = lazy(() => import('./pages/Documentation').then((m) => ({ default: m.Documentation })))
 
 export default function App() {
   return (
