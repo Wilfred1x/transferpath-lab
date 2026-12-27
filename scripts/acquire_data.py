@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 RETRIEVAL_DATE = "2026-12-27"
-RECORD_VERSION = "1.0.1"
+RECORD_VERSION = "1.1.3"
 USER_AGENT = "TransferPathLab-Acquire/1.0 (+https://github.com/Wilfred1x/transferpath-lab)"
 
 
@@ -435,6 +435,71 @@ def build_pathway_requirements_payload(
             ),
         }
     return {"record_version": RECORD_VERSION, "pathways": pathways}
+
+
+def merge_verified_bhcc_catalog_supplements(courses_by_id: dict[str, dict]) -> None:
+    """Catalog rows verified from BHCC 2026–27 course pages (not on A2B maps)."""
+    supplements = [
+        {
+            "id": "bhcc:MAT097",
+            "institution_id": "bhcc",
+            "code": "MAT 097",
+            "title": "Foundations of Algebra",
+            "credits": 3,
+            "college_level": False,
+            "developmental": True,
+            "is_developmental": True,
+            "counts_toward_degree_credits": False,
+            "prerequisites_ast": {"kind": "TRUE"},
+            "corequisites_ast": None,
+            "availability": {"verification_status": "unverified", "terms": []},
+            "provenance": prov(
+                "Bunker Hill Community College",
+                "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13493",
+            ),
+        },
+        {
+            "id": "bhcc:MAT099",
+            "institution_id": "bhcc",
+            "code": "MAT 099",
+            "title": "Intermediate Algebra",
+            "credits": 3,
+            "college_level": False,
+            "developmental": True,
+            "is_developmental": True,
+            "counts_toward_degree_credits": False,
+            "prerequisites_ast": {"kind": "TRUE"},
+            "corequisites_ast": None,
+            "availability": {"verification_status": "unverified", "terms": []},
+            "provenance": prov(
+                "Bunker Hill Community College",
+                "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13494",
+            ),
+        },
+        {
+            "id": "bhcc:ACC101",
+            "institution_id": "bhcc",
+            "code": "ACC 101",
+            "title": "Principles of Accounting I",
+            "credits": 3,
+            "college_level": True,
+            "developmental": False,
+            "counts_toward_degree_credits": True,
+            "prerequisites_ast": {"kind": "TRUE"},
+            "corequisites_ast": None,
+            "availability": {"verification_status": "unverified", "terms": []},
+            "provenance": prov(
+                "Bunker Hill Community College",
+                "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13043",
+            ),
+        },
+    ]
+    for row in supplements:
+        row["provenance"]["catalog_year"] = "2026-2027"
+        row["provenance"]["known_limitations"] = [
+            "Row verified from BHCC catalog page; prerequisites may require separate AST parse."
+        ]
+        courses_by_id.setdefault(row["id"], row)
 
 
 def sync_web_public_data() -> None:
@@ -900,6 +965,7 @@ def main() -> None:
             courses_by_id.setdefault(course["id"], course)
 
     apply_verified_prerequisite_chains(courses_by_id)
+    merge_verified_bhcc_catalog_supplements(courses_by_id)
 
     from engine.prerequisite_status import annotate_course_prerequisite_status
 

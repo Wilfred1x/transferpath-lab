@@ -1,5 +1,5 @@
 {
-  "record_version": "1.0.1",
+  "record_version": "1.1.3",
   "pathways": {
     "pathway-biology-umb": {
       "pathway_document_id": "map-bhcc-biology-liberal-arts-umb",
@@ -66,7 +66,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -123,7 +123,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -166,7 +166,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -223,7 +223,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -276,7 +276,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -319,7 +319,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -362,7 +362,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -405,7 +405,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -469,7 +469,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"

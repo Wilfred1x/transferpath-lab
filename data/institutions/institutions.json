@@ -24,7 +24,7 @@
           "retrieval_date": "2026-12-27",
           "catalog_year": null,
           "effective_date": null,
-          "record_version": "1.0.1",
+          "record_version": "1.1.3",
           "verification_status": "verified",
           "known_limitations": [],
           "collection_method": "automated_http_fetch"
@@ -40,7 +40,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -72,7 +72,7 @@
           "retrieval_date": "2026-12-27",
           "catalog_year": null,
           "effective_date": null,
-          "record_version": "1.0.1",
+          "record_version": "1.1.3",
           "verification_status": "verified",
           "known_limitations": [],
           "collection_method": "automated_http_fetch"
@@ -88,7 +88,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -124,7 +124,7 @@
           "retrieval_date": "2026-12-27",
           "catalog_year": "2026-2027",
           "effective_date": null,
-          "record_version": "1.0.1",
+          "record_version": "1.1.3",
           "verification_status": "verified",
           "known_limitations": [],
           "collection_method": "automated_http_fetch"
@@ -141,7 +141,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -168,7 +168,7 @@
           "retrieval_date": "2026-12-27",
           "catalog_year": null,
           "effective_date": null,
-          "record_version": "1.0.1",
+          "record_version": "1.1.3",
           "verification_status": "partial",
           "known_limitations": [],
           "collection_method": "automated_http_fetch"
@@ -184,7 +184,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -211,7 +211,7 @@
           "retrieval_date": "2026-12-27",
           "catalog_year": null,
           "effective_date": null,
-          "record_version": "1.0.1",
+          "record_version": "1.1.3",
           "verification_status": "verified",
           "known_limitations": [],
           "collection_method": "automated_http_fetch"
@@ -227,7 +227,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -252,7 +252,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -281,7 +281,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -310,7 +310,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -339,7 +339,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -368,7 +368,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -397,7 +397,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -426,7 +426,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.1",
+        "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -437,5 +437,230 @@
       ]
     }
   ],
-  "fetch_log": []
+  "fetch_log": [
+    {
+      "url": "https://www.bhcc.edu/tuition/",
+      "status": 200,
+      "bytes": 113268,
+      "error": null,
+      "file": "bhcc_tuition.html"
+    },
+    {
+      "url": "https://www.bhcc.edu/stem/computerscience/",
+      "status": 200,
+      "bytes": 102120,
+      "error": null,
+      "file": "bhcc_cs_stem.html"
+    },
+    {
+      "url": "https://www.bhcc.edu/transfer/",
+      "status": 200,
+      "bytes": 112781,
+      "error": null,
+      "file": "bhcc_transfer.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/home.asp",
+      "status": 200,
+      "bytes": 31648,
+      "error": null,
+      "file": "masstransfer_a2b_home.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/gened/coursesearch.asp?inst=3",
+      "status": 200,
+      "bytes": 55953,
+      "error": null,
+      "file": "masstransfer_gened_bhcc.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/linked.asp?rv=6809",
+      "status": 200,
+      "bytes": 22530,
+      "error": null,
+      "file": "a2b_linked_6809.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/linkedother.asp?rv=6810",
+      "status": 200,
+      "bytes": 22903,
+      "error": null,
+      "file": "a2b_linked_6810.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/linkedother.asp?rv=2410",
+      "status": 200,
+      "bytes": 22623,
+      "error": null,
+      "file": "a2b_linked_2410.html"
+    },
+    {
+      "url": "https://www.umb.edu/admissions/transfer-students/",
+      "status": 200,
+      "bytes": 59077,
+      "error": null,
+      "file": "umb_transfer.html"
+    },
+    {
+      "url": "https://www.umb.edu/bursar/tuition-fees/tuition-mandatory-fees/",
+      "status": 200,
+      "bytes": 48907,
+      "error": null,
+      "file": "umb_tuition.html"
+    },
+    {
+      "url": "https://www.umass.edu/admissions/transfer-students",
+      "status": 200,
+      "bytes": 270077,
+      "error": null,
+      "file": "umass_transfer.html"
+    },
+    {
+      "url": "https://www.umass.edu/umccc/masstransfer-admission",
+      "status": 200,
+      "bytes": 255289,
+      "error": null,
+      "file": "umass_masstransfer_admission.html"
+    },
+    {
+      "url": "https://www.umass.edu/bursar/tuition/undergraduate-tuition",
+      "status": 200,
+      "bytes": 55344,
+      "error": null,
+      "file": "umass_tuition.html"
+    },
+    {
+      "url": "https://www.uml.edu/admissions/transfers/default.aspx",
+      "status": 200,
+      "bytes": 27695,
+      "error": null,
+      "file": "uml_transfer.html"
+    },
+    {
+      "url": "https://www.umassd.edu/transfer/",
+      "status": 200,
+      "bytes": 103979,
+      "error": null,
+      "file": "umassd_transfer.html"
+    },
+    {
+      "url": "https://www.umassd.edu/undergraduate/tuition/",
+      "status": 200,
+      "bytes": 83971,
+      "error": null,
+      "file": "umassd_tuition.html"
+    },
+    {
+      "url": "https://www.bu.edu/admissions/apply/transfer/",
+      "status": 200,
+      "bytes": 135827,
+      "error": null,
+      "file": "bu_transfer.html"
+    },
+    {
+      "url": "https://college.harvard.edu/admissions/apply/transfer-applicants",
+      "status": 200,
+      "bytes": 414038,
+      "error": null,
+      "file": "harvard_transfer.html"
+    },
+    {
+      "url": "https://www.bc.edu/content/bc-web/admission/apply/transfer.html",
+      "status": 200,
+      "bytes": 138655,
+      "error": null,
+      "file": "bc_transfer.html"
+    },
+    {
+      "url": "https://admissions.northeastern.edu/application-information/transfer-applicants/",
+      "status": 200,
+      "bytes": 316435,
+      "error": null,
+      "file": "northeastern_transfer.html"
+    },
+    {
+      "url": "https://admissions.tufts.edu/apply/applying-as-a-transfer-candida/",
+      "status": 200,
+      "bytes": 25835,
+      "error": null,
+      "file": "tufts_transfer.html"
+    },
+    {
+      "url": "https://www.brandeis.edu/admissions/apply/application-process/transfer/index.html",
+      "status": 403,
+      "bytes": 118,
+      "error": "HTTP Error 403: Forbidden",
+      "file": "brandeis_transfer.html"
+    },
+    {
+      "url": "https://www.mit.edu/admissions/",
+      "status": 200,
+      "bytes": 115,
+      "error": null,
+      "file": "mit_admissions.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "status": 200,
+      "bytes": 33281,
+      "error": null,
+      "file": "mapped_biology_umboston.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/chemistry_umboston.asp?from=3&ccprog=Chemical+Science+Concentration+(AA)",
+      "status": 200,
+      "bytes": 29576,
+      "error": null,
+      "file": "mapped_chemistry_umboston.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/communications_umboston.asp?from=3&ccprog=Communication+Concentration+(AA)",
+      "status": 200,
+      "bytes": 27340,
+      "error": null,
+      "file": "mapped_communications_umboston.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)",
+      "status": 200,
+      "bytes": 28122,
+      "error": null,
+      "file": "mapped_math_umboston.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umamherst.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "status": 200,
+      "bytes": 30248,
+      "error": null,
+      "file": "mapped_economics_umamherst.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "status": 200,
+      "bytes": 26866,
+      "error": null,
+      "file": "mapped_economics_umboston.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umlowell.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "status": 200,
+      "bytes": 27186,
+      "error": null,
+      "file": "mapped_economics_umlowell.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umdartmouth.asp?from=3&ccprog=Liberal+Arts+(AA)",
+      "status": 200,
+      "bytes": 27019,
+      "error": null,
+      "file": "mapped_economics_umdartmouth.asp.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/a2b/mapped/business_umboston.asp?from=3&ccprog=Business+Transfer+(AA)",
+      "status": 200,
+      "bytes": 30214,
+      "error": null,
+      "file": "mapped_business_umboston.asp.html"
+    }
+  ]
 }

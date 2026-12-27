@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T07:41:53.347677+00:00",
+  "generated_at": "2026-12-27T11:04:21.038822+00:00",
   "retrieval_date": "2026-12-27",
   "sources": [
     {
@@ -124,7 +124,7 @@
       "url": "https://www.uml.edu/admissions/transfers/default.aspx",
       "local_snapshot": "data/raw/uml_transfer.html",
       "http_status": 200,
-      "bytes": 27668,
+      "bytes": 27695,
       "retrieval_date": "2026-12-27",
       "error": null
     },
@@ -160,7 +160,7 @@
       "url": "https://college.harvard.edu/admissions/apply/transfer-applicants",
       "local_snapshot": "data/raw/harvard_transfer.html",
       "http_status": 200,
-      "bytes": 414400,
+      "bytes": 414038,
       "retrieval_date": "2026-12-27",
       "error": null
     },
