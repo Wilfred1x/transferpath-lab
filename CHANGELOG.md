@@ -2,7 +2,7 @@
 
 ## [0.1.0] - 2026-12-27
 
-### Milestone 3 (commit pending)
+### Milestone 3 — `23ed32b`
 
 - SciPy MILP optimizer with honest heuristic fallback (`engine/optimizer.py`, `web/src/engine/optimizer.ts`)
 - Thirteen fictional synthetic benchmark archetypes (`data/synthetic/scenarios.json`)

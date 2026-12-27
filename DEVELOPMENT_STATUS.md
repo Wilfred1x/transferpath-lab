@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | M1 — Data & validation | `9e312d2` | Complete |
 | M2 — Engines & web app | `12a1d7c` | Complete |
-| M3 — Optimizer & benchmarks | (this commit) | Complete |
+| M3 — Optimizer & benchmarks | `23ed32b` | Complete |
 
 ## Verification (local, 2026-12-27)
 
