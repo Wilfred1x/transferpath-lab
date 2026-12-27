@@ -5,6 +5,8 @@ import { Card } from '../components/Card'
 import { RequirementGroupsPanel } from '../components/RequirementGroupsPanel'
 import { useProfile } from '../context/ProfileContext'
 import { runDegreeAudit } from '../engine/degreeAudit'
+import { degreeAuditInput } from '../engine/auditContext'
+import { PathwayMismatchBanner } from '../components/PathwayMismatchBanner'
 import { filterEquivalencies } from '../engine/equivalencies'
 import { resolveEquivalencyPathwayId } from '../engine/degreeAudit'
 import { loadTransferChecklist, saveTransferChecklist } from '../lib/transferChecklist'
@@ -36,16 +38,7 @@ export function TransferTracker() {
       {(data) => {
         const destId = activeProfile?.destinationInstitutionId
         const dest = destId ? data.institutions.find((i) => i.id === destId) : null
-        const audit = activeProfile
-          ? runDegreeAudit({
-              completedCourseIds: new Set(activeProfile.completedCourseIds),
-              grades: activeProfile.grades,
-              pathwayDocumentId: activeProfile.pathwayId,
-              equivalencies: data.equivalencies,
-              courses: data.courses,
-              pathwayRequirements: data.pathwayRequirements,
-            })
-          : null
+        const audit = activeProfile ? runDegreeAudit(degreeAuditInput(data, activeProfile)) : null
 
         const transferReady = audit
           ? audit.transferCreditRows.filter((r) => r.completed && r.classification === 'verified_direct')
@@ -62,8 +55,19 @@ export function TransferTracker() {
           <>
             <PageHeader
               title="Transfer Requirements Tracker"
-              description="Persistent checklist plus structured ONE_OF pathway requirements (v1.1.0)."
+              description="Persistent checklist plus structured ONE_OF pathway requirements (v1.1.3)."
             />
+            {audit ? (
+              <PathwayMismatchBanner
+                compatibility={audit.destinationPathwayCompatibility}
+                destination={dest ?? null}
+                pathwayDestination={
+                  data.institutions.find(
+                    (i) => i.id === audit.destinationPathwayCompatibility.pathwayDestinationInstitutionId,
+                  ) ?? null
+                }
+              />
+            ) : null}
             {!activeProfile ? (
               <p className="text-sm">Load a profile from Getting Started or Dashboard.</p>
             ) : (

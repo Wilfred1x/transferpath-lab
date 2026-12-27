@@ -90,7 +90,10 @@ def project_transfer_costs(
             uni_billing_method_label = "Full-time annual"
             uni_tuition_label = "Published academic-year total (tuition + fees where stated)"
 
-    total = (cc_cost or 0) + (uni_cost or 0) if cc_cost is not None or uni_cost is not None else None
+    total: float | None = None
+    if cc_cost is not None and uni_cost is not None:
+        total = cc_cost + uni_cost
+    cost_estimate_complete = cc_cost is not None and uni_cost is not None
 
     return {
         "community_college_id": community_college_id,
@@ -108,6 +111,7 @@ def project_transfer_costs(
         "uni_billing_method_label": uni_billing_method_label,
         "uni_tuition_label": uni_tuition_label,
         "total_cost_usd": total,
+        "cost_estimate_complete": cost_estimate_complete,
         "disclaimer": (
             "Illustrative model: full-time (≥12 cr/term) uses flat semester rates when published; "
             "part-time uses per-credit rows."

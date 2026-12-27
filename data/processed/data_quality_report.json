@@ -14,7 +14,7 @@
     "warning_count": 3,
     "warnings": [
       "Institution tuition coverage: 2/12 institutions have verified per-credit or annual tuition (16.67%).",
-      "Prerequisite data: 321/330 courses are unverified_missing \u2014 confirm prerequisites in the official BHCC catalog (do not assume no prerequisites). Verified coverage: 9/330 (2.73%).",
+      "Prerequisite data: 324/333 courses are unverified_missing \u2014 confirm prerequisites in the official BHCC catalog (do not assume no prerequisites). Verified coverage: 9/333 (2.7%).",
       "Structured pathway requirements cover 9/12 pathway documents (75.0%)."
     ],
     "metrics": {
@@ -25,9 +25,9 @@
       "prerequisite_status_counts": {
         "verified": 6,
         "verified_none": 3,
-        "unverified_missing": 321
+        "unverified_missing": 324
       },
-      "prerequisite_verified_coverage_percent": 2.73,
+      "prerequisite_verified_coverage_percent": 2.7,
       "structured_pathway_spec_count": 9,
       "structured_pathway_coverage_percent": 75.0
     }
@@ -35,16 +35,16 @@
   "errors": [],
   "warnings": [
     "Institution tuition coverage: 2/12 institutions have verified per-credit or annual tuition (16.67%).",
-    "Prerequisite data: 321/330 courses are unverified_missing \u2014 confirm prerequisites in the official BHCC catalog (do not assume no prerequisites). Verified coverage: 9/330 (2.73%).",
+    "Prerequisite data: 324/333 courses are unverified_missing \u2014 confirm prerequisites in the official BHCC catalog (do not assume no prerequisites). Verified coverage: 9/333 (2.7%).",
     "Structured pathway requirements cover 9/12 pathway documents (75.0%)."
   ],
   "stats": {
     "pathway_count": 12,
     "institution_count": 12,
-    "course_count": 330,
+    "course_count": 333,
     "prerequisite_status_verified": 6,
     "prerequisite_status_verified_none": 3,
-    "prerequisite_status_unverified_missing": 321,
+    "prerequisite_status_unverified_missing": 324,
     "equivalency_count": 41,
     "pathway_requirement_spec_count": 9,
     "prerequisite_cycle_check": "completed",

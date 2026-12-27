@@ -4,6 +4,40 @@
   "unofficial_notice": "Unofficial compilation; confirm with BHCC catalog and advisors.",
   "courses": [
     {
+      "id": "bhcc:ACC101",
+      "institution_id": "bhcc",
+      "code": "ACC 101",
+      "title": "Principles of Accounting I",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "counts_toward_degree_credits": true,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13043",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.1.3",
+        "verification_status": "verified",
+        "known_limitations": [
+          "Prerequisites listed as RDG-095 or ELL-103 on catalog; AST not yet parsed in this release."
+        ],
+        "collection_method": "manual_public_catalog_fetch"
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
+    },
+    {
       "id": "bhcc:ACC207",
       "institution_id": "bhcc",
       "code": "ACC 207",
@@ -4590,6 +4624,76 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
+    },
+    {
+      "id": "bhcc:MAT097",
+      "institution_id": "bhcc",
+      "code": "MAT 097",
+      "title": "Foundations of Algebra",
+      "credits": 3,
+      "college_level": false,
+      "developmental": true,
+      "is_developmental": true,
+      "counts_toward_degree_credits": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13493",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.1.3",
+        "verification_status": "verified",
+        "known_limitations": [
+          "Catalog states course does not satisfy degree requirements and is not MassTransfer."
+        ],
+        "collection_method": "manual_public_catalog_fetch"
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
+    },
+    {
+      "id": "bhcc:MAT099",
+      "institution_id": "bhcc",
+      "code": "MAT 099",
+      "title": "Intermediate Algebra",
+      "credits": 3,
+      "college_level": false,
+      "developmental": true,
+      "is_developmental": true,
+      "counts_toward_degree_credits": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13494",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.1.3",
+        "verification_status": "verified",
+        "known_limitations": [
+          "Catalog states course does not satisfy degree requirements and is not MassTransfer."
+        ],
+        "collection_method": "manual_public_catalog_fetch"
       },
       "prerequisite_status": "unverified_missing",
       "prerequisite_verification_source_url": null
@@ -10906,5 +11010,6 @@
       "prerequisite_verification_source_url": null
     }
   ],
-  "prerequisite_status_notice": "unverified_missing means prerequisite data was not fetched from catalog.bhcc.edu; do not treat as having no prerequisites."
+  "prerequisite_status_notice": "unverified_missing means prerequisite data was not fetched from catalog.bhcc.edu; do not treat as having no prerequisites.",
+  "record_version": "1.1.3"
 }

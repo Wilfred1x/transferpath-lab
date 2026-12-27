@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 from typing import Any
 
+from engine.academic_progress import passing_completed_set, summarize_credits
 from engine.equivalencies_engine import filter_records, source_courses_for_pathway
+from engine.pathway_destination import destination_pathway_compatible, suppress_mass_transfer_equivalencies
 from engine.requirement_groups import (
     AUDIT_SCOPE_PARTIAL,
     active_courses_for_pathway,
@@ -50,21 +52,46 @@ def run_degree_audit(
     equivalencies: dict[str, Any],
     catalog: dict[str, Any],
     pathway_requirements: dict[str, Any] | None = None,
+    destination_institution_id: str | None = None,
+    destination_institution: dict[str, Any] | None = None,
+    grade_attempts_by_course: dict[str, list[str]] | None = None,
 ) -> dict[str, Any]:
     courses_by_id = {c["id"]: c for c in catalog.get("courses", [])}
-    eq_pathway = resolve_equivalency_pathway_id(pathway_document_id) if pathway_document_id else None
     reqs = pathway_requirements if pathway_requirements is not None else load_pathway_requirements()
+    compatibility = destination_pathway_compatible(
+        destination_institution_id=destination_institution_id,
+        pathway_document_id=pathway_document_id,
+    )
+    suppress_equiv = suppress_mass_transfer_equivalencies(
+        destination_institution_id=destination_institution_id,
+        institution=destination_institution,
+        compatibility=compatibility,
+    )
+    if not compatibility.get("compatible", True):
+        eq_pathway = None
+    else:
+        eq_pathway = resolve_equivalency_pathway_id(pathway_document_id) if pathway_document_id else None
     spec = reqs.get("pathways", {}).get(eq_pathway) if eq_pathway else None
 
+    passing = passing_completed_set(
+        completed_course_ids, grades, attempts_by_course=grade_attempts_by_course
+    )
+    credit_summary = summarize_credits(
+        completed_course_ids,
+        courses_by_id,
+        grades,
+        attempts_by_course=grade_attempts_by_course,
+    )
+
     if spec:
-        required = active_courses_for_pathway(spec, completed_course_ids, courses_by_id=courses_by_id)
-        progress = pathway_progress(spec, completed_course_ids)
+        required = active_courses_for_pathway(spec, passing, courses_by_id=courses_by_id)
+        progress = pathway_progress(spec, passing)
         audit_scope = spec.get("audit_scope", AUDIT_SCOPE_PARTIAL)
     elif eq_pathway:
         required = source_courses_for_pathway(equivalencies, eq_pathway)
         progress = {
             "mandatory_groups_total": len(required),
-            "mandatory_groups_satisfied": sum(1 for cid in required if cid in completed_course_ids),
+            "mandatory_groups_satisfied": sum(1 for cid in required if cid in passing),
             "pathway_mapped_complete": False,
             "groups": [],
         }
@@ -74,28 +101,43 @@ def run_degree_audit(
         progress = {"pathway_mapped_complete": False, "groups": []}
         audit_scope = AUDIT_SCOPE_PARTIAL
 
-    completed_in_pathway = [cid for cid in required if cid in completed_course_ids]
-    remaining = [cid for cid in required if cid not in completed_course_ids]
+    completed_in_pathway = [cid for cid in required if cid in passing]
+    remaining = [cid for cid in required if cid not in passing]
 
     transfer_rows: list[dict[str, Any]] = []
-    if eq_pathway:
+    if eq_pathway and not suppress_equiv:
         for rec in filter_records(equivalencies, pathway_id=eq_pathway):
             sid = rec.get("source_course_id")
             if not sid:
                 continue
+            row_class = rec.get("classification")
+            completed_passing = sid in passing
             transfer_rows.append(
                 {
                     "source_course_id": sid,
-                    "completed": sid in completed_course_ids,
-                    "classification": rec.get("classification"),
+                    "completed": completed_passing,
+                    "classification": row_class,
                     "destination_course_code": rec.get("destination_course_code"),
                     "destination_credits_awarded": rec.get("destination_credits_awarded"),
                 }
             )
+    elif pathway_document_id and suppress_equiv:
+        transfer_rows.append(
+            {
+                "source_course_id": "__policy__",
+                "completed": False,
+                "classification": "institutional_review_required",
+                "destination_course_code": "N/A",
+                "destination_credits_awarded": None,
+                "note": (
+                    "MassTransfer direct equivalencies suppressed: destination and pathway map "
+                    "do not match or destination is not a verified public MassTransfer participant."
+                ),
+            }
+        )
 
-    total_credits_completed = sum(
-        courses_by_id[cid]["credits"] for cid in completed_course_ids if cid in courses_by_id
-    )
+    total_credits_completed = float(credit_summary["credits_earned"])
+    total_credits_attempted = float(credit_summary["credits_attempted"])
 
     associate_notice = (
         "Partial Transfer-Pathway Audit (mapped foundational courses only). "
@@ -121,6 +163,10 @@ def run_degree_audit(
         "remaining_course_ids": remaining,
         "transfer_credit_rows": transfer_rows,
         "total_credits_completed": total_credits_completed,
+        "total_credits_attempted": total_credits_attempted,
+        "passing_completed_course_ids": sorted(passing),
+        "destination_pathway_compatibility": compatibility,
+        "equivalency_suppressed": suppress_equiv,
         "grades_snapshot": {k: grades[k] for k in sorted(grades) if k in completed_course_ids},
         "unofficial_notice": "Unofficial audit only; not a degree evaluation from any institution.",
     }

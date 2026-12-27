@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.3] - 2026-12-27
+
+### Final corrective release (feature freeze)
+- **Grades:** Separate attempted vs earned credits; `F`/`W` never satisfy requirements or earn degree credit; repeat attempts de-duplicated; prerequisite AST uses `grade_passes`.
+- **Destination vs pathway:** Mismatch banner; MassTransfer direct equivalencies suppressed for private/unmapped destinations (`institutional_review_required`).
+- **Scenario Lab / economics:** Unknown tuition stays `null` / “Unknown / Verify” (never `$0`); unequal-outcome scenarios labeled; Python `total_cost_usd` requires both CC and university components.
+- **Catalog:** Verified `MAT 097`, `MAT 099`, `ACC 101` from [BHCC 2026–27 catalog](https://catalog.bhcc.edu/) with developmental flags.
+- **Explorer / pathways:** User-defined compare disclaimer; Pathway Builder uses passing coursework only.
+
+### Tests
+- Pytest `tests/test_v113_regression.py` (14 cases); Vitest `v113Regression.test.ts`.
+
 ## [1.1.2] - 2026-12-27
 
 ### Final freeze fixes

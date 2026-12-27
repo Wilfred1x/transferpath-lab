@@ -1,5 +1,7 @@
-import type { Course, EquivalencyRecord } from '../types/data'
+import type { Course, EquivalencyRecord, Institution, Pathway } from '../types/data'
+import { passingCompletedSet, summarizeCredits } from './academicProgress'
 import { filterEquivalencies, sourceCoursesForPathway } from './equivalencies'
+import { destinationPathwayCompatible, suppressMassTransferEquivalencies } from './pathwayDestination'
 import {
   AUDIT_SCOPE_PARTIAL,
   activeCoursesForPathway,
@@ -39,9 +41,14 @@ export interface DegreeAuditResult {
     completed: boolean
     classification: string
     destinationCourseCode: string
-    destinationCreditsAwarded: number
+    destinationCreditsAwarded: number | null
+    note?: string
   }>
   totalCreditsCompleted: number
+  totalCreditsAttempted: number
+  passingCompletedCourseIds: string[]
+  destinationPathwayCompatibility: ReturnType<typeof destinationPathwayCompatible>
+  equivalencySuppressed: boolean
   gradesSnapshot: Record<string, string>
   unofficialNotice: string
 }
@@ -58,39 +65,75 @@ export function runDegreeAudit(input: {
   equivalencies: EquivalencyRecord[]
   courses: Course[]
   pathwayRequirements?: PathwayRequirementsFile | null
+  destinationInstitutionId?: string | null
+  destinationInstitution?: Institution | null
+  pathways?: Pathway[]
+  gradeAttemptsByCourse?: Record<string, string[]>
 }): DegreeAuditResult {
   const coursesById = Object.fromEntries(input.courses.map((c) => [c.id, c]))
-  const eqPathway = resolveEquivalencyPathwayId(input.pathwayDocumentId)
+  const pathways = input.pathways ?? []
+  const compatibility = destinationPathwayCompatible({
+    destinationInstitutionId: input.destinationInstitutionId,
+    pathwayDocumentId: input.pathwayDocumentId,
+    pathways,
+  })
+  const suppressEquiv = suppressMassTransferEquivalencies({
+    destinationInstitutionId: input.destinationInstitutionId,
+    institution: input.destinationInstitution,
+    compatibility,
+  })
+
+  const eqPathway =
+    compatibility.compatible && input.pathwayDocumentId
+      ? resolveEquivalencyPathwayId(input.pathwayDocumentId)
+      : null
   const spec = eqPathway ? input.pathwayRequirements?.pathways?.[eqPathway] : undefined
+
+  const passing = passingCompletedSet(input.completedCourseIds, input.grades, {
+    attemptsByCourse: input.gradeAttemptsByCourse,
+  })
+  const creditSummary = summarizeCredits(
+    input.completedCourseIds,
+    coursesById,
+    input.grades,
+    input.gradeAttemptsByCourse,
+  )
 
   let required: string[]
   let pathwayMappedComplete = false
   if (spec) {
-    required = activeCoursesForPathway(spec, input.completedCourseIds, coursesById)
-    pathwayMappedComplete = pathwayProgress(spec, input.completedCourseIds).pathwayMappedComplete
+    required = activeCoursesForPathway(spec, passing, coursesById)
+    pathwayMappedComplete = pathwayProgress(spec, passing).pathwayMappedComplete
   } else if (eqPathway) {
     required = sourceCoursesForPathway(input.equivalencies, eqPathway)
   } else {
     required = []
   }
 
-  const completedInPathway = required.filter((id) => input.completedCourseIds.has(id))
-  const remaining = required.filter((id) => !input.completedCourseIds.has(id))
+  const completedInPathway = required.filter((id) => passing.has(id))
+  const remaining = required.filter((id) => !passing.has(id))
 
-  const transferCreditRows = eqPathway
-    ? filterEquivalencies(input.equivalencies, { pathwayId: eqPathway }).map((rec) => ({
-        sourceCourseId: rec.source_course_id,
-        completed: input.completedCourseIds.has(rec.source_course_id),
-        classification: rec.classification,
-        destinationCourseCode: rec.destination_course_code,
-        destinationCreditsAwarded: rec.destination_credits_awarded,
-      }))
-    : []
-
-  let totalCreditsCompleted = 0
-  for (const cid of input.completedCourseIds) {
-    const c = coursesById[cid]
-    if (c) totalCreditsCompleted += c.credits
+  let transferCreditRows: DegreeAuditResult['transferCreditRows'] = []
+  if (eqPathway && !suppressEquiv) {
+    transferCreditRows = filterEquivalencies(input.equivalencies, { pathwayId: eqPathway }).map((rec) => ({
+      sourceCourseId: rec.source_course_id,
+      completed: passing.has(rec.source_course_id),
+      classification: rec.classification,
+      destinationCourseCode: rec.destination_course_code,
+      destinationCreditsAwarded: rec.destination_credits_awarded,
+    }))
+  } else if (input.pathwayDocumentId && suppressEquiv) {
+    transferCreditRows = [
+      {
+        sourceCourseId: '__policy__',
+        completed: false,
+        classification: 'institutional_review_required',
+        destinationCourseCode: 'N/A',
+        destinationCreditsAwarded: null,
+        note:
+          'MassTransfer direct equivalencies suppressed: destination and pathway map do not match or destination is not a verified public MassTransfer participant.',
+      },
+    ]
   }
 
   const gradesSnapshot: Record<string, string> = {}
@@ -109,7 +152,11 @@ export function runDegreeAudit(input: {
     completedInPathway,
     remainingCourseIds: remaining,
     transferCreditRows,
-    totalCreditsCompleted,
+    totalCreditsCompleted: creditSummary.creditsEarned,
+    totalCreditsAttempted: creditSummary.creditsAttempted,
+    passingCompletedCourseIds: [...passing],
+    destinationPathwayCompatibility: compatibility,
+    equivalencySuppressed: suppressEquiv,
     gradesSnapshot,
     unofficialNotice: 'Unofficial audit only; not a degree evaluation from any institution.',
   }

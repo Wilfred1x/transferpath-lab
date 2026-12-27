@@ -15,6 +15,7 @@ import { DataGate } from '../components/DataGate'
 import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
 import { runScenarioSensitivity } from '../engine/scenarioSensitivity'
+import { formatUsdOrUnknown } from '../lib/money'
 
 export function ScenarioLab() {
   const [ccTerms, setCcTerms] = useState(4)
@@ -131,7 +132,13 @@ export function ScenarioLab() {
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="label" tick={{ fontSize: 10 }} />
                     <YAxis />
-                    <Tooltip formatter={(v) => `$${Number(v ?? 0).toFixed(0)}`} />
+                    <Tooltip
+                      formatter={(v, _name, props) => {
+                        const row = props?.payload as { costComplete?: boolean } | undefined
+                        if (v == null || Number.isNaN(Number(v))) return formatUsdOrUnknown(null)
+                        return row?.costComplete === false ? `${formatUsdOrUnknown(Number(v))} (incomplete)` : formatUsdOrUnknown(Number(v))
+                      }}
+                    />
                     <Legend />
                     <Bar dataKey="ccCostUsd" name="CC tuition (est.)" stackId="a" fill="#0f766e" />
                     <Bar dataKey="uniCostUsd" name="University tuition (est.)" stackId="a" fill="#0369a1" />
@@ -147,7 +154,13 @@ export function ScenarioLab() {
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="label" tick={{ fontSize: 10 }} />
                     <YAxis />
-                    <Tooltip formatter={(v) => `$${Number(v ?? 0).toFixed(0)}`} />
+                    <Tooltip
+                      formatter={(v, _name, props) => {
+                        const row = props?.payload as { costComplete?: boolean } | undefined
+                        if (v == null || Number.isNaN(Number(v))) return formatUsdOrUnknown(null)
+                        return row?.costComplete === false ? `${formatUsdOrUnknown(Number(v))} (incomplete)` : formatUsdOrUnknown(Number(v))
+                      }}
+                    />
                     <Line type="monotone" dataKey="totalUsd" name="Total USD" stroke="#0f766e" strokeWidth={2} />
                   </LineChart>
                 </ResponsiveContainer>
@@ -170,11 +183,23 @@ export function ScenarioLab() {
                   <tbody>
                     {points.map((p) => (
                       <tr key={p.label} className="border-b border-zinc-100 dark:border-zinc-800">
-                        <td className="py-2 pr-2">{p.label}</td>
-                        <td>${p.ccCostUsd.toFixed(0)}</td>
-                        <td>${p.uniCostUsd.toFixed(0)}</td>
-                        <td>${p.opportunityCostUsd.toFixed(0)}</td>
-                        <td className="font-medium">${p.totalUsd.toFixed(0)}</td>
+                        <td className="py-2 pr-2">
+                          {p.label}
+                          {p.outcomeNote ? (
+                            <span className="mt-1 block text-xs text-amber-800 dark:text-amber-200">{p.outcomeNote}</span>
+                          ) : null}
+                          {!p.equivalentEducationalOutcome ? (
+                            <span className="mt-1 block text-xs font-medium text-amber-900 dark:text-amber-100">
+                              Unequal educational outcome vs baseline
+                            </span>
+                          ) : null}
+                        </td>
+                        <td>{formatUsdOrUnknown(p.ccCostUsd)}</td>
+                        <td>{formatUsdOrUnknown(p.uniCostUsd)}</td>
+                        <td>{formatUsdOrUnknown(p.opportunityCostUsd)}</td>
+                        <td className="font-medium">
+                          {p.costComplete ? formatUsdOrUnknown(p.totalUsd) : formatUsdOrUnknown(null)}
+                        </td>
                       </tr>
                     ))}
                   </tbody>

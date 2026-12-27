@@ -61,7 +61,11 @@ function ComparePanel({ institutions }: { institutions: Institution[] }) {
           Export comparison CSV
         </button>
       </Card>
-      <Card title="Ranked comparison" className="mt-4">
+      <Card title="User-defined weighted comparison (not an official ranking)" className="mt-4">
+        <p className="mb-2 text-xs text-zinc-600 dark:text-zinc-400">
+          Scores are decision-support only: you set the weights above. Unknown tuition is never treated as $0.
+          MassTransfer participation and dataset completeness are not measures of institutional quality.
+        </p>
         <ol className="list-decimal pl-5 text-sm">
           {comparison.map((row) => (
             <li key={row.institution.id} className="mb-2">

@@ -1,3 +1,5 @@
+import { gradePasses } from './academicProgress'
+
 export type PrereqNode =
   | { kind: 'TRUE' }
   | { kind: 'AND' | 'OR'; children: PrereqNode[] }
@@ -18,14 +20,6 @@ export type CourseRow = {
 export type StudentContext = {
   completed: Record<string, string>
   placements: Set<string>
-}
-
-const GRADE_ORDER = ['F', 'D', 'C-', 'C', 'C+', 'B-', 'B', 'B+', 'A-', 'A', 'A+']
-
-function gradeAtLeast(earned: string, minimum: string): boolean {
-  const e = GRADE_ORDER.indexOf(earned.toUpperCase())
-  const m = GRADE_ORDER.indexOf(minimum.toUpperCase())
-  return e >= 0 && m >= 0 && e >= m
 }
 
 function resolveCourseId(node: Extract<PrereqNode, { kind: 'COURSE' }>, index: Record<string, CourseRow>): string | undefined {
@@ -49,8 +43,7 @@ export function courseSatisfied(node: PrereqNode | undefined, ctx: StudentContex
     case 'COURSE': {
       const cid = resolveCourseId(node, index)
       if (!cid || !ctx.completed[cid]) return false
-      if (node.min_grade) return gradeAtLeast(ctx.completed[cid], node.min_grade)
-      return true
+      return gradePasses(ctx.completed[cid], node.min_grade)
     }
     case 'PLACEMENT':
       return ctx.placements.has(node.test)
@@ -58,8 +51,16 @@ export function courseSatisfied(node: PrereqNode | undefined, ctx: StudentContex
       return false
     case 'COREQUISITE':
       return true
-    case 'MIN_GRADE':
-      return courseSatisfied(node.requirement, ctx, index)
+    case 'MIN_GRADE': {
+      const req = node.requirement
+      const mg = node.min_grade
+      if (req.kind === 'COURSE') {
+        const cid = resolveCourseId(req, index)
+        if (!cid || !ctx.completed[cid]) return false
+        return gradePasses(ctx.completed[cid], mg)
+      }
+      return courseSatisfied(req, ctx, index)
+    }
     default:
       return false
   }

@@ -6,6 +6,7 @@ import { CourseLabel } from '../components/CourseLabel'
 import { ErrorAlert } from '../components/ErrorAlert'
 import { useProfile } from '../context/ProfileContext'
 import { runDegreeAudit } from '../engine/degreeAudit'
+import { degreeAuditInput } from '../engine/auditContext'
 import { scheduleCourses } from '../engine/scheduler'
 import { ScheduleFeasibilityBadge, conditionalFeasibilityNote } from '../components/ScheduleFeasibilityBadge'
 import { downloadBlob, downloadText } from '../lib/download'
@@ -31,14 +32,7 @@ export function AdvisorReports() {
           if (!activeProfile) {
             return <PageHeader title="Advisor Reports" description="Select a profile to generate a printable summary." />
           }
-          const audit = runDegreeAudit({
-            completedCourseIds: new Set(activeProfile.completedCourseIds),
-            grades: activeProfile.grades,
-            pathwayDocumentId: activeProfile.pathwayId,
-            equivalencies: data.equivalencies,
-            courses: data.courses,
-            pathwayRequirements: data.pathwayRequirements,
-          })
+          const audit = runDegreeAudit(degreeAuditInput(data, activeProfile))
           const schedule = scheduleCourses(data.courses, audit.remainingCourseIds)
           const pathway = data.pathways.find((p) => p.id === activeProfile.pathwayId)
           const reportJson = buildAdvisorReportJson({

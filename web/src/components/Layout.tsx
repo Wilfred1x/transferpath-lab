@@ -131,7 +131,7 @@ export function Layout() {
                     <p className="text-xs font-medium uppercase tracking-wide text-teal-700 dark:text-teal-400">
                       TransferPath Lab
                     </p>
-                    <p className="text-sm font-semibold">v1.1.0</p>
+                    <p className="text-sm font-semibold">v1.1.3</p>
                   </>
                 ) : (
                   <p className="text-center text-xs font-bold text-teal-700">TP</p>

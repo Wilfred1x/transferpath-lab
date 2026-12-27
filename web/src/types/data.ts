@@ -41,6 +41,8 @@ export interface Course {
   credits: number
   college_level: boolean
   developmental?: boolean
+  is_developmental?: boolean
+  counts_toward_degree_credits?: boolean
   prerequisites_ast: PrereqAst
   prerequisite_status?: PrerequisiteStatus
   prerequisite_verification_source_url?: string | null
@@ -94,6 +96,8 @@ export interface AcademicProfile {
   name: string
   completedCourseIds: string[]
   grades: Record<string, string>
+  /** Optional repeat attempts (chronological) for earned-credit de-duplication. */
+  gradeAttemptsByCourse?: Record<string, string[]>
   pathwayId: string | null
   destinationInstitutionId: string | null
   notes: string

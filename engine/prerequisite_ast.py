@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from engine.academic_progress import grade_passes
+
 
 @dataclass
 class StudentContext:
@@ -31,27 +33,34 @@ def course_satisfied(node: dict[str, Any], ctx: StudentContext, course_index: di
                     break
         if not cid or cid not in ctx.completed:
             return False
+        earned = ctx.completed[cid]
         min_grade = node.get("min_grade")
-        if min_grade:
-            return _grade_at_least(ctx.completed[cid], min_grade)
-        return True
+        return grade_passes(earned, min_grade=min_grade)
     if kind == "PLACEMENT":
         return node.get("test", "") in ctx.placements
     if kind == "PERMISSION":
         return False
     if kind == "MIN_GRADE":
-        return course_satisfied(node.get("requirement", {"kind": "TRUE"}), ctx, course_index)
+        req = node.get("requirement", {"kind": "TRUE"})
+        mg = node.get("min_grade")
+        if req.get("kind") == "COURSE":
+            cid = req.get("course_id")
+            if not cid and req.get("course_code"):
+                code = req["course_code"]
+                for c in course_index.values():
+                    if c.get("code") == code:
+                        cid = c["id"]
+                        break
+            if not cid or cid not in ctx.completed:
+                return False
+            return grade_passes(ctx.completed[cid], min_grade=mg)
+        inner = dict(req)
+        if mg and inner.get("kind") == "COURSE":
+            inner["min_grade"] = mg
+        return course_satisfied(inner, ctx, course_index)
     if kind == "COREQUISITE":
         return True
     return False
-
-
-def _grade_at_least(earned: str, minimum: str) -> bool:
-    order = ["F", "D", "C-", "C", "C+", "B-", "B", "B+", "A-", "A", "A+"]
-    try:
-        return order.index(earned.upper()) >= order.index(minimum.upper())
-    except ValueError:
-        return False
 
 
 def collect_course_deps(node: dict[str, Any] | None, course_index: dict[str, dict]) -> set[str]:

@@ -6,6 +6,8 @@ import { CourseLabel } from '../components/CourseLabel'
 import { ErrorAlert } from '../components/ErrorAlert'
 import { useProfile } from '../context/ProfileContext'
 import { runDegreeAudit } from '../engine/degreeAudit'
+import { degreeAuditInput } from '../engine/auditContext'
+import { passingCompletedSet } from '../engine/academicProgress'
 import { validateSemesterPlan } from '../engine/planValidation'
 import { buildPlannerHeuristicBanner } from '../engine/plannerHeuristic'
 import type { Course, EquivalencyRecord, PlannedTerm } from '../types/data'
@@ -19,10 +21,14 @@ function SemesterPlannerInner({
   courses,
   equivalencies,
   pathwayRequirements,
+  pathways,
+  institutions,
 }: {
   courses: Course[]
   equivalencies: EquivalencyRecord[]
   pathwayRequirements: import('../engine/requirementGroups').PathwayRequirementsFile
+  pathways: import('../types/data').Pathway[]
+  institutions: import('../types/data').Institution[]
 }) {
   const { activeProfile, upsertProfile } = useProfile()
   const [dragCourseId, setDragCourseId] = useState<string | null>(null)
@@ -41,13 +47,14 @@ function SemesterPlannerInner({
   const terms: PlannedTerm[] =
     activeProfile.plannedTerms?.length ? activeProfile.plannedTerms : [newTerm(0), newTerm(1)]
 
-  const audit = runDegreeAudit({
-    completedCourseIds: new Set(activeProfile.completedCourseIds),
-    grades: activeProfile.grades,
-    pathwayDocumentId: activeProfile.pathwayId,
-    equivalencies,
-    courses,
-    pathwayRequirements,
+  const audit = runDegreeAudit(
+    degreeAuditInput(
+      { courses, equivalencies, pathwayRequirements, pathways, institutions, catalogNotice: '' },
+      activeProfile,
+    ),
+  )
+  const passingCompleted = passingCompletedSet(new Set(activeProfile.completedCourseIds), activeProfile.grades, {
+    attemptsByCourse: activeProfile.gradeAttemptsByCourse,
   })
 
   const pool = audit.remainingCourseIds.filter((id) => !terms.some((t) => t.courseIds.includes(id)))
@@ -55,7 +62,7 @@ function SemesterPlannerInner({
 
   const validation = validateSemesterPlan(
     courses,
-    new Set(activeProfile.completedCourseIds),
+    passingCompleted,
     terms.map((t) => t.courseIds),
     maxCredits,
   )
@@ -270,6 +277,8 @@ export function SemesterPlanner() {
           courses={data.courses}
           equivalencies={data.equivalencies}
           pathwayRequirements={data.pathwayRequirements}
+          pathways={data.pathways}
+          institutions={data.institutions}
         />
       )}
     </DataGate>

@@ -4,6 +4,7 @@ import { Card } from '../components/Card'
 import { useProfile } from '../context/ProfileContext'
 import { filterEquivalencies } from '../engine/equivalencies'
 import { PATHWAY_EQ_ALIAS } from '../engine/degreeAudit'
+import { passingCompletedSet } from '../engine/academicProgress'
 import { RequirementGroupsPanel } from '../components/RequirementGroupsPanel'
 import { formatPathwayHeadline } from '../lib/formatLabels'
 
@@ -82,7 +83,11 @@ export function PathwayBuilder() {
                         courses={data.courses}
                         completedCourseIds={
                           activeProfile?.pathwayId === pw.id
-                            ? new Set(activeProfile.completedCourseIds)
+                            ? passingCompletedSet(
+                                new Set(activeProfile.completedCourseIds),
+                                activeProfile.grades,
+                                { attemptsByCourse: activeProfile.gradeAttemptsByCourse },
+                              )
                             : new Set()
                         }
                       />

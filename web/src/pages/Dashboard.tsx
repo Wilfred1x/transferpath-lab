@@ -6,6 +6,7 @@ import { useProfile } from '../context/ProfileContext'
 import { DataGate } from '../components/DataGate'
 import { formatSavedTimestamp, formatPathwayHeadline, formatAuditScope } from '../lib/formatLabels'
 import { runDegreeAudit } from '../engine/degreeAudit'
+import { degreeAuditInput } from '../engine/auditContext'
 import { scheduleCourses } from '../engine/scheduler'
 import { ScheduleFeasibilityBadge, conditionalFeasibilityNote } from '../components/ScheduleFeasibilityBadge'
 
@@ -135,16 +136,7 @@ export function Dashboard() {
           <p className="mt-2 text-sm text-zinc-600">
             {(() => {
               const pw = data.pathways.find((p) => p.id === activeProfile.pathwayId)
-              const audit = activeProfile.pathwayId
-                ? runDegreeAudit({
-                    completedCourseIds: new Set(activeProfile.completedCourseIds),
-                    grades: activeProfile.grades,
-                    pathwayDocumentId: activeProfile.pathwayId,
-                    equivalencies: data.equivalencies,
-                    courses: data.courses,
-                    pathwayRequirements: data.pathwayRequirements,
-                  })
-                : null
+              const audit = activeProfile.pathwayId ? runDegreeAudit(degreeAuditInput(data, activeProfile)) : null
               const pathwayLabel = pw
                 ? formatPathwayHeadline(pw, data.institutions)
                 : activeProfile.pathwayId ?? 'Pathway not set'

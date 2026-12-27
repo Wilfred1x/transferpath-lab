@@ -90,6 +90,7 @@ export interface CostProjection {
   ccCostUsd: number | null
   uniCostUsd: number | null
   totalCostUsd: number | null
+  costEstimateComplete: boolean
   uniTuitionWarning: string | null
   disclaimer: string
   error?: string
@@ -129,6 +130,7 @@ export function projectTransferCosts(
       ccCostUsd: null,
       uniCostUsd: null,
       totalCostUsd: null,
+      costEstimateComplete: false,
       uniTuitionWarning: null,
       disclaimer: '',
       error: 'Unknown institution id',
@@ -193,6 +195,8 @@ export function projectTransferCosts(
     totalCostUsd = ccCost + uniCost
   }
 
+  const costEstimateComplete = ccCost != null && uniCost != null
+
   return {
     communityCollegeId: params.communityCollegeId,
     universityId: params.universityId,
@@ -211,6 +215,7 @@ export function projectTransferCosts(
     ccCostUsd: ccCost,
     uniCostUsd: uniCost,
     totalCostUsd,
+    costEstimateComplete,
     uniTuitionWarning,
     disclaimer:
       'Illustrative model using verified published tuition from institutions.json: full-time (≥12 cr/term) uses flat semester rates when available; part-time uses per-credit rows.',

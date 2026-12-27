@@ -6,6 +6,9 @@ import { CourseLabel } from '../components/CourseLabel'
 import { RequirementGroupsPanel } from '../components/RequirementGroupsPanel'
 import { useProfile } from '../context/ProfileContext'
 import { runDegreeAudit, resolveEquivalencyPathwayId } from '../engine/degreeAudit'
+import { degreeAuditInput } from '../engine/auditContext'
+import { passingCompletedSet } from '../engine/academicProgress'
+import { PathwayMismatchBanner } from '../components/PathwayMismatchBanner'
 import { scheduleCourses } from '../engine/scheduler'
 import {
   formatAuditScope,
@@ -27,14 +30,12 @@ export function DegreeAuditPage() {
           if (!activeProfile) {
             return <PageHeader title="Degree Audit" description="Select or create a profile to run an audit." />
           }
-          const audit = runDegreeAudit({
-            completedCourseIds: new Set(activeProfile.completedCourseIds),
-            grades: activeProfile.grades,
-            pathwayDocumentId: activeProfile.pathwayId,
-            equivalencies: data.equivalencies,
-            courses: data.courses,
-            pathwayRequirements: data.pathwayRequirements,
-          })
+          const audit = runDegreeAudit(degreeAuditInput(data, activeProfile))
+          const passing = passingCompletedSet(
+            new Set(activeProfile.completedCourseIds),
+            activeProfile.grades,
+            { attemptsByCourse: activeProfile.gradeAttemptsByCourse },
+          )
           const schedule = scheduleCourses(data.courses, audit.remainingCourseIds)
           const unverifiedRemaining = audit.remainingCourseIds.filter((id) => {
             const c = data.courses.find((course) => course.id === id)
@@ -47,6 +48,17 @@ export function DegreeAuditPage() {
           return (
             <>
               <PageHeader title="Degree Audit" description={audit.unofficialNotice} />
+              <PathwayMismatchBanner
+                compatibility={audit.destinationPathwayCompatibility}
+                destination={
+                  data.institutions.find((i) => i.id === activeProfile.destinationInstitutionId) ?? null
+                }
+                pathwayDestination={
+                  data.institutions.find(
+                    (i) => i.id === audit.destinationPathwayCompatibility.pathwayDestinationInstitutionId,
+                  ) ?? null
+                }
+              />
               <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
                 {audit.auditScopeNotice}
               </p>
@@ -60,7 +72,10 @@ export function DegreeAuditPage() {
               <div className="grid gap-4 md:grid-cols-3">
                 <Card title="Summary">
                   <p className="text-2xl font-semibold">{audit.totalCreditsCompleted}</p>
-                  <p className="text-sm text-zinc-500">credits completed (catalog rows)</p>
+                  <p className="text-sm text-zinc-500">degree credits earned (passing attempts)</p>
+                  <p className="mt-1 text-xs text-zinc-500">
+                    {audit.totalCreditsAttempted} credits attempted; F/W/developmental rows do not earn degree credit.
+                  </p>
                   <p className="mt-3 text-sm">
                     Scheduled pathway courses still needed: {audit.remainingCourseIds.length} (
                     {audit.pathwayMappedComplete ? 'mapped groups satisfied' : 'in progress'})
@@ -102,7 +117,7 @@ export function DegreeAuditPage() {
                   <RequirementGroupsPanel
                     spec={spec}
                     courses={data.courses}
-                    completedCourseIds={new Set(activeProfile.completedCourseIds)}
+                    completedCourseIds={passing}
                   />
                 </Card>
               ) : null}
@@ -129,7 +144,7 @@ export function DegreeAuditPage() {
                           spec.requirement_groups.some(
                             (g) =>
                               g.one_of?.includes(row.sourceCourseId) &&
-                              g.one_of.some((id) => activeProfile.completedCourseIds.includes(id)),
+                              g.one_of.some((id) => passing.has(id)),
                           )
                         return (
                           <tr key={row.sourceCourseId} className="border-b border-zinc-100 dark:border-zinc-800">

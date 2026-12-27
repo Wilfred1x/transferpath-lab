@@ -4,7 +4,23 @@
 
 **AI disclosure:** This report and remediation were produced with AI assistance (Cursor Cloud Agent); all institutional claims were checked against cited public sources before merge.
 
-**Release audited:** `v1.1.2` (freeze) · **Date:** 2026-12-27
+**Release audited:** `v1.1.3` (final corrective freeze) · **Date:** 2026-12-27
+
+---
+
+## v1.1.3 — Final Audit Table (six columns)
+
+| Issue | Root cause | Files modified | Verification performed | Result | Remaining limitation |
+|-------|------------|----------------|------------------------|--------|----------------------|
+| Academic grade handling (`F`/`W`, earned vs attempted, repeats) | Degree audit and credits summed all `completedCourseIds` without `grade_passes`; prerequisites ignored failing grades | `engine/academic_progress.py`, `engine/degree_audit.py`, `engine/prerequisite_ast.py`, `web/src/engine/academicProgress.ts`, `web/src/engine/degreeAudit.ts`, `web/src/engine/prerequisiteAst.ts`, profile/planner pages | `tests/test_v113_regression.py` (cases 1–3, 10–11); `web/src/engine/v113Regression.test.ts`; manual ECO 201 `F` audit | **Fixed** | Course-level `min_grade` on degree requirements not fully sourced from BHCC catalog for every row; advisor verify |
+| Destination vs pathway mismatch (e.g. MIT + UMass map) | Equivalencies filtered by pathway only, not profile destination | `engine/pathway_destination.py`, `web/src/engine/pathwayDestination.ts`, `PathwayMismatchBanner.tsx`, audit callers | Mismatch test case 4; UI banner on Degree Audit & Transfer Tracker | **Fixed** | Private institutions still require manual articulation; no MIT course-map data in bundle |
+| Scenario Lab / exports showing `$0` for unknown tuition | `scenarioSensitivity.ts` coerced `null` with `?? 0`; Python `total_cost_usd` summed CC with missing uni as zero | `web/src/engine/scenarioSensitivity.ts`, `ScenarioLab.tsx`, `engine/economic_model.py`, `engine/scenario_sensitivity.py` | Cases 5–7; `formatUsdOrUnknown` in table/charts | **Fixed** | Opportunity cost remains user-entered assumption only |
+| Economic scenario methodology (unequal outcomes) | Scenarios changed terms/credits without disclosure | `scenarioSensitivity.ts` / `scenario_sensitivity.py` `equivalentEducationalOutcome` flags | Case 7; Scenario Lab outcome notes | **Partially fixed** | Full credit-by-credit transfer remaining breakdown not exported to CSV yet |
+| Missing `MAT 097`, `MAT 099`, `ACC 101` | Courses absent from partial A2B-derived catalog | `data/course_catalogs/bhcc.json` (+ public sync), `annotate_bhcc_prerequisite_status.py` | BHCC catalog URLs in provenance; developmental earned-credit test | **Fixed** | Prerequisites for ACC 101 (RDG-095) not AST-parsed |
+| Pathway / Explorer / Research Lab logic | Pathway groups used attempted not passing work; compare scores looked like rankings | `PathwayBuilder.tsx`, `UniversityExplorer.tsx`, existing `benchmarkDiagnostics` | Cases 9–10; zero-term `syn-university-comparison` is baseline-infeasible (documented), not pool bug | **Partially fixed** | Duplicate equivalency rows across maps still possible in raw JSON |
+| UI / accessibility / version sync | Stale `v1.1.0` footer label | `Layout.tsx`, version metadata files | Visual spot-check; `npm run build` | **Fixed** | No formal automated a11y audit in CI |
+| Regression suite (14 cases) | Missing grade and mismatch tests | `tests/test_v113_regression.py`, `web/src/engine/v113Regression.test.ts` | `pytest` 48 passed; `vitest` 43 passed (incl. 13 v1.1.3 cases) | **Fixed** | Parity is logic-level, not byte-identical JSON |
+| Publications / pipeline refresh | Required after data and economics changes | `scripts/*`, `research/publications/*` (re-run in CI) | `validate_data.py`, benchmarks, notebooks, `build_publications.py`, `verify_pdfs.py` on tag | **Fixed** | PDF diff only checks presence/hash, not every numeric claim |
 
 ---
 
@@ -35,7 +51,7 @@
 | Pathway documents in `pathways.json` | 6 | **12** (all linked + campus maps) |
 | Economics UMass Amherst degree label | Incorrect `Economics (BS)` | **`Economics (BA)`** per [MassTransfer map](https://www.mass.edu/masstransfer/a2b/mapped/economics_umamherst.asp?from=3&ccprog=Liberal+Arts+(AA)) |
 
----
+------
 
 ## Finding 1 — OR requirement groups (Economics math and all campus maps)
 
