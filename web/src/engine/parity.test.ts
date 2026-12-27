@@ -1,0 +1,18 @@
+import { describe, expect, it } from 'vitest'
+import catalog from '../../public/data/course_catalogs/bhcc.json'
+import { detectPrerequisiteCycles } from './prerequisiteGraph'
+import { scheduleCourses } from './scheduler'
+
+describe('engine smoke / parity anchors', () => {
+  const courses = catalog.courses
+
+  it('detects no cycles in published BHCC catalog', () => {
+    expect(detectPrerequisiteCycles(courses)).toEqual([])
+  })
+
+  it('schedules MAT subset feasibly', () => {
+    const matIds = courses.filter((c) => c.code.startsWith('MAT')).map((c) => c.id)
+    const result = scheduleCourses(courses, matIds, { maxCreditsPerTerm: 12 })
+    expect(result.feasible).toBe(true)
+  })
+})

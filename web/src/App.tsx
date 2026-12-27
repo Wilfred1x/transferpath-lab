@@ -1,14 +1,50 @@
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { Layout } from './components/Layout'
+import { ProfileProvider } from './context/ProfileContext'
+import { ThemeProvider } from './context/ThemeContext'
+import { Home } from './pages/Home'
+import { GettingStarted } from './pages/GettingStarted'
+import { Dashboard } from './pages/Dashboard'
+import { AcademicProfilePage } from './pages/AcademicProfile'
+import { PathwayBuilder } from './pages/PathwayBuilder'
+import { DegreeAuditPage } from './pages/DegreeAudit'
+import { PrerequisiteExplorer } from './pages/PrerequisiteExplorer'
+import { UniversityExplorer } from './pages/UniversityExplorer'
+import { EquivalencyExplorer } from './pages/EquivalencyExplorer'
+import { TransferTracker } from './pages/TransferTracker'
+import { EconomicSimulator } from './pages/EconomicSimulator'
+import { AdvisorReports } from './pages/AdvisorReports'
+import { DataSources } from './pages/DataSources'
+import { Privacy } from './pages/Privacy'
+import { About } from './pages/About'
+
 export default function App() {
   return (
-    <main className="mx-auto max-w-3xl p-8">
-      <h1 className="text-2xl font-semibold tracking-tight">TransferPath Lab</h1>
-      <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
-        Unofficial Massachusetts community college transfer decision-support framework.
-        Milestone 1 data layer deployed; interactive engines ship in Milestone 2.
-      </p>
-      <p className="mt-4 text-xs text-zinc-500">
-        Author: Wilfred Assolloh, Bunker Hill Community College — wilfred.assolloh@bhcc.edu
-      </p>
-    </main>
+    <ThemeProvider>
+      <ProfileProvider>
+        <HashRouter>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route index element={<Home />} />
+              <Route path="getting-started" element={<GettingStarted />} />
+              <Route path="dashboard" element={<Dashboard />} />
+              <Route path="profile" element={<AcademicProfilePage />} />
+              <Route path="pathways" element={<PathwayBuilder />} />
+              <Route path="degree-audit" element={<DegreeAuditPage />} />
+              <Route path="prerequisites" element={<PrerequisiteExplorer />} />
+              <Route path="universities" element={<UniversityExplorer />} />
+              <Route path="equivalencies" element={<EquivalencyExplorer />} />
+              <Route path="transfer-tracker" element={<TransferTracker />} />
+              <Route path="economics" element={<EconomicSimulator />} />
+              <Route path="advisor-reports" element={<AdvisorReports />} />
+              <Route path="data-sources" element={<DataSources />} />
+              <Route path="privacy" element={<Privacy />} />
+              <Route path="about" element={<About />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
+          </Routes>
+        </HashRouter>
+      </ProfileProvider>
+    </ThemeProvider>
   )
 }

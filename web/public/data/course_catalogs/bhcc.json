@@ -1,0 +1,856 @@
+{
+  "institution_id": "bhcc",
+  "catalog_label": "BHCC courses compiled from MassTransfer A2B maps and public program references",
+  "unofficial_notice": "Unofficial compilation; confirm with BHCC catalog and advisors.",
+  "courses": [
+    {
+      "id": "bhcc:ACC207",
+      "institution_id": "bhcc",
+      "code": "ACC 207",
+      "title": "Cost Accounting",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/business_umboston.asp?from=3&ccprog=Business+Transfer+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:BIO195",
+      "institution_id": "bhcc",
+      "code": "BIO 195",
+      "title": "General Biology I and Lab",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:BIO196",
+      "institution_id": "bhcc",
+      "code": "BIO 196",
+      "title": "General Biology II & Lab",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "COURSE",
+        "course_code": "BIO 195"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages.",
+          "Prerequisite edge derived from MassTransfer recommended sequencing in pathway maps."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:BIO207",
+      "institution_id": "bhcc",
+      "code": "BIO 207",
+      "title": "Cell Biology and Lab",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:BIO208",
+      "institution_id": "bhcc",
+      "code": "BIO 208",
+      "title": "Genetics and Lab",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:CHM201",
+      "institution_id": "bhcc",
+      "code": "CHM 201",
+      "title": "General Chemistry I/Lab",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:CHM202",
+      "institution_id": "bhcc",
+      "code": "CHM 202",
+      "title": "General Chemistry II and Lab",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "COURSE",
+        "course_code": "CHM 201"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages.",
+          "Prerequisite edge derived from MassTransfer recommended sequencing in pathway maps."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:CHM251",
+      "institution_id": "bhcc",
+      "code": "CHM 251",
+      "title": "Organic Chemistry I and Lab",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:CHM252",
+      "institution_id": "bhcc",
+      "code": "CHM 252",
+      "title": "Organic Chemistry II and Lab",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:COM101",
+      "institution_id": "bhcc",
+      "code": "COM 101",
+      "title": "Film as Art",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/communications_umboston.asp?from=3&ccprog=Communication+Concentration+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:COM210",
+      "institution_id": "bhcc",
+      "code": "COM 210",
+      "title": "Interpersonal Communication",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/communications_umboston.asp?from=3&ccprog=Communication+Concentration+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:COM250",
+      "institution_id": "bhcc",
+      "code": "COM 250",
+      "title": "Analyzing Media",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/communications_umboston.asp?from=3&ccprog=Communication+Concentration+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:ECO201",
+      "institution_id": "bhcc",
+      "code": "ECO 201",
+      "title": "Macroeconomics",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umamherst.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:ECO202",
+      "institution_id": "bhcc",
+      "code": "ECO 202",
+      "title": "Microeconomics",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umamherst.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:MAN105",
+      "institution_id": "bhcc",
+      "code": "MAN 105",
+      "title": "Principles of Marketing",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/business_umboston.asp?from=3&ccprog=Business+Transfer+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:MAT174",
+      "institution_id": "bhcc",
+      "code": "MAT 174",
+      "title": "Quantitative Reasoning",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umdartmouth.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:MAT181",
+      "institution_id": "bhcc",
+      "code": "MAT 181",
+      "title": "Statistics I",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umamherst.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:MAT197",
+      "institution_id": "bhcc",
+      "code": "MAT 197",
+      "title": "Precalculus",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:MAT231",
+      "institution_id": "bhcc",
+      "code": "MAT 231",
+      "title": "Calculus for Management Science",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umamherst.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:MAT281",
+      "institution_id": "bhcc",
+      "code": "MAT 281",
+      "title": "Calculus I",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/chemistry_umboston.asp?from=3&ccprog=Chemical+Science+Concentration+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:MAT282",
+      "institution_id": "bhcc",
+      "code": "MAT 282",
+      "title": "Calculus II",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "COURSE",
+        "course_code": "MAT 281"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/chemistry_umboston.asp?from=3&ccprog=Chemical+Science+Concentration+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages.",
+          "Prerequisite edge derived from MassTransfer recommended sequencing in pathway maps."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:MAT283",
+      "institution_id": "bhcc",
+      "code": "MAT 283",
+      "title": "Calculus III",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "COURSE",
+        "course_code": "MAT 282"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages.",
+          "Prerequisite edge derived from MassTransfer recommended sequencing in pathway maps."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:MAT285",
+      "institution_id": "bhcc",
+      "code": "MAT 285",
+      "title": "Ordinary Differential Equations",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "COURSE",
+        "course_code": "MAT 282"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages.",
+          "Prerequisite edge derived from MassTransfer recommended sequencing in pathway maps."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:MAT291",
+      "institution_id": "bhcc",
+      "code": "MAT 291",
+      "title": "Linear Algebra",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "COURSE",
+        "course_code": "MAT 282"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages.",
+          "Prerequisite edge derived from MassTransfer recommended sequencing in pathway maps."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:PHY251",
+      "institution_id": "bhcc",
+      "code": "PHY 251",
+      "title": "Physics I/Lab",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:PHY252",
+      "institution_id": "bhcc",
+      "code": "PHY 252",
+      "title": "Physics II/Lab",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    {
+      "id": "bhcc:VMA111",
+      "institution_id": "bhcc",
+      "code": "VMA 111",
+      "title": "Introduction to Mass Media",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "prerequisites_ast": {
+        "kind": "TRUE"
+      },
+      "corequisites_ast": null,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/communications_umboston.asp?from=3&ccprog=Communication+Concentration+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
+        ],
+        "collection_method": "automated_http_fetch"
+      }
+    }
+  ]
+}
