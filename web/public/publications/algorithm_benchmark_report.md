@@ -14,7 +14,7 @@ Source: `research/results/benchmark_results.json` (generated n/a).
 ```json
 {
   "scenario_count": 13,
-  "baseline_feasible_rate": 0.6153846153846154,
-  "advanced_feasible_rate": 1.0
+  "baseline_feasible_rate": 0.3076923076923077,
+  "advanced_feasible_rate": 0.5384615384615384
 }
 ```

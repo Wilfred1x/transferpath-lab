@@ -20,6 +20,7 @@ export function TransferTracker() {
               pathwayDocumentId: activeProfile.pathwayId,
               equivalencies: data.equivalencies,
               courses: data.courses,
+              pathwayRequirements: data.pathwayRequirements,
             })
           : null
 

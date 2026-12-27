@@ -6,10 +6,11 @@
   "warnings": [],
   "stats": {
     "institution_count": 12,
-    "course_count": 27,
+    "course_count": 330,
     "equivalency_count": 41,
-    "pathway_count": 6,
+    "pathway_count": 12,
+    "pathway_requirement_spec_count": 9,
     "prerequisite_cycle_check": "completed",
-    "source_count": 31
+    "source_count": 32
   }
 }

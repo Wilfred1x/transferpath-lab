@@ -32,7 +32,7 @@ make pipeline    # acquire, validate, tests, literature, benchmarks, publication
 ```
 
 Publications: `make publications` → `paper/output/` and `web/public/publications/`.  
-Audit: see `AUDIT_REPORT.md` (v1.0.0 self-audit).
+Audit: see `AUDIT_REPORT.md` (**v1.0.1** institutional accuracy remediation).
 
 ## Citation
 

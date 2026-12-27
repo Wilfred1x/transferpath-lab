@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.1] - 2026-12-27
+
+### Institutional accuracy remediation
+- Structured `pathway_requirements.json` with `ALL_OF` / `ONE_OF` / `MANDATORY` / `RECOMMENDED` groups; economics math OR-group from official MassTransfer map.
+- UMass Amherst Economics corrected to **BA**; all nine campus-map pathways audited and documented in `AUDIT_REPORT.md`.
+- BHCC catalog expanded to **330** verified courses via MassTransfer Gen Ed search (`inst=3`) plus A2B maps (provenance on every row).
+- `audit_scope: partial_transfer_pathway` in engines and UI; no implied 60-credit associate completion.
+- CI fix: literature pytest uses committed verification report; Crossref retries in `verify_literature.py`.
+- Regression tests: `tests/test_v101_remediation.py`, `web/src/engine/requirementGroups.test.ts`.
+- `acquire_data.py` syncs `data/` → `web/public/data/` including pathway requirements.
+
 ## [1.0.0] - 2026-12-27
 
 ### Milestone 6

@@ -151,6 +151,31 @@ def validate_equivalencies(data: dict[str, Any], report: ValidationReport) -> No
     report.stats["equivalency_count"] = len(records)
 
 
+def validate_pathway_requirements(data: dict[str, Any], report: ValidationReport) -> None:
+    pathways = data.get("pathways", {})
+    if not pathways:
+        report.warnings.append("pathway_requirements: no pathway specs")
+        return
+    for pid, spec in pathways.items():
+        groups = spec.get("requirement_groups", [])
+        if not groups:
+            report.warnings.append(f"pathway_requirements:{pid}: empty requirement_groups")
+        for group in groups:
+            gid = group.get("id", "?")
+            if group.get("one_of"):
+                if not group.get("choose_n", 1) >= 1:
+                    report.errors.append(f"{pid}:{gid}: invalid choose_n for ONE_OF")
+                if len(group["one_of"]) < 2:
+                    report.warnings.append(f"{pid}:{gid}: ONE_OF with fewer than 2 options")
+            elif not group.get("all_of"):
+                report.errors.append(f"{pid}:{gid}: group missing all_of or one_of")
+            kind = group.get("kind", "MANDATORY")
+            if kind not in ("MANDATORY", "RECOMMENDED"):
+                report.errors.append(f"{pid}:{gid}: invalid kind {kind}")
+        validate_provenance(spec, f"pathway_requirements:{pid}", report)
+    report.stats["pathway_requirement_spec_count"] = len(pathways)
+
+
 def validate_pathways(data: dict[str, Any], report: ValidationReport) -> None:
     pathways = data.get("pathways", [])
     ids: set[str] = set()
@@ -219,12 +244,15 @@ def validate_all(data_root: Path) -> ValidationReport:
     catalog = _load_json(data_root / "course_catalogs" / "bhcc.json")
     equivalencies = _load_json(data_root / "equivalencies" / "mass_transfer.json")
     pathways = _load_json(data_root / "degree_requirements" / "pathways.json")
+    req_path = data_root / "degree_requirements" / "pathway_requirements.json"
+    pathway_requirements = _load_json(req_path) if req_path.exists() else {"pathways": {}}
     registry = _load_json(data_root / "institutions" / "source_registry.json")
 
     validate_institutions(institutions, report)
     validate_courses(catalog, report)
     validate_equivalencies(equivalencies, report)
     validate_pathways(pathways, report)
+    validate_pathway_requirements(pathway_requirements, report)
     detect_prerequisite_cycles(catalog, report)
 
     if not registry.get("sources"):

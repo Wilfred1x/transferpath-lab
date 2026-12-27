@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import json
 import re
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -15,11 +17,18 @@ OUT_REPORT = ROOT / "research/literature_review/verification_report.json"
 OUT_MD_HEADER = ROOT / "research/literature_review/_verified_entries.json"
 
 
-def fetch_crossref(doi: str) -> dict:
+def fetch_crossref(doi: str, *, retries: int = 4) -> dict:
     url = f"https://api.crossref.org/works/{doi}"
     req = urllib.request.Request(url, headers={"User-Agent": "TransferPathLab/1.0 (wilfred.assolloh@bhcc.edu)"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return json.loads(resp.read().decode())["message"]
+    last_exc: Exception | None = None
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return json.loads(resp.read().decode())["message"]
+        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError) as exc:
+            last_exc = exc
+            time.sleep(min(2**attempt, 8))
+    raise last_exc  # type: ignore[misc]
 
 
 def authors_bib(work: dict) -> str:

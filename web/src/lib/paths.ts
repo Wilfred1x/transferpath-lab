@@ -16,4 +16,5 @@ export const DATA_PATHS = {
   bhccCatalog: 'data/course_catalogs/bhcc.json',
   equivalencies: 'data/equivalencies/mass_transfer.json',
   pathways: 'data/degree_requirements/pathways.json',
+  pathwayRequirements: 'data/degree_requirements/pathway_requirements.json',
 } as const

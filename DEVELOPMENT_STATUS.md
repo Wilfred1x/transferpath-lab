@@ -1,49 +1,46 @@
-# Development Status — v1.0.0
+# Development Status — v1.0.1
 
 **Author:** Wilfred Assolloh, Bunker Hill Community College (`wilfred.assolloh@bhcc.edu`)
 
 **Live demo:** https://wilfred1x.github.io/transferpath-lab/
 
-## Milestones
+## Release
 
-| Milestone | Commit | Status |
-| --- | --- | --- |
-| M1 — Data & validation | `9e312d2` | Complete |
-| M2 — Engines & web app | `12a1d7c` | Complete |
-| M3 — Optimizer & benchmarks | `23ed32b` | Complete |
-| M4 — Product maturity | `5abe7e4` | Complete |
-| M5 — Research & publications | `83485ec` | Complete |
-| M6 — Audit & v1.0.0 | `5a737d9` (tag `v1.0.0`) | Complete |
+| Tag | Focus |
+| --- | --- |
+| `v1.0.1` | Institutional data accuracy audit — OR requirements, BA economics, 330-course BHCC catalog, partial audit scope, CI literature fix |
+| `v1.0.0` | Milestones M1–M6 complete |
 
-## Verification (2026-12-27)
+## Verification (2026-12-27, v1.0.1)
 
 | Check | Result |
 | --- | --- |
 | `ruff check` | pass |
-| `pytest` | **17 passed**, 0 failed |
+| `pytest` | **21 passed** |
 | `npm run typecheck` | pass |
-| `vitest run` | **9 passed**, 0 failed |
+| `vitest run` | **12 passed** |
 | `npm run build` | pass |
 | `scripts/validate_data.py` | valid |
-| `scripts/verify_literature.py` | 18 verified DOIs |
+| `scripts/verify_literature.py` | 18 verified DOIs, 0 errors |
 | `scripts/benchmark_algorithms.py` | 13 scenarios |
-| `scripts/verify_pdfs.py` | pass (pdftotext) |
+| `scripts/verify_pdfs.py` | 6 PDFs |
 
-## Requirement matrix
+## Data counts
+
+| Dataset | Count |
+| --- | --- |
+| BHCC courses (`bhcc.json`) | **330** |
+| MassTransfer equivalencies | 41 |
+| Pathway documents (`pathways.json`) | 12 |
+| Structured pathway requirement specs | 9 |
+
+## Requirement matrix (highlights)
 
 | Requirement | Status | Notes |
 | --- | --- | --- |
-| Provenance-tagged institutional data | **Verified** | `validate_data.py`; 27 BHCC courses from public maps |
-| Dual Python/TS engines | **Tested** | pytest + vitest parity |
-| MILP optimizer (Python) | **Implemented** | SciPy; heuristic browser fallback labeled |
-| Pareto frontier optimizer | **Deferred** | See `AUDIT_REPORT.md` M1 |
-| Full BHCC catalog scrape | **Blocked** | catalog.bhcc.edu blocked to bot |
-| Literature review (Crossref) | **Verified** | 18 DOIs, `verification_report.json` |
-| Publication PDFs | **Implemented** | `paper/output/`, `web/public/publications/` |
-| Executed notebooks | **Implemented** | `scripts/execute_notebooks.py` |
-| WCAG-oriented UI | **Implemented** | Skip link, ARIA, themes (M4) |
-| IRB / human subjects | **N/A** | Protocol proposed only, unapproved |
+| OR / ONE_OF pathway logic | **Verified** | `pathway_requirements.json` + shared Python/TS engines |
+| Full BHCC catalog scrape | **Partial** | Gen Ed MassTransfer list + maps; `catalog.bhcc.edu` still blocked |
+| Complete associate-degree audit | **Not in scope** | Partial transfer-pathway only until official AA rules modeled |
+| Pareto optimizer | **Deferred** | `ROADMAP.md` |
 
-## Known limitations
-
-See `docs/LIMITATIONS.md` and `AUDIT_REPORT.md`.
+See `AUDIT_REPORT.md` for finding-by-finding evidence.

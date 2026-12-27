@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T07:13:48.000736+00:00",
+  "generated_at": "2026-12-27T07:41:53.347677+00:00",
   "retrieval_date": "2026-12-27",
   "sources": [
     {
@@ -35,6 +35,15 @@
       "local_snapshot": "data/raw/masstransfer_a2b_home.html",
       "http_status": 200,
       "bytes": 31648,
+      "retrieval_date": "2026-12-27",
+      "error": null
+    },
+    {
+      "id": "masstransfer_gened_bhcc",
+      "url": "https://www.mass.edu/masstransfer/gened/coursesearch.asp?inst=3",
+      "local_snapshot": "data/raw/masstransfer_gened_bhcc.html",
+      "http_status": 200,
+      "bytes": 55953,
       "retrieval_date": "2026-12-27",
       "error": null
     },
@@ -169,7 +178,7 @@
       "url": "https://admissions.northeastern.edu/application-information/transfer-applicants/",
       "local_snapshot": "data/raw/northeastern_transfer.html",
       "http_status": 200,
-      "bytes": 316436,
+      "bytes": 316435,
       "retrieval_date": "2026-12-27",
       "error": null
     },

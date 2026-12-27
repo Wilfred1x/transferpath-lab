@@ -1,0 +1,479 @@
+{
+  "record_version": "1.0.1",
+  "pathways": {
+    "pathway-biology-umb": {
+      "pathway_document_id": "map-bhcc-biology-liberal-arts-umb",
+      "equivalency_pathway_id": "pathway-biology-umb",
+      "audit_scope": "partial_transfer_pathway",
+      "minimum_gpa": 2.5,
+      "minimum_credits_associate": null,
+      "degree_type_verified": "BS",
+      "requirement_groups": [
+        {
+          "id": "all-of-bhcc-BIO195",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:BIO195"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-CHM201",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:CHM201"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT197",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT197"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-CHM251",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:CHM251"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-PHY251",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:PHY251"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-BIO207",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:BIO207"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-BIO208",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:BIO208"
+          ]
+        }
+      ],
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.1",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    "pathway-chemistry-umb": {
+      "pathway_document_id": "map-bhcc-chemistry-liberal-arts-umb",
+      "equivalency_pathway_id": "pathway-chemistry-umb",
+      "audit_scope": "partial_transfer_pathway",
+      "minimum_gpa": 2.5,
+      "minimum_credits_associate": null,
+      "degree_type_verified": "BS",
+      "requirement_groups": [
+        {
+          "id": "all-of-bhcc-MAT281",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT281"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT282",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT282"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-CHM201",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:CHM201"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-CHM251",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:CHM251"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-PHY251",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:PHY251"
+          ]
+        }
+      ],
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/chemistry_umboston.asp?from=3&ccprog=Chemical+Science+Concentration+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.1",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    "pathway-communications-umb": {
+      "pathway_document_id": "map-bhcc-communications-liberal-arts-umb",
+      "equivalency_pathway_id": "pathway-communications-umb",
+      "audit_scope": "partial_transfer_pathway",
+      "minimum_gpa": 2.5,
+      "minimum_credits_associate": null,
+      "degree_type_verified": "BA",
+      "requirement_groups": [
+        {
+          "id": "all-of-bhcc-VMA111",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:VMA111"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-COM210",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:COM210"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-COM101",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:COM101"
+          ]
+        }
+      ],
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/communications_umboston.asp?from=3&ccprog=Communication+Concentration+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.1",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    "pathway-math-umb": {
+      "pathway_document_id": "map-bhcc-math-concentration-umb",
+      "equivalency_pathway_id": "pathway-math-umb",
+      "audit_scope": "partial_transfer_pathway",
+      "minimum_gpa": 2.5,
+      "minimum_credits_associate": null,
+      "degree_type_verified": "BS",
+      "requirement_groups": [
+        {
+          "id": "all-of-bhcc-MAT281",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT281"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT282",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT282"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT283",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT283"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT285",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT285"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT291",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT291"
+          ]
+        }
+      ],
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.1",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    "pathway-econ-umass": {
+      "pathway_document_id": "map-bhcc-economics-liberal-arts-umass-amherst",
+      "equivalency_pathway_id": "pathway-econ-umass",
+      "audit_scope": "partial_transfer_pathway",
+      "minimum_gpa": null,
+      "minimum_credits_associate": 60,
+      "degree_type_verified": "BA",
+      "requirement_groups": [
+        {
+          "id": "one-of-1",
+          "kind": "MANDATORY",
+          "choose_n": 1,
+          "one_of": [
+            "bhcc:MAT231",
+            "bhcc:MAT281",
+            "bhcc:MAT181"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-ECO201",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ECO201"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-ECO202",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ECO202"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT197",
+          "kind": "RECOMMENDED",
+          "all_of": [
+            "bhcc:MAT197"
+          ]
+        }
+      ],
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umamherst.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.1",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    "pathway-econ-umb": {
+      "pathway_document_id": "map-bhcc-economics-liberal-arts-umb",
+      "equivalency_pathway_id": "pathway-econ-umb",
+      "audit_scope": "partial_transfer_pathway",
+      "minimum_gpa": 2.5,
+      "minimum_credits_associate": null,
+      "degree_type_verified": "BA",
+      "requirement_groups": [
+        {
+          "id": "all-of-bhcc-ECO201",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ECO201"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-ECO202",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ECO202"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT181",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT181"
+          ]
+        }
+      ],
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.1",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    "pathway-econ-uml": {
+      "pathway_document_id": "map-bhcc-economics-liberal-arts-umass-lowell",
+      "equivalency_pathway_id": "pathway-econ-uml",
+      "audit_scope": "partial_transfer_pathway",
+      "minimum_gpa": 2.5,
+      "minimum_credits_associate": null,
+      "degree_type_verified": "BA",
+      "requirement_groups": [
+        {
+          "id": "all-of-bhcc-ECO201",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ECO201"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-ECO202",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ECO202"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT181",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT181"
+          ]
+        }
+      ],
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umlowell.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.1",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    "pathway-econ-umassd": {
+      "pathway_document_id": "map-bhcc-economics-liberal-arts-umass-dartmouth",
+      "equivalency_pathway_id": "pathway-econ-umassd",
+      "audit_scope": "partial_transfer_pathway",
+      "minimum_gpa": 2.5,
+      "minimum_credits_associate": null,
+      "degree_type_verified": "BA",
+      "requirement_groups": [
+        {
+          "id": "all-of-bhcc-ECO201",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ECO201"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-ECO202",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ECO202"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT181",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT181"
+          ]
+        }
+      ],
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umdartmouth.asp?from=3&ccprog=Liberal+Arts+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.1",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    },
+    "pathway-business-umb": {
+      "pathway_document_id": "map-bhcc-business-transfer-umb",
+      "equivalency_pathway_id": "pathway-business-umb",
+      "audit_scope": "partial_transfer_pathway",
+      "minimum_gpa": 2.75,
+      "minimum_credits_associate": null,
+      "degree_type_verified": "BBA",
+      "requirement_groups": [
+        {
+          "id": "all-of-bhcc-ACC207",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ACC207"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAN105",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAN105"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-ECO201",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ECO201"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-ECO202",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ECO202"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT181",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT181"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT281",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT281"
+          ]
+        }
+      ],
+      "provenance": {
+        "source_institution": "Massachusetts Department of Higher Education / MassTransfer A2B",
+        "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/business_umboston.asp?from=3&ccprog=Business+Transfer+(AA)",
+        "publication_date": null,
+        "retrieval_date": "2026-12-27",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.0.1",
+        "verification_status": "verified",
+        "known_limitations": [],
+        "collection_method": "automated_http_fetch"
+      }
+    }
+  }
+}

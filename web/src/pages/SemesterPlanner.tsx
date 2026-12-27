@@ -16,9 +16,11 @@ function newTerm(index: number): PlannedTerm {
 function SemesterPlannerInner({
   courses,
   equivalencies,
+  pathwayRequirements,
 }: {
   courses: Course[]
   equivalencies: EquivalencyRecord[]
+  pathwayRequirements: import('../engine/requirementGroups').PathwayRequirementsFile
 }) {
   const { activeProfile, upsertProfile } = useProfile()
   const [dragCourseId, setDragCourseId] = useState<string | null>(null)
@@ -43,6 +45,7 @@ function SemesterPlannerInner({
     pathwayDocumentId: activeProfile.pathwayId,
     equivalencies,
     courses,
+    pathwayRequirements,
   })
 
   const pool = audit.remainingCourseIds.filter((id) => !terms.some((t) => t.courseIds.includes(id)))
@@ -222,6 +225,14 @@ function SemesterPlannerInner({
 
 export function SemesterPlanner() {
   return (
-    <DataGate>{(data) => <SemesterPlannerInner courses={data.courses} equivalencies={data.equivalencies} />}</DataGate>
+    <DataGate>
+      {(data) => (
+        <SemesterPlannerInner
+          courses={data.courses}
+          equivalencies={data.equivalencies}
+          pathwayRequirements={data.pathwayRequirements}
+        />
+      )}
+    </DataGate>
   )
 }

@@ -24,6 +24,7 @@ export function DegreeAuditPage() {
             pathwayDocumentId: activeProfile.pathwayId,
             equivalencies: data.equivalencies,
             courses: data.courses,
+            pathwayRequirements: data.pathwayRequirements,
           })
           const schedule = scheduleCourses(data.courses, audit.remainingCourseIds)
 
@@ -33,12 +34,20 @@ export function DegreeAuditPage() {
                 title="Degree Audit"
                 description={audit.unofficialNotice}
               />
+              <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
+                {audit.auditScopeNotice}
+              </p>
               <div className="grid gap-4 md:grid-cols-3">
                 <Card title="Summary">
                   <p className="text-2xl font-semibold">{audit.totalCreditsCompleted}</p>
                   <p className="text-sm text-zinc-500">credits completed (catalog rows)</p>
                   <p className="mt-3 text-sm">
-                    Pathway map coverage: {audit.completedInPathway.length}/{audit.requiredCourseIds.length || '—'}
+                    Mapped pathway courses remaining: {audit.remainingCourseIds.length} (
+                    {audit.pathwayMappedComplete ? 'mapped groups satisfied' : 'in progress'})
+                  </p>
+                  <p className="mt-1 text-xs text-zinc-500">
+                    Associate degree complete:{' '}
+                    {audit.associateDegreeComplete ? 'yes (not supported in this scope)' : 'not verified here'}
                   </p>
                 </Card>
                 <Card title="Equivalency map">

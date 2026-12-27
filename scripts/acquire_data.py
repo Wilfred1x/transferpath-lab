@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 RETRIEVAL_DATE = "2026-12-27"
+RECORD_VERSION = "1.0.1"
 USER_AGENT = "TransferPathLab-Acquire/1.0 (+https://github.com/Wilfred1x/transferpath-lab)"
 
 
@@ -68,7 +69,7 @@ def prov(
         "retrieval_date": RETRIEVAL_DATE,
         "catalog_year": catalog_year,
         "effective_date": effective_date,
-        "record_version": "1.0.0",
+        "record_version": RECORD_VERSION,
         "verification_status": verification_status,
         "known_limitations": known_limitations or [],
         "collection_method": collection_method,
@@ -242,6 +243,207 @@ def parse_mapped_equivalencies(html: str, pathway_id: str, source_url: str) -> l
     return records
 
 
+GENED_COURSE_RE = re.compile(
+    r"<strong>([A-Z]{2,4}\s*\d{3}[A-Z]?)</strong>&nbsp;([^<]+?)<em>\((\d+)\)</em>",
+    re.I | re.S,
+)
+
+PATHWAY_DOCUMENT_IDS: dict[str, str] = {
+    "pathway-biology-umb": "map-bhcc-biology-liberal-arts-umb",
+    "pathway-chemistry-umb": "map-bhcc-chemistry-liberal-arts-umb",
+    "pathway-communications-umb": "map-bhcc-communications-liberal-arts-umb",
+    "pathway-math-umb": "map-bhcc-math-concentration-umb",
+    "pathway-econ-umass": "map-bhcc-economics-liberal-arts-umass-amherst",
+    "pathway-econ-umb": "map-bhcc-economics-liberal-arts-umb",
+    "pathway-econ-uml": "map-bhcc-economics-liberal-arts-umass-lowell",
+    "pathway-econ-umassd": "map-bhcc-economics-liberal-arts-umass-dartmouth",
+    "pathway-business-umb": "map-bhcc-business-transfer-umb",
+}
+
+
+def parse_masstransfer_gened_bhcc(html: str, source_url: str) -> list[dict]:
+    courses: dict[str, dict] = {}
+    for code_raw, title, credits in GENED_COURSE_RE.findall(html):
+        code = re.sub(r"\s+", " ", code_raw.strip()).upper()
+        code_key = code.replace(" ", "")
+        cid = f"bhcc:{code_key}"
+        if cid in courses:
+            continue
+        courses[cid] = {
+            "id": cid,
+            "institution_id": "bhcc",
+            "code": code,
+            "title": unescape(re.sub(r"\s+", " ", title)).strip(),
+            "credits": int(credits),
+            "college_level": True,
+            "developmental": False,
+            "prerequisites_ast": {"kind": "TRUE"},
+            "corequisites_ast": None,
+            "availability": {"verification_status": "unverified", "terms": []},
+            "provenance": prov(
+                "Massachusetts Department of Higher Education / MassTransfer Gen Ed course search",
+                source_url,
+                verification_status="verified",
+                known_limitations=[
+                    "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); "
+                    "prerequisites and full catalog metadata not listed on this page.",
+                ],
+            ),
+        }
+    return list(courses.values())
+
+
+def parse_one_of_groups(html: str) -> list[dict]:
+    groups: list[dict] = []
+    if "complete one" not in html.lower():
+        return groups
+    segments = re.split(r"(?i)(?=Complete one\s+course from)", html)
+    for segment in segments:
+        if not segment.lower().startswith("complete one"):
+            continue
+        stop = segment.lower().find("gened foundation")
+        block = segment[:stop] if stop > 0 else segment
+        codes: list[str] = []
+        for code_raw, _title, _cr in COURSE_ROW_RE.findall(block):
+            code_key = re.sub(r"\s+", "", code_raw.strip().upper())
+            if code_key:
+                codes.append(f"bhcc:{code_key}")
+        deduped: list[str] = []
+        seen: set[str] = set()
+        for cid in codes:
+            if cid not in seen:
+                seen.add(cid)
+                deduped.append(cid)
+        if len(deduped) >= 2:
+            groups.append(
+                {
+                    "id": f"one-of-{len(groups) + 1}",
+                    "kind": "MANDATORY",
+                    "choose_n": 1,
+                    "one_of": deduped,
+                }
+            )
+    return groups
+
+
+def requirement_kind_for_course(html: str, course_code: str) -> str:
+    pattern = rf"(strongly recommended|recommends?\s+taking).*?{re.escape(course_code)}"
+    if re.search(pattern, html, re.I | re.S):
+        return "RECOMMENDED"
+    if re.search(
+        rf"<mark>\*.*?{re.escape(course_code)}.*?</mark>",
+        html,
+        re.I | re.S,
+    ):
+        return "RECOMMENDED"
+    return "MANDATORY"
+
+
+def build_requirement_groups(html: str, eq_records: list[dict]) -> list[dict]:
+    groups = parse_one_of_groups(html)
+    in_one_of = {cid for g in groups for cid in g.get("one_of", [])}
+    seen: set[str] = set(in_one_of)
+    for rec in eq_records:
+        if rec.get("classification") != "verified_direct":
+            continue
+        sid = rec.get("source_course_id")
+        if not sid or sid in seen:
+            continue
+        seen.add(sid)
+        code = sid.split(":", 1)[-1]
+        m = re.match(r"([A-Z]{2,4})(\d{3}[A-Z]?)", code)
+        code_fmt = f"{m.group(1)} {m.group(2)}" if m else code
+        kind = requirement_kind_for_course(html, code_fmt)
+        groups.append(
+            {
+                "id": f"all-of-{sid.replace(':', '-')}",
+                "kind": kind,
+                "all_of": [sid],
+            }
+        )
+    return groups
+
+
+def parse_destination_metadata(html: str) -> dict:
+    text = unescape(html)
+    degree_type = None
+    program_title = None
+    m_bba = re.search(r"Bachelor of Business Administration", text, re.I)
+    if m_bba:
+        degree_type = "BBA"
+        program_title = "Business Administration (BBA)"
+    else:
+        m = re.search(r"Bachelor of (Arts|Science) in ([^<\n]+)", text, re.I)
+        if m:
+            degree_type = "BA" if m.group(1).lower().startswith("a") else "BS"
+            program_title = f"{m.group(2).strip()} ({degree_type})"
+    min_gpa = None
+    gpa_m = re.search(r"(\d\.\d+)\+?\s*GPA", text, re.I)
+    if gpa_m:
+        min_gpa = float(gpa_m.group(1))
+    min_credits = None
+    cr_m = re.search(r"minimum of (\d+)\s+credits", text, re.I)
+    if cr_m:
+        min_credits = int(cr_m.group(1))
+    return {
+        "degree_type": degree_type,
+        "destination_program": program_title,
+        "minimum_gpa": min_gpa,
+        "minimum_credits_associate": min_credits,
+    }
+
+
+def build_pathway_requirements_payload(
+    equivalencies: list[dict],
+    mapped_html_by_pid: dict[str, tuple[str, str]],
+) -> dict:
+    pathways: dict[str, dict] = {}
+    by_pid: dict[str, list[dict]] = {}
+    for rec in equivalencies:
+        by_pid.setdefault(rec["pathway_id"], []).append(rec)
+
+    for eq_pid, (html, source_url) in mapped_html_by_pid.items():
+        meta = parse_destination_metadata(html)
+        groups = build_requirement_groups(html, by_pid.get(eq_pid, []))
+        pathways[eq_pid] = {
+            "pathway_document_id": PATHWAY_DOCUMENT_IDS.get(eq_pid),
+            "equivalency_pathway_id": eq_pid,
+            "audit_scope": "partial_transfer_pathway",
+            "minimum_gpa": meta.get("minimum_gpa"),
+            "minimum_credits_associate": meta.get("minimum_credits_associate"),
+            "degree_type_verified": meta.get("degree_type"),
+            "requirement_groups": groups,
+            "provenance": prov(
+                "Massachusetts Department of Higher Education / MassTransfer A2B",
+                source_url,
+            ),
+        }
+    return {"record_version": RECORD_VERSION, "pathways": pathways}
+
+
+def sync_web_public_data() -> None:
+    copy_pairs = [
+        ("data/institutions/institutions.json", "web/public/data/institutions/institutions.json"),
+        ("data/institutions/source_registry.json", "web/public/data/institutions/source_registry.json"),
+        ("data/course_catalogs/bhcc.json", "web/public/data/course_catalogs/bhcc.json"),
+        ("data/equivalencies/mass_transfer.json", "web/public/data/equivalencies/mass_transfer.json"),
+        ("data/degree_requirements/pathways.json", "web/public/data/degree_requirements/pathways.json"),
+        (
+            "data/degree_requirements/pathway_requirements.json",
+            "web/public/data/degree_requirements/pathway_requirements.json",
+        ),
+        ("data/processed/data_quality_report.json", "web/public/data/processed/data_quality_report.json"),
+        ("research/results/benchmark_results.json", "web/public/data/research/benchmark_results.json"),
+    ]
+    for src, dst in copy_pairs:
+        sp = ROOT / src
+        dp = ROOT / dst
+        if not sp.exists():
+            continue
+        dp.parent.mkdir(parents=True, exist_ok=True)
+        dp.write_text(sp.read_text(encoding="utf-8"), encoding="utf-8")
+
+
 MAPPED_SOURCES = [
     (
         "pathway-biology-umb",
@@ -295,6 +497,7 @@ FETCH_TARGETS = [
     ("bhcc_cs_stem.html", "https://www.bhcc.edu/stem/computerscience/"),
     ("bhcc_transfer.html", "https://www.bhcc.edu/transfer/"),
     ("masstransfer_a2b_home.html", "https://www.mass.edu/masstransfer/a2b/home.asp"),
+    ("masstransfer_gened_bhcc.html", "https://www.mass.edu/masstransfer/gened/coursesearch.asp?inst=3"),
     ("a2b_linked_6809.html", "https://www.mass.edu/masstransfer/a2b/linked.asp?rv=6809"),
     ("a2b_linked_6810.html", "https://www.mass.edu/masstransfer/a2b/linkedother.asp?rv=6810"),
     ("a2b_linked_2410.html", "https://www.mass.edu/masstransfer/a2b/linkedother.asp?rv=2410"),
@@ -477,9 +680,45 @@ def build_institutions(fetch_log: list[FetchResult]) -> dict:
     }
 
 
-def build_pathways() -> dict:
-    return {
-        "pathways": [
+def _campus_map_pathway(
+    document_id: str,
+    eq_pid: str,
+    html: str,
+    *,
+    name: str,
+    origin_program: str,
+    destination_institution_id: str,
+    pathway_url: str,
+) -> dict:
+    meta = parse_destination_metadata(html)
+    dest_prog = meta.get("destination_program") or name.split("→")[-1].strip()
+    row = {
+        "id": document_id,
+        "type": "a2b_campus_map",
+        "name": name,
+        "origin_institution_id": "bhcc",
+        "origin_program": origin_program,
+        "destination_institution_id": destination_institution_id,
+        "destination_program": dest_prog,
+        "equivalency_pathway_id": eq_pid,
+        "pathway_url": pathway_url,
+        "minimum_gpa": meta.get("minimum_gpa"),
+        "minimum_credits_associate": meta.get("minimum_credits_associate"),
+        "provenance": prov(
+            "Massachusetts Department of Higher Education",
+            pathway_url,
+        ),
+    }
+    if meta.get("degree_type"):
+        row["degree_type"] = meta["degree_type"]
+    return row
+
+
+def build_pathways(mapped_html: dict[str, tuple[str, str]]) -> dict:
+    def html_for(pid: str) -> str:
+        return mapped_html.get(pid, ("", ""))[0]
+
+    pathways = [
             {
                 "id": "a2b-bhcc-cs-transfer-umass-amherst",
                 "type": "a2b_linked",
@@ -534,50 +773,89 @@ def build_pathways() -> dict:
                     "https://www.mass.edu/masstransfer/a2b/linkedother.asp?rv=2410",
                 ),
             },
-            {
-                "id": "map-bhcc-economics-liberal-arts-umass-amherst",
-                "type": "a2b_campus_map",
-                "name": "BHCC Liberal Arts (AA) Economics pathway → UMass Amherst Economics (BS)",
-                "origin_institution_id": "bhcc",
-                "origin_program": "Liberal Arts (AA)",
-                "destination_institution_id": "umass-amherst",
-                "destination_program": "Economics (BS)",
-                "pathway_url": "https://www.mass.edu/masstransfer/a2b/mapped/economics_umamherst.asp?from=3&ccprog=Liberal+Arts+(AA)",
-                "provenance": prov(
-                    "Massachusetts Department of Higher Education",
-                    "https://www.mass.edu/masstransfer/a2b/mapped/economics_umamherst.asp?from=3&ccprog=Liberal+Arts+(AA)",
-                ),
-            },
-            {
-                "id": "map-bhcc-math-concentration-umb",
-                "type": "a2b_campus_map",
-                "name": "BHCC Mathematics Concentration (AA) → UMass Boston Mathematics pathway",
-                "origin_institution_id": "bhcc",
-                "origin_program": "Mathematics Concentration (AA)",
-                "destination_institution_id": "umb",
-                "destination_program": "Mathematics (BS pathway courses in map)",
-                "pathway_url": "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)",
-                "provenance": prov(
-                    "Massachusetts Department of Higher Education",
-                    "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)",
-                ),
-            },
-            {
-                "id": "map-bhcc-business-transfer-umb",
-                "type": "a2b_campus_map",
-                "name": "BHCC Business Transfer (AA) → UMass Boston Business Administration",
-                "origin_institution_id": "bhcc",
-                "origin_program": "Business Transfer (AA)",
-                "destination_institution_id": "umb",
-                "destination_program": "Business Administration",
-                "pathway_url": "https://www.mass.edu/masstransfer/a2b/mapped/business_umboston.asp?from=3&ccprog=Business+Transfer+(AA)",
-                "provenance": prov(
-                    "Massachusetts Department of Higher Education",
-                    "https://www.mass.edu/masstransfer/a2b/mapped/business_umboston.asp?from=3&ccprog=Business+Transfer+(AA)",
-                ),
-            },
+            _campus_map_pathway(
+                "map-bhcc-economics-liberal-arts-umass-amherst",
+                "pathway-econ-umass",
+                html_for("pathway-econ-umass"),
+                name="BHCC Liberal Arts (AA) Economics pathway → UMass Amherst Economics (BA)",
+                origin_program="Liberal Arts (AA)",
+                destination_institution_id="umass-amherst",
+                pathway_url="https://www.mass.edu/masstransfer/a2b/mapped/economics_umamherst.asp?from=3&ccprog=Liberal+Arts+(AA)",
+            ),
+            _campus_map_pathway(
+                "map-bhcc-economics-liberal-arts-umb",
+                "pathway-econ-umb",
+                html_for("pathway-econ-umb"),
+                name="BHCC Liberal Arts (AA) Economics pathway → UMass Boston Economics (BA)",
+                origin_program="Liberal Arts (AA)",
+                destination_institution_id="umb",
+                pathway_url="https://www.mass.edu/masstransfer/a2b/mapped/economics_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+            ),
+            _campus_map_pathway(
+                "map-bhcc-economics-liberal-arts-umass-lowell",
+                "pathway-econ-uml",
+                html_for("pathway-econ-uml"),
+                name="BHCC Liberal Arts (AA) Economics pathway → UMass Lowell Economics (BA)",
+                origin_program="Liberal Arts (AA)",
+                destination_institution_id="umass-lowell",
+                pathway_url="https://www.mass.edu/masstransfer/a2b/mapped/economics_umlowell.asp?from=3&ccprog=Liberal+Arts+(AA)",
+            ),
+            _campus_map_pathway(
+                "map-bhcc-economics-liberal-arts-umass-dartmouth",
+                "pathway-econ-umassd",
+                html_for("pathway-econ-umassd"),
+                name="BHCC Liberal Arts (AA) Economics pathway → UMass Dartmouth Economics (BA)",
+                origin_program="Liberal Arts (AA)",
+                destination_institution_id="umass-dartmouth",
+                pathway_url="https://www.mass.edu/masstransfer/a2b/mapped/economics_umdartmouth.asp?from=3&ccprog=Liberal+Arts+(AA)",
+            ),
+            _campus_map_pathway(
+                "map-bhcc-math-concentration-umb",
+                "pathway-math-umb",
+                html_for("pathway-math-umb"),
+                name="BHCC Mathematics Concentration (AA) → UMass Boston Mathematics (BS)",
+                origin_program="Mathematics Concentration (AA)",
+                destination_institution_id="umb",
+                pathway_url="https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)",
+            ),
+            _campus_map_pathway(
+                "map-bhcc-biology-liberal-arts-umb",
+                "pathway-biology-umb",
+                html_for("pathway-biology-umb"),
+                name="BHCC Liberal Arts (AA) Biology pathway → UMass Boston Biology (BS)",
+                origin_program="Liberal Arts (AA)",
+                destination_institution_id="umb",
+                pathway_url="https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
+            ),
+            _campus_map_pathway(
+                "map-bhcc-chemistry-liberal-arts-umb",
+                "pathway-chemistry-umb",
+                html_for("pathway-chemistry-umb"),
+                name="BHCC Chemical Science Concentration (AA) → UMass Boston Chemistry (BS)",
+                origin_program="Chemical Science Concentration (AA)",
+                destination_institution_id="umb",
+                pathway_url="https://www.mass.edu/masstransfer/a2b/mapped/chemistry_umboston.asp?from=3&ccprog=Chemical+Science+Concentration+(AA)",
+            ),
+            _campus_map_pathway(
+                "map-bhcc-communications-liberal-arts-umb",
+                "pathway-communications-umb",
+                html_for("pathway-communications-umb"),
+                name="BHCC Communication Concentration (AA) → UMass Boston Communications (BA)",
+                origin_program="Communication Concentration (AA)",
+                destination_institution_id="umb",
+                pathway_url="https://www.mass.edu/masstransfer/a2b/mapped/communications_umboston.asp?from=3&ccprog=Communication+Concentration+(AA)",
+            ),
+            _campus_map_pathway(
+                "map-bhcc-business-transfer-umb",
+                "pathway-business-umb",
+                html_for("pathway-business-umb"),
+                name="BHCC Business Transfer (AA) → UMass Boston Business Administration (BBA)",
+                origin_program="Business Transfer (AA)",
+                destination_institution_id="umb",
+                pathway_url="https://www.mass.edu/masstransfer/a2b/mapped/business_umboston.asp?from=3&ccprog=Business+Transfer+(AA)",
+            ),
         ]
-    }
+    return {"pathways": pathways}
 
 
 def main() -> None:
@@ -589,12 +867,21 @@ def main() -> None:
 
     courses_by_id: dict[str, dict] = {}
     equivalencies: list[dict] = []
+    mapped_html_by_pid: dict[str, tuple[str, str]] = {}
 
     for pid, url, fname in MAPPED_SOURCES:
         html = (RAW / fname).read_text(encoding="utf-8", errors="replace")
+        mapped_html_by_pid[pid] = (html, url)
         for course in parse_mapped_bhcc_courses(html, url):
             courses_by_id.setdefault(course["id"], course)
         equivalencies.extend(parse_mapped_equivalencies(html, pid, url))
+
+    gened_path = RAW / "masstransfer_gened_bhcc.html"
+    if gened_path.stat().st_size > 0:
+        gened_url = "https://www.mass.edu/masstransfer/gened/coursesearch.asp?inst=3"
+        gened_html = gened_path.read_text(encoding="utf-8", errors="replace")
+        for course in parse_masstransfer_gened_bhcc(gened_html, gened_url):
+            courses_by_id.setdefault(course["id"], course)
 
     apply_verified_prerequisite_chains(courses_by_id)
 
@@ -625,7 +912,12 @@ def main() -> None:
     )
 
     (ROOT / "data" / "degree_requirements" / "pathways.json").write_text(
-        json.dumps(build_pathways(), indent=2), encoding="utf-8"
+        json.dumps(build_pathways(mapped_html_by_pid), indent=2), encoding="utf-8"
+    )
+
+    pathway_requirements = build_pathway_requirements_payload(equivalencies, mapped_html_by_pid)
+    (ROOT / "data" / "degree_requirements" / "pathway_requirements.json").write_text(
+        json.dumps(pathway_requirements, indent=2), encoding="utf-8"
     )
 
     registry = {
@@ -654,7 +946,17 @@ def main() -> None:
     (ROOT / "data" / "processed" / "data_quality_report.json").write_text(
         json.dumps(report.to_dict(), indent=2), encoding="utf-8"
     )
-    print(json.dumps({"courses": len(catalog["courses"]), "equivalencies": len(equivalencies), "valid": report.ok()}))
+    sync_web_public_data()
+    print(
+        json.dumps(
+            {
+                "courses": len(catalog["courses"]),
+                "equivalencies": len(equivalencies),
+                "pathway_requirement_specs": len(pathway_requirements.get("pathways", {})),
+                "valid": report.ok(),
+            }
+        )
+    )
 
 
 if __name__ == "__main__":

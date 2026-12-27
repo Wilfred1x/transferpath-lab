@@ -54,3 +54,37 @@ def project_transfer_costs(
         "total_cost_usd": total,
         "disclaimer": "Illustrative model using published per-credit tuition where available; fees vary.",
     }
+
+
+def project_pathway_remaining_cc_cost(
+    catalog: dict[str, Any],
+    institutions: dict[str, Any],
+    *,
+    community_college_id: str,
+    course_ids: list[str],
+    max_credits_per_term: int = 15,
+) -> dict[str, Any]:
+    """Price only the listed remaining courses (ONE_OF groups should pass a single alternative)."""
+    from engine.scheduler import schedule_courses
+
+    sched = schedule_courses(catalog, course_ids=course_ids, max_credits_per_term=max_credits_per_term)
+    by_id = {i["id"]: i for i in institutions.get("institutions", [])}
+    cc = by_id.get(community_college_id)
+    rate = per_credit_total(cc) if cc else None
+    credits = 0
+    courses_by_id = {c["id"]: c for c in catalog.get("courses", [])}
+    priced_ids: list[str] = []
+    if sched.get("feasible"):
+        for term in sched.get("terms", []):
+            for cid in term.get("course_ids", []):
+                priced_ids.append(cid)
+                if cid in courses_by_id:
+                    credits += courses_by_id[cid]["credits"]
+    cost = credits * rate if rate is not None else None
+    return {
+        "scheduled_course_ids": priced_ids,
+        "term_count": len(sched.get("terms", [])),
+        "credits_priced": credits,
+        "cc_cost_usd": cost,
+        "feasible": sched.get("feasible"),
+    }

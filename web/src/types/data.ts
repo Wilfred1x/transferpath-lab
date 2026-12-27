@@ -67,6 +67,10 @@ export interface Pathway {
   origin_program: string
   destination_institution_id: string
   destination_program: string
+  degree_type?: string
+  minimum_gpa?: number | null
+  minimum_credits_associate?: number | null
+  equivalency_pathway_id?: string
   masstransfer_rv?: number
   pathway_url: string
   advisor_notes?: string[]

@@ -24,7 +24,7 @@
           "retrieval_date": "2026-12-27",
           "catalog_year": null,
           "effective_date": null,
-          "record_version": "1.0.0",
+          "record_version": "1.0.1",
           "verification_status": "verified",
           "known_limitations": [],
           "collection_method": "automated_http_fetch"
@@ -40,7 +40,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.0",
+        "record_version": "1.0.1",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -72,7 +72,7 @@
           "retrieval_date": "2026-12-27",
           "catalog_year": null,
           "effective_date": null,
-          "record_version": "1.0.0",
+          "record_version": "1.0.1",
           "verification_status": "verified",
           "known_limitations": [],
           "collection_method": "automated_http_fetch"
@@ -88,7 +88,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.0",
+        "record_version": "1.0.1",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -117,7 +117,7 @@
           "retrieval_date": "2026-12-27",
           "catalog_year": null,
           "effective_date": null,
-          "record_version": "1.0.0",
+          "record_version": "1.0.1",
           "verification_status": "verified",
           "known_limitations": [],
           "collection_method": "automated_http_fetch"
@@ -134,7 +134,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.0",
+        "record_version": "1.0.1",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -161,7 +161,7 @@
           "retrieval_date": "2026-12-27",
           "catalog_year": null,
           "effective_date": null,
-          "record_version": "1.0.0",
+          "record_version": "1.0.1",
           "verification_status": "partial",
           "known_limitations": [],
           "collection_method": "automated_http_fetch"
@@ -177,7 +177,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.0",
+        "record_version": "1.0.1",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -204,7 +204,7 @@
           "retrieval_date": "2026-12-27",
           "catalog_year": null,
           "effective_date": null,
-          "record_version": "1.0.0",
+          "record_version": "1.0.1",
           "verification_status": "verified",
           "known_limitations": [],
           "collection_method": "automated_http_fetch"
@@ -220,7 +220,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.0",
+        "record_version": "1.0.1",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -245,7 +245,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.0",
+        "record_version": "1.0.1",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -274,7 +274,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.0",
+        "record_version": "1.0.1",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -303,7 +303,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.0",
+        "record_version": "1.0.1",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -332,7 +332,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.0",
+        "record_version": "1.0.1",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -361,7 +361,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.0",
+        "record_version": "1.0.1",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -390,7 +390,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.0",
+        "record_version": "1.0.1",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -419,7 +419,7 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.0.0",
+        "record_version": "1.0.1",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
@@ -458,6 +458,13 @@
       "bytes": 31648,
       "error": null,
       "file": "masstransfer_a2b_home.html"
+    },
+    {
+      "url": "https://www.mass.edu/masstransfer/gened/coursesearch.asp?inst=3",
+      "status": 200,
+      "bytes": 55953,
+      "error": null,
+      "file": "masstransfer_gened_bhcc.html"
     },
     {
       "url": "https://www.mass.edu/masstransfer/a2b/linked.asp?rv=6809",
@@ -560,7 +567,7 @@
     {
       "url": "https://admissions.northeastern.edu/application-information/transfer-applicants/",
       "status": 200,
-      "bytes": 316436,
+      "bytes": 316435,
       "error": null,
       "file": "northeastern_transfer.html"
     },

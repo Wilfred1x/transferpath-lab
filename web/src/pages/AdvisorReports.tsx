@@ -36,6 +36,7 @@ export function AdvisorReports() {
             pathwayDocumentId: activeProfile.pathwayId,
             equivalencies: data.equivalencies,
             courses: data.courses,
+            pathwayRequirements: data.pathwayRequirements,
           })
           const schedule = scheduleCourses(data.courses, audit.remainingCourseIds)
           const pathway = data.pathways.find((p) => p.id === activeProfile.pathwayId)
