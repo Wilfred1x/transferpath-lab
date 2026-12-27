@@ -19,6 +19,8 @@ import { Privacy } from './pages/Privacy'
 import { About } from './pages/About'
 import { ResearchLab } from './pages/ResearchLab'
 import { ScenarioLab } from './pages/ScenarioLab'
+import { SemesterPlanner } from './pages/SemesterPlanner'
+import { Feedback } from './pages/Feedback'
 
 export default function App() {
   return (
@@ -32,6 +34,7 @@ export default function App() {
               <Route path="dashboard" element={<Dashboard />} />
               <Route path="profile" element={<AcademicProfilePage />} />
               <Route path="pathways" element={<PathwayBuilder />} />
+              <Route path="semester-planner" element={<SemesterPlanner />} />
               <Route path="degree-audit" element={<DegreeAuditPage />} />
               <Route path="prerequisites" element={<PrerequisiteExplorer />} />
               <Route path="universities" element={<UniversityExplorer />} />
@@ -40,6 +43,7 @@ export default function App() {
               <Route path="economics" element={<EconomicSimulator />} />
               <Route path="advisor-reports" element={<AdvisorReports />} />
               <Route path="data-sources" element={<DataSources />} />
+              <Route path="feedback" element={<Feedback />} />
               <Route path="privacy" element={<Privacy />} />
               <Route path="about" element={<About />} />
               <Route path="research-lab" element={<ResearchLab />} />

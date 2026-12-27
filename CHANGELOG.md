@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased] — Milestone 4 (pending SHA)
+
+- Semester Planner, Scenario Lab charts, university comparison export, advisor JSON/CSV, data quality dashboard, feedback page, expanded tests.
+
 ## [0.1.0] - 2026-12-27
 
 ### Milestone 3 — `23ed32b`

@@ -73,6 +73,12 @@ export interface Pathway {
   provenance: Provenance
 }
 
+export interface PlannedTerm {
+  id: string
+  label: string
+  courseIds: string[]
+}
+
 export interface AcademicProfile {
   id: string
   label: string
@@ -83,6 +89,9 @@ export interface AcademicProfile {
   pathwayId: string | null
   destinationInstitutionId: string | null
   notes: string
+  /** User-built semester plan (browser-local only). */
+  plannedTerms?: PlannedTerm[]
+  maxCreditsPerTerm?: number
 }
 
 export interface SavedDashboard {

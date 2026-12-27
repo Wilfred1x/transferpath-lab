@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { DisclaimerBanner } from './DisclaimerBanner'
+import { SkipLink } from './SkipLink'
 import { useTheme } from '../context/ThemeContext'
 
 const navItems: Array<{ to: string; label: string }> = [
@@ -8,6 +9,7 @@ const navItems: Array<{ to: string; label: string }> = [
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/profile', label: 'Academic Profile' },
   { to: '/pathways', label: 'Pathway Builder' },
+  { to: '/semester-planner', label: 'Semester Planner' },
   { to: '/degree-audit', label: 'Degree Audit' },
   { to: '/prerequisites', label: 'Prerequisite Explorer' },
   { to: '/universities', label: 'University Explorer' },
@@ -15,7 +17,8 @@ const navItems: Array<{ to: string; label: string }> = [
   { to: '/transfer-tracker', label: 'Transfer Tracker' },
   { to: '/economics', label: 'Economic Simulator' },
   { to: '/advisor-reports', label: 'Advisor Reports' },
-  { to: '/data-sources', label: 'Data Sources' },
+  { to: '/data-sources', label: 'Data Quality' },
+  { to: '/feedback', label: 'Feedback' },
   { to: '/privacy', label: 'Privacy' },
   { to: '/about', label: 'About' },
   { to: '/research-lab', label: 'Research Lab' },
@@ -27,6 +30,7 @@ export function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <SkipLink />
       <DisclaimerBanner />
       <header className="border-b border-zinc-200 bg-white/90 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/90">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
@@ -39,6 +43,7 @@ export function Layout() {
           <button
             type="button"
             onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm hover:bg-zinc-100 dark:border-zinc-600 dark:hover:bg-zinc-800"
           >
             {theme === 'dark' ? 'Light mode' : 'Dark mode'}
@@ -66,7 +71,7 @@ export function Layout() {
           </ul>
         </nav>
       </header>
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
+      <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
         <Outlet />
       </main>
       <footer className="border-t border-zinc-200 px-4 py-4 text-center text-xs text-zinc-500 dark:border-zinc-800">

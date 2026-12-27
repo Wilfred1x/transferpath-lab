@@ -17,6 +17,13 @@ export function PathwayBuilder() {
             title="Pathway Builder"
             description="Compare documented A2B and campus-map pathways. Selecting a pathway updates your active profile when saved."
           />
+          <p className="mb-4 text-sm">
+            After choosing a pathway, open{' '}
+            <a className="text-teal-700 underline dark:text-teal-400" href="#/semester-planner">
+              Interactive Semester Planner
+            </a>{' '}
+            to arrange remaining courses by term with live validation.
+          </p>
           <div className="grid gap-4">
             {data.pathways.map((pw) => {
               const eqId = PATHWAY_EQ_ALIAS[pw.id]

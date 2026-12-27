@@ -1,0 +1,227 @@
+import { useState } from 'react'
+import { DataGate } from '../components/DataGate'
+import { PageHeader } from '../components/PageHeader'
+import { Card } from '../components/Card'
+import { CourseLabel } from '../components/CourseLabel'
+import { ErrorAlert } from '../components/ErrorAlert'
+import { useProfile } from '../context/ProfileContext'
+import { runDegreeAudit } from '../engine/degreeAudit'
+import { validateSemesterPlan } from '../engine/planValidation'
+import type { Course, EquivalencyRecord, PlannedTerm } from '../types/data'
+
+function newTerm(index: number): PlannedTerm {
+  return { id: `term-${index}-${crypto.randomUUID()}`, label: `Term ${index + 1}`, courseIds: [] }
+}
+
+function SemesterPlannerInner({
+  courses,
+  equivalencies,
+}: {
+  courses: Course[]
+  equivalencies: EquivalencyRecord[]
+}) {
+  const { activeProfile, upsertProfile } = useProfile()
+  const [dragCourseId, setDragCourseId] = useState<string | null>(null)
+  const [focusedCourse, setFocusedCourse] = useState<string | null>(null)
+
+  if (!activeProfile) {
+    return (
+      <PageHeader
+        title="Interactive Semester Planner"
+        description="Create or select a profile on the Dashboard before building a plan."
+      />
+    )
+  }
+
+  const maxCredits = activeProfile.maxCreditsPerTerm ?? 15
+  const terms: PlannedTerm[] =
+    activeProfile.plannedTerms?.length ? activeProfile.plannedTerms : [newTerm(0), newTerm(1)]
+
+  const audit = runDegreeAudit({
+    completedCourseIds: new Set(activeProfile.completedCourseIds),
+    grades: activeProfile.grades,
+    pathwayDocumentId: activeProfile.pathwayId,
+    equivalencies,
+    courses,
+  })
+
+  const pool = audit.remainingCourseIds.filter((id) => !terms.some((t) => t.courseIds.includes(id)))
+
+  const validation = validateSemesterPlan(
+    courses,
+    new Set(activeProfile.completedCourseIds),
+    terms.map((t) => t.courseIds),
+    maxCredits,
+  )
+
+  const persistTerms = (next: PlannedTerm[]) => {
+    upsertProfile({ ...activeProfile, plannedTerms: next })
+  }
+
+  const moveCourse = (courseId: string, toTermIndex: number) => {
+    const next = terms.map((t) => ({ ...t, courseIds: t.courseIds.filter((c) => c !== courseId) }))
+    if (toTermIndex >= 0 && toTermIndex < next.length) {
+      next[toTermIndex] = { ...next[toTermIndex]!, courseIds: [...next[toTermIndex]!.courseIds, courseId] }
+    }
+    persistTerms(next)
+  }
+
+  const removeToPool = (courseId: string) => {
+    persistTerms(terms.map((t) => ({ ...t, courseIds: t.courseIds.filter((c) => c !== courseId) })))
+  }
+
+  return (
+    <>
+      <PageHeader
+        title="Interactive Semester Planner"
+        description="Drag courses or use keyboard controls to arrange remaining pathway courses. Validates prerequisites and credit limits using catalog data only."
+      />
+      {!validation.valid ? (
+        <ErrorAlert
+          title="Plan has blocking issues"
+          message={validation.issues
+            .filter((i) => i.severity === 'error')
+            .slice(0, 4)
+            .map((i) => i.message)
+            .join(' ')}
+        />
+      ) : (
+        <p className="mb-4 text-sm text-teal-800 dark:text-teal-300" role="status">
+          Current plan passes prerequisite and credit-limit checks.
+        </p>
+      )}
+      <div className="mb-4 flex flex-wrap gap-2">
+        <label className="text-sm">
+          Max credits per term
+          <input
+            type="number"
+            min={1}
+            max={21}
+            aria-label="Maximum credits per term"
+            className="ml-2 w-16 rounded border border-zinc-300 px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
+            value={maxCredits}
+            onChange={(e) => upsertProfile({ ...activeProfile, maxCreditsPerTerm: Number(e.target.value) })}
+          />
+        </label>
+        <button
+          type="button"
+          className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm dark:border-zinc-600"
+          onClick={() => persistTerms([...terms, newTerm(terms.length)])}
+        >
+          Add term
+        </button>
+        <button
+          type="button"
+          className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm dark:border-zinc-600"
+          onClick={() => {
+            const seeded = audit.remainingCourseIds.length
+              ? [
+                  { ...newTerm(0), label: 'Fall', courseIds: audit.remainingCourseIds.slice(0, 2) },
+                  { ...newTerm(1), label: 'Spring', courseIds: audit.remainingCourseIds.slice(2) },
+                ]
+              : [newTerm(0)]
+            persistTerms(seeded)
+          }}
+        >
+          Seed from remaining courses
+        </button>
+      </div>
+      <div className="grid gap-4 lg:grid-cols-3">
+        <Card title="Unscheduled pool" className="lg:col-span-1">
+          <ul className="space-y-1 text-sm" aria-label="Courses not yet placed in a term">
+            {pool.map((id) => (
+              <li key={id}>
+                <button
+                  type="button"
+                  draggable
+                  onDragStart={() => setDragCourseId(id)}
+                  onDragEnd={() => setDragCourseId(null)}
+                  onFocus={() => setFocusedCourse(id)}
+                  className={`w-full rounded border px-2 py-1 text-left ${
+                    focusedCourse === id
+                      ? 'border-teal-600 ring-2 ring-teal-500'
+                      : 'border-zinc-200 dark:border-zinc-700'
+                  }`}
+                  aria-grabbed={dragCourseId === id}
+                >
+                  <CourseLabel courses={courses} courseId={id} />
+                </button>
+                {focusedCourse === id ? (
+                  <span className="mt-1 flex flex-wrap gap-1">
+                    {terms.map((_, ti) => (
+                      <button
+                        key={ti}
+                        type="button"
+                        className="rounded bg-zinc-200 px-2 py-0.5 text-xs dark:bg-zinc-800"
+                        onClick={() => moveCourse(id, ti)}
+                      >
+                        Move to term {ti + 1}
+                      </button>
+                    ))}
+                  </span>
+                ) : null}
+              </li>
+            ))}
+            {!pool.length ? <li className="text-zinc-500">All remaining courses are scheduled.</li> : null}
+          </ul>
+        </Card>
+        <div className="grid gap-3 lg:col-span-2 md:grid-cols-2">
+          {terms.map((term, ti) => (
+            <Card key={term.id} title={`${term.label} (${validation.totalCreditsByTerm[ti] ?? 0} cr)`}>
+              <div
+                role="list"
+                aria-label={`${term.label} courses`}
+                className="min-h-[120px] rounded-lg border-2 border-dashed border-zinc-200 p-2 dark:border-zinc-700"
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={() => {
+                  if (dragCourseId) {
+                    moveCourse(dragCourseId, ti)
+                    setDragCourseId(null)
+                  }
+                }}
+              >
+                {term.courseIds.map((id) => (
+                  <div
+                    key={id}
+                    className="mb-2 cursor-grab rounded border border-zinc-200 p-2 text-sm dark:border-zinc-700"
+                    draggable
+                    onDragStart={() => setDragCourseId(id)}
+                    tabIndex={0}
+                    onFocus={() => setFocusedCourse(id)}
+                    role="listitem"
+                  >
+                    <CourseLabel courses={courses} courseId={id} />
+                    <button
+                      type="button"
+                      className="mt-1 text-xs text-red-700 underline dark:text-red-400"
+                      onClick={() => removeToPool(id)}
+                      aria-label="Remove from term"
+                    >
+                      Remove to pool
+                    </button>
+                  </div>
+                ))}
+                {!term.courseIds.length ? (
+                  <p className="text-xs text-zinc-500">Drop courses here or use Move buttons.</p>
+                ) : null}
+              </div>
+            </Card>
+          ))}
+        </div>
+      </div>
+      <ul className="mt-4 list-disc pl-5 text-xs text-zinc-600 dark:text-zinc-400">
+        {validation.issues.map((issue, i) => (
+          <li key={`${issue.courseId}-${i}`}>
+            Term {issue.termIndex + 1}: {issue.message}
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+export function SemesterPlanner() {
+  return (
+    <DataGate>{(data) => <SemesterPlannerInner courses={data.courses} equivalencies={data.equivalencies} />}</DataGate>
+  )
+}
