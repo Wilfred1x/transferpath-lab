@@ -4,6 +4,8 @@ export const TERM_SENTINEL_THRESHOLD = SCHEDULER_HORIZON_TERMS + 1
 export interface BenchmarkRow {
   scenario_id: string
   archetype: string
+  scenario_status?: string
+  declared_status?: string
   baseline_terms: number
   advanced_terms: number
   baseline_feasible?: boolean

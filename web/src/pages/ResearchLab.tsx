@@ -13,8 +13,14 @@ import {
   type BenchmarkRow,
 } from '../engine/benchmarkDiagnostics'
 
+type ExtendedRow = BenchmarkRow & {
+  scenario_status?: string
+  declared_status?: string
+  course_pool_size?: number
+}
+
 export function ResearchLab() {
-  const [rows, setRows] = useState<BenchmarkRow[]>([])
+  const [rows, setRows] = useState<ExtendedRow[]>([])
   const [search, setSearch] = useState('')
   useEffect(() => {
     fetch(dataUrl('data/research/benchmark_results.json'))
@@ -25,6 +31,15 @@ export function ResearchLab() {
 
   const sentinels = useMemo(() => rows.filter((r) => isTermSentinel(r)), [rows])
   const comparable = useMemo(() => rowsForComparison(rows), [rows])
+  const infeasible = useMemo(() => rows.filter((r) => r.scenario_status === 'infeasible'), [rows])
+  const chartData = useMemo(
+    () =>
+      comparable.map((r) => ({
+        ...r,
+        label: r.scenario_id.replace(/^syn-/, ''),
+      })),
+    [comparable],
+  )
   const filteredTable = useMemo(() => {
     const q = search.trim().toLowerCase()
     if (!q) return rows
@@ -32,17 +47,19 @@ export function ResearchLab() {
       (r) =>
         r.scenario_id.toLowerCase().includes(q) ||
         r.archetype.toLowerCase().includes(q) ||
-        String(r.baseline_terms).includes(q),
+        String(r.baseline_terms).includes(q) ||
+        (r.scenario_status ?? '').includes(q),
     )
   }, [rows, search])
 
   const exportCsv = () => {
     const header =
-      'scenario_id,archetype,baseline_terms,advanced_terms,term_horizon_sentinel,baseline_cost_usd,advanced_cost_usd,course_pool_filter'
+      'scenario_id,archetype,scenario_status,baseline_terms,advanced_terms,term_horizon_sentinel,baseline_cost_usd,advanced_cost_usd,course_pool_filter'
     const lines = filteredTable.map((r) =>
       [
         r.scenario_id,
         r.archetype,
+        r.scenario_status ?? '',
         r.baseline_terms,
         r.advanced_terms,
         isTermSentinel(r),
@@ -64,11 +81,12 @@ export function ResearchLab() {
         <>
           <PageHeader
             title="Research Lab"
-            description="Reproducible baseline vs optimizer benchmarks on synthetic fictional scenarios (v1.1.0 diagnostics)."
+            description="Reproducible baseline vs optimizer benchmarks on synthetic fictional scenarios (v1.1.1)."
           />
           <p className="text-xs text-amber-800 dark:text-amber-200">
-            Synthetic scenarios only — not real students. Runs that hit the {SCHEDULER_HORIZON_TERMS}-term scheduler
-            horizon (often 41 terms with course_pool_filter ALL) are excluded from comparison charts.
+            Synthetic scenarios only — not real students. Valid runs use scoped pathway or subject pools (not full
+            catalog). Runs that hit the {SCHEDULER_HORIZON_TERMS}-term scheduler horizon are classified as{' '}
+            <code>incomplete_cutoff</code> and excluded from comparison charts.
           </p>
           {sentinels.length > 0 ? (
             <Card title="41-term horizon sentinels" className="mt-4 border-amber-300 dark:border-amber-800">
@@ -78,14 +96,34 @@ export function ResearchLab() {
                 ))}
               </ul>
             </Card>
+          ) : (
+            <p className="mt-2 text-sm text-teal-800 dark:text-teal-200">
+              No 41-term horizon sentinels in the current benchmark bundle.
+            </p>
+          )}
+          {infeasible.length ? (
+            <Card title="Infeasible scenarios (by design)" className="mt-4">
+              <p className="text-sm">
+                {infeasible.map((r) => r.scenario_id).join(', ')} — not included in the term-comparison chart.
+              </p>
+            </Card>
           ) : null}
-          <div className="mt-4 h-80">
+          <div className="mt-4 h-96">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={comparable}>
+              <BarChart data={chartData} layout="vertical" margin={{ left: 8, right: 16, top: 8, bottom: 8 }}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="scenario_id" hide />
-                <YAxis />
-                <Tooltip />
+                <XAxis type="number" label={{ value: 'Terms scheduled', position: 'insideBottom', offset: -2 }} />
+                <YAxis
+                  type="category"
+                  dataKey="label"
+                  width={140}
+                  tick={{ fontSize: 11 }}
+                  interval={0}
+                />
+                <Tooltip
+                  formatter={(value, name) => [value, name]}
+                  labelFormatter={(label) => `Scenario: syn-${label}`}
+                />
                 <Legend />
                 <Bar dataKey="baseline_terms" fill="#64748b" name="Baseline terms" />
                 <Bar dataKey="advanced_terms" fill="#0f766e" name="Optimizer terms" />
@@ -113,6 +151,7 @@ export function ResearchLab() {
                 <thead>
                   <tr className="border-b border-zinc-200 dark:border-zinc-700">
                     <th className="p-1">Scenario</th>
+                    <th className="p-1">Status</th>
                     <th className="p-1">Baseline terms</th>
                     <th className="p-1">Sentinel</th>
                     <th className="p-1">Pool</th>
@@ -123,12 +162,11 @@ export function ResearchLab() {
                   {filteredTable.map((r) => (
                     <tr key={r.scenario_id} className="border-b border-zinc-100 dark:border-zinc-800">
                       <td className="p-1 font-mono">{r.scenario_id}</td>
+                      <td className="p-1">{r.scenario_status ?? '—'}</td>
                       <td className="p-1 tabular-nums">{r.baseline_terms}</td>
-                      <td className="p-1">{isTermSentinel(r) ? 'Yes' : 'No'}</td>
-                      <td className="p-1">{r.course_pool_filter ?? '—'}</td>
-                      <td className="p-1 tabular-nums">
-                        {r.baseline_cost_usd == null ? '—' : `$${r.baseline_cost_usd.toLocaleString()}`}
-                      </td>
+                      <td className="p-1">{isTermSentinel(r) ? 'yes' : 'no'}</td>
+                      <td className="p-1">{r.course_pool_filter}</td>
+                      <td className="p-1 tabular-nums">{r.baseline_cost_usd ?? '—'}</td>
                     </tr>
                   ))}
                 </tbody>

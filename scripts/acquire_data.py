@@ -156,21 +156,37 @@ def parse_umb_tuition(html: str) -> dict:
 
 
 def parse_umass_amherst_tuition(html: str) -> dict:
-    row = re.search(
-        r"In-state Undergraduate.*?</tr>\s*<tr>.*?<td[^>]*>1</td>"
-        r".*?<td[^>]*>\$([\d,.]+)</td>.*?<td[^>]*>\$([\d,.]+)</td>",
+    def money(raw: str) -> float:
+        return float(raw.replace(",", "").replace("&nbsp;", "").strip())
+
+    one = re.search(
+        r"<tr><td>1</td><td>([\d,.]+)[^<]*</td><td>([\d,.]+)[^<]*</td><td>([\d,.]+)</td><td>([\d,.]+)",
         html,
-        re.S | re.I,
     )
+    twelve = re.search(
+        r"<tr><td>12\+</td><td>([\d,.]+)[^<]*</td><td>([\d,.]+)[^<]*</td><td>([\d,.]+)</td><td>([\d,.]+)",
+        html,
+    )
+    per_total = money(one.group(4)) if one else None
+    semester_ft = money(twelve.group(4)) if twelve else None
     return {
-        "ay_label": "In-state undergraduate per-credit (1 credit row)",
+        "ay_label": "2026-2027 in-state undergraduate tuition and mandatory fees",
         "per_credit": {
-            "tuition_usd": float(row.group(1).replace(",", "")) if row else None,
-            "total_tuition_fees_usd": float(row.group(2).replace(",", "")) if row else None,
+            "tuition_usd": money(one.group(1)) if one else None,
+            "student_activities_fee_usd": money(one.group(2)) if one else None,
+            "technology_fee_usd": money(one.group(3)) if one else None,
+            "total_usd": per_total,
+            "total_tuition_fees_usd": per_total,
+        },
+        "annual": {
+            "full_time_semester_usd": semester_ft,
+            "tuition_plus_mandatory_fees_usd": semester_ft * 2 if semester_ft else None,
         },
         "provenance": prov(
             "University of Massachusetts Amherst",
             "https://www.umass.edu/bursar/tuition/undergraduate-tuition",
+            verification_status="verified",
+            catalog_year="2026-2027",
         ),
     }
 
@@ -884,6 +900,11 @@ def main() -> None:
             courses_by_id.setdefault(course["id"], course)
 
     apply_verified_prerequisite_chains(courses_by_id)
+
+    from engine.prerequisite_status import annotate_course_prerequisite_status
+
+    for course in courses_by_id.values():
+        annotate_course_prerequisite_status(course)
 
     for path in [
         ROOT / "data" / "institutions",

@@ -12,7 +12,7 @@ interface ProfileContextValue {
   importJson: (text: string) => void
   exportJson: () => string
   resetStorage: () => void
-  loadSyntheticDemo: (id: string) => void
+  loadSyntheticDemo: (id: string) => boolean
   demoProfiles: AcademicProfile[]
   createBlankProfile: () => AcademicProfile
 }
@@ -67,10 +67,15 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     resetStorage: () => persist({ version: 1, profiles: [], activeProfileId: null, updatedAt: new Date().toISOString() }),
     loadSyntheticDemo: (id) => {
       const demo = SYNTHETIC_DEMO_PROFILES.find((p) => p.id === id)
-      if (!demo) return
-      const duplicate = dashboard.profiles.some((p) => p.synthetic && p.label === demo.label)
-      if (duplicate) return
-      upsertProfile({ ...demo, id: `${demo.id}-${Date.now()}` })
+      if (!demo) return false
+      const existing = dashboard.profiles.find((p) => p.synthetic && p.label === demo.label)
+      if (existing) {
+        persist({ ...dashboard, activeProfileId: existing.id })
+        return true
+      }
+      const nextId = `${demo.id}-${Date.now()}`
+      upsertProfile({ ...demo, id: nextId })
+      return true
     },
     demoProfiles: SYNTHETIC_DEMO_PROFILES,
     createBlankProfile: blankProfile,

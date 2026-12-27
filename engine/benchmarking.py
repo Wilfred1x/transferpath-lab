@@ -9,6 +9,7 @@ from typing import Any
 
 from engine.economic_model import per_credit_total
 from engine.optimizer import optimize_schedule
+from engine.pathway_pool import pathway_course_ids
 from engine.scheduler import schedule_courses
 
 SCHEDULER_HORIZON_TERMS = 40
@@ -43,15 +44,56 @@ def _pool(catalog: dict[str, Any], filt: str | None) -> list[str]:
     return [c["id"] for c in courses if c["code"].startswith(filt)]
 
 
+def _resolve_pool(
+    catalog: dict[str, Any],
+    pathway_requirements: dict[str, Any],
+    sc: dict[str, Any],
+) -> tuple[list[str], str]:
+    explicit = sc.get("course_pool_ids")
+    if explicit:
+        return list(explicit), "explicit"
+    pathway_id = sc.get("pathway_id")
+    if pathway_id:
+        ids = pathway_course_ids(pathway_requirements, pathway_id)
+        if ids:
+            return ids, f"pathway:{pathway_id}"
+    filt = sc.get("course_pool_filter")
+    return _pool(catalog, filt), filt or "ALL"
+
+
+def _classify_run_status(
+    sc: dict[str, Any],
+    baseline: dict[str, Any],
+    advanced: dict[str, Any],
+    baseline_sentinel: bool,
+    advanced_sentinel: bool,
+) -> str:
+    declared = sc.get("status")
+    if baseline_sentinel or advanced_sentinel:
+        if declared == "infeasible":
+            return "incomplete_cutoff"
+        return "incomplete_cutoff"
+    if declared == "infeasible" or sc.get("expected_feasible") is False:
+        return "infeasible"
+    if not baseline.get("feasible") and not advanced.get("feasible"):
+        if sc.get("expected_feasible") is False:
+            return "infeasible"
+    opt = advanced.get("optimality_label") or advanced.get("method") or ""
+    if opt == "optimal":
+        return "valid_optimal"
+    return "valid_heuristic"
+
+
 def run_benchmarks(
     catalog: dict[str, Any],
     institutions: dict[str, Any],
     scenarios: dict[str, Any],
+    pathway_requirements: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    pathway_requirements = pathway_requirements or {"pathways": {}}
     rows = []
     for sc in scenarios.get("archetypes", []):
-        pool_filter = sc.get("course_pool_filter")
-        pool = _pool(catalog, pool_filter)
+        pool, pool_label = _resolve_pool(catalog, pathway_requirements, sc)
         completed = set(sc.get("completed_course_ids", []))
         remaining = [cid for cid in pool if cid not in completed]
 
@@ -80,11 +122,16 @@ def run_benchmarks(
         advanced_sentinel = _term_sentinel(advanced)
         baseline_cost = _schedule_cost(rate, baseline)
         adv_cost = _schedule_cost(rate, advanced)
+        scenario_status = _classify_run_status(
+            sc, baseline, advanced, baseline_sentinel, advanced_sentinel
+        )
 
         rows.append(
             {
                 "scenario_id": sc["id"],
                 "archetype": sc["archetype"],
+                "scenario_status": scenario_status,
+                "declared_status": sc.get("status"),
                 "expected_feasible": sc.get("expected_feasible"),
                 "baseline_feasible": baseline.get("feasible"),
                 "advanced_feasible": advanced.get("feasible"),
@@ -92,7 +139,7 @@ def run_benchmarks(
                 "advanced_terms": adv_terms,
                 "baseline_cost_usd": baseline_cost,
                 "advanced_cost_usd": adv_cost,
-                "course_pool_filter": pool_filter or "ALL",
+                "course_pool_filter": pool_label,
                 "course_pool_size": len(pool),
                 "term_horizon_sentinel": baseline_sentinel or advanced_sentinel,
                 "baseline_runtime_ms": round(baseline_ms, 2),
@@ -104,10 +151,18 @@ def run_benchmarks(
             }
         )
 
+    unintended_sentinels = [
+        r["scenario_id"]
+        for r in rows
+        if r["term_horizon_sentinel"] and r["declared_status"] != "infeasible"
+    ]
     summary = {
         "scenario_count": len(rows),
         "baseline_feasible_rate": sum(1 for r in rows if r["baseline_feasible"]) / max(len(rows), 1),
         "advanced_feasible_rate": sum(1 for r in rows if r["advanced_feasible"]) / max(len(rows), 1),
+        "term_horizon_sentinel_count": sum(1 for r in rows if r["term_horizon_sentinel"]),
+        "unintended_term_horizon_sentinel_count": len(unintended_sentinels),
+        "unintended_term_horizon_sentinel_ids": unintended_sentinels,
     }
     return {"rows": rows, "summary": summary, "synthetic_label": scenarios.get("label")}
 
@@ -116,4 +171,7 @@ def load_and_run(root: Path) -> dict[str, Any]:
     catalog = json.loads((root / "data/course_catalogs/bhcc.json").read_text())
     institutions = json.loads((root / "data/institutions/institutions.json").read_text())
     scenarios = json.loads((root / "data/synthetic/scenarios.json").read_text())
-    return run_benchmarks(catalog, institutions, scenarios)
+    pathway_requirements = json.loads(
+        (root / "data/degree_requirements/pathway_requirements.json").read_text()
+    )
+    return run_benchmarks(catalog, institutions, scenarios, pathway_requirements)

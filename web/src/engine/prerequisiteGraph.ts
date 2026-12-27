@@ -225,6 +225,20 @@ export function criticalPathToTarget(courses: Course[], targetId: string): strin
   return path
 }
 
+/** Prerequisite edges only where status is verified (authoritative public source). */
+export function buildVerifiedPrerequisiteAdjacency(courses: Course[]): Map<string, Set<string>> {
+  const coursesMap = Object.fromEntries(courses.map((c) => [c.id, c]))
+  const adj = new Map<string, Set<string>>()
+  for (const c of courses) adj.set(c.id, new Set())
+  for (const c of courses) {
+    if (c.prerequisite_status !== 'verified') continue
+    for (const dep of courseDeps(c.prerequisites_ast, coursesMap)) {
+      if (coursesMap[dep]) adj.get(c.id)!.add(dep)
+    }
+  }
+  return adj
+}
+
 export function toCytoscapeElements(
   courses: Course[],
   opts?: {
@@ -232,9 +246,10 @@ export function toCytoscapeElements(
     criticalPathIds?: Set<string>
     statusById?: Map<string, NodeStatusClass>
     focusId?: string | null
+    authoritativeEdgesOnly?: boolean
   },
 ): CytoscapeElement[] {
-  const adj = buildAdjacency(courses)
+  const adj = opts?.authoritativeEdgesOnly ? buildVerifiedPrerequisiteAdjacency(courses) : buildAdjacency(courses)
   const elements: CytoscapeElement[] = []
   for (const c of courses) {
     const classes: string[] = []
@@ -243,9 +258,15 @@ export function toCytoscapeElements(
     const st = opts?.statusById?.get(c.id)
     if (st) classes.push(st)
     const title =
-      c.title.length > 28 ? `${c.title.slice(0, 26)}…` : c.title
+      c.title.length > 24 ? `${c.title.slice(0, 22)}…` : c.title
+    const statusTag =
+      c.prerequisite_status === 'verified_none'
+        ? '✓ none'
+        : c.prerequisite_status === 'verified'
+          ? '✓ prereq'
+          : '?'
     elements.push({
-      data: { id: c.id, label: `${c.code}\n${title}` },
+      data: { id: c.id, label: `${c.code}\n${title}\n${statusTag}` },
       classes: classes.length ? classes.join(' ') : undefined,
     })
   }

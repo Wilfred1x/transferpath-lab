@@ -13,4 +13,4 @@
 
 TransferPath Lab is an unofficial, client-side decision-support framework for Massachusetts community college transfer planning. It combines provenance-tagged institutional data, prerequisite graphs, unofficial degree audits, economic projections from published tuition, and reproducible algorithm benchmarks on synthetic scenarios.
 
-Latest benchmark bundle reports **0** synthetic archetypes. Aggregate feasibility (baseline scheduler): 0.3076923076923077.
+Latest benchmark bundle reports **0** synthetic archetypes. Aggregate feasibility (baseline scheduler): 0.6923076923076923.

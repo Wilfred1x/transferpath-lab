@@ -31,6 +31,8 @@ export interface PrereqAst {
   children?: PrereqAst[]
 }
 
+export type PrerequisiteStatus = 'verified' | 'verified_none' | 'unverified_missing'
+
 export interface Course {
   id: string
   institution_id: string
@@ -40,6 +42,8 @@ export interface Course {
   college_level: boolean
   developmental?: boolean
   prerequisites_ast: PrereqAst
+  prerequisite_status?: PrerequisiteStatus
+  prerequisite_verification_source_url?: string | null
   corequisites_ast?: PrereqAst | null
   provenance: Provenance
 }

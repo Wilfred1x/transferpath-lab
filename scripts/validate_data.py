@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from engine.validation import validate_all  # noqa: E402
+from scripts.acquire_data import sync_web_public_data  # noqa: E402
 
 
 def main() -> int:
@@ -18,6 +19,7 @@ def main() -> int:
     out = ROOT / "data" / "processed" / "data_quality_report.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report.to_dict(), indent=2), encoding="utf-8")
+    sync_web_public_data()
     print(json.dumps(report.to_dict(), indent=2))
     return 0 if report.ok() else 1
 

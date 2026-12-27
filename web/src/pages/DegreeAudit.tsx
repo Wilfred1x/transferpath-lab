@@ -13,6 +13,7 @@ import {
   formatPathwayHeadline,
   formatScheduleTerms,
 } from '../lib/formatLabels'
+import { prerequisiteStatusLabel } from '../lib/prerequisiteStatus'
 
 export function DegreeAuditPage() {
   const { activeProfile } = useProfile()
@@ -34,6 +35,10 @@ export function DegreeAuditPage() {
             pathwayRequirements: data.pathwayRequirements,
           })
           const schedule = scheduleCourses(data.courses, audit.remainingCourseIds)
+          const unverifiedRemaining = audit.remainingCourseIds.filter((id) => {
+            const c = data.courses.find((course) => course.id === id)
+            return (c?.prerequisite_status ?? 'unverified_missing') === 'unverified_missing'
+          })
           const pathway = data.pathways.find((p) => p.id === activeProfile.pathwayId)
           const eqPathway = resolveEquivalencyPathwayId(activeProfile.pathwayId)
           const spec = eqPathway ? data.pathwayRequirements.pathways[eqPathway] : undefined
@@ -44,6 +49,13 @@ export function DegreeAuditPage() {
               <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
                 {audit.auditScopeNotice}
               </p>
+              {unverifiedRemaining.length > 0 ? (
+                <p className="mb-4 rounded-lg border border-amber-300 bg-amber-50/80 px-3 py-2 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/20 dark:text-amber-100">
+                  {unverifiedRemaining.length} remaining pathway course(s) have{' '}
+                  {prerequisiteStatusLabel('unverified_missing').toLowerCase()}. Scheduling and audits still use
+                  catalog AST rows where present; confirm prerequisites with BHCC before registering.
+                </p>
+              ) : null}
               <div className="grid gap-4 md:grid-cols-3">
                 <Card title="Summary">
                   <p className="text-2xl font-semibold">{audit.totalCreditsCompleted}</p>

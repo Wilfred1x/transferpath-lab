@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import catalog from '../../public/data/course_catalogs/bhcc.json'
+import type { Course } from '../types/data'
 import { detectPrerequisiteCycles } from './prerequisiteGraph'
 import { scheduleCourses } from './scheduler'
 
 describe('engine smoke / parity anchors', () => {
-  const courses = catalog.courses
+  const courses = catalog.courses as Course[]
 
   it('detects no cycles in published BHCC catalog', () => {
     expect(detectPrerequisiteCycles(courses)).toEqual([])

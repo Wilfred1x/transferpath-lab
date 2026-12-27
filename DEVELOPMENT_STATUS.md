@@ -1,4 +1,4 @@
-# Development Status — v1.1.0
+# Development Status — v1.1.1
 
 **Author:** Wilfred Assolloh, Bunker Hill Community College (`wilfred.assolloh@bhcc.edu`)
 
@@ -8,6 +8,7 @@
 
 | Tag | Focus |
 | --- | --- |
+| `v1.1.1` | `prerequisite_status` coverage, benchmark pool scoping, UMass Amherst verified tuition, data completeness dashboard |
 | `v1.1.0` | Sidebar navigation, code splitting, prerequisite downstream unlocks, tuition/sentinel integrity, Research Lab diagnostics |
 | `v1.0.2` | UI/UX polish — prerequisite subgraph filters, OR requirement cards, grouped nav, tuition display, poster `.md` |
 | `v1.0.1` | Institutional data accuracy audit — OR requirements, BA economics, 330-course BHCC catalog, partial audit scope, CI literature fix |

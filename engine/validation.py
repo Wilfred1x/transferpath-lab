@@ -22,8 +22,10 @@ REQUIRED_COURSE_FIELDS = {
     "credits",
     "college_level",
     "prerequisites_ast",
+    "prerequisite_status",
     "provenance",
 }
+PREREQ_STATUS_VALUES = frozenset({"verified", "verified_none", "unverified_missing"})
 REQUIRED_PROVENANCE_FIELDS = {
     "source_institution",
     "source_url",
@@ -47,17 +49,36 @@ class ValidationReport:
         self.errors: list[str] = []
         self.warnings: list[str] = []
         self.stats: dict[str, Any] = {}
+        self.schema_errors: list[str] = []
+        self.schema_warnings: list[str] = []
+        self.completeness_warnings: list[str] = []
+        self.completeness: dict[str, Any] = {}
 
     def ok(self) -> bool:
         return len(self.errors) == 0
 
     def to_dict(self) -> dict[str, Any]:
+        schema_valid = len(self.schema_errors) == 0
+        completeness_warning_count = len(self.completeness_warnings)
         return {
-            "valid": self.ok(),
-            "error_count": len(self.errors),
-            "warning_count": len(self.warnings),
-            "errors": self.errors,
-            "warnings": self.warnings,
+            "valid": schema_valid,
+            "schema_valid": schema_valid,
+            "error_count": len(self.schema_errors),
+            "warning_count": completeness_warning_count + len(self.schema_warnings),
+            "schema": {
+                "valid": schema_valid,
+                "error_count": len(self.schema_errors),
+                "warning_count": len(self.schema_warnings),
+                "errors": self.schema_errors,
+                "warnings": self.schema_warnings,
+            },
+            "completeness": {
+                "warning_count": completeness_warning_count,
+                "warnings": self.completeness_warnings,
+                "metrics": self.completeness,
+            },
+            "errors": self.schema_errors,
+            "warnings": self.schema_warnings + self.completeness_warnings,
             "stats": self.stats,
         }
 
@@ -71,22 +92,61 @@ def validate_provenance(rec: dict[str, Any], ctx: str, report: ValidationReport)
     prov = rec.get("provenance") or {}
     for field in REQUIRED_PROVENANCE_FIELDS:
         if field not in prov or prov[field] in (None, ""):
-            report.errors.append(f"{ctx}: missing provenance.{field}")
+            _append_error(report, f"{ctx}: missing provenance.{field}")
+
+
+def _append_error(report: ValidationReport, msg: str) -> None:
+    report.errors.append(msg)
+    report.schema_errors.append(msg)
+
+
+def _append_schema_warning(report: ValidationReport, msg: str) -> None:
+    report.warnings.append(msg)
+    report.schema_warnings.append(msg)
+
+
+def _append_completeness_warning(report: ValidationReport, msg: str) -> None:
+    report.warnings.append(msg)
+    report.completeness_warnings.append(msg)
 
 
 def validate_institutions(data: dict[str, Any], report: ValidationReport) -> None:
     institutions = data.get("institutions", [])
     ids: set[str] = set()
+    tuition_verified = 0
+    tuition_known = 0
     for inst in institutions:
         missing = REQUIRED_INSTITUTION_FIELDS - set(inst.keys())
         if missing:
-            report.errors.append(f"institution {inst.get('id')}: missing {sorted(missing)}")
+            _append_error(report, f"institution {inst.get('id')}: missing {sorted(missing)}")
         iid = inst.get("id")
         if iid in ids:
-            report.errors.append(f"duplicate institution id: {iid}")
+            _append_error(report, f"duplicate institution id: {iid}")
         ids.add(iid)
         validate_provenance(inst, f"institution:{iid}", report)
+        tuition = inst.get("tuition_fees") or {}
+        per = tuition.get("per_credit") or {}
+        annual = tuition.get("annual") or {}
+        has_rate = per.get("total_usd") is not None or per.get("total_tuition_fees_usd") is not None
+        has_rate = has_rate or annual.get("tuition_plus_mandatory_fees_usd") is not None
+        if has_rate:
+            tuition_known += 1
+        prov = inst.get("provenance") or {}
+        if prov.get("verification_status") == "verified" and has_rate:
+            tuition_verified += 1
     report.stats["institution_count"] = len(institutions)
+    report.completeness["institution_tuition_verified_count"] = tuition_verified
+    report.completeness["institution_tuition_known_count"] = tuition_known
+    report.completeness["institution_count"] = len(institutions)
+    if len(institutions):
+        pct = round(100.0 * tuition_verified / len(institutions), 2)
+        report.completeness["institution_tuition_verified_percent"] = pct
+        if tuition_verified < len(institutions):
+            _append_completeness_warning(
+                report,
+                f"Institution tuition coverage: {tuition_verified}/{len(institutions)} institutions "
+                f"have verified per-credit or annual tuition ({pct}%).",
+            )
 
 
 def validate_courses(catalog: dict[str, Any], report: ValidationReport) -> None:
@@ -96,44 +156,65 @@ def validate_courses(catalog: dict[str, Any], report: ValidationReport) -> None:
     for course in courses:
         missing = REQUIRED_COURSE_FIELDS - set(course.keys())
         if missing:
-            report.errors.append(f"course {course.get('id')}: missing {sorted(missing)}")
+            _append_error(report, f"course {course.get('id')}: missing {sorted(missing)}")
         cid = course.get("id")
         if cid in ids:
-            report.errors.append(f"duplicate course id: {cid}")
+            _append_error(report, f"duplicate course id: {cid}")
         ids.add(cid)
         inst = course.get("institution_id", "")
         code = course.get("code", "")
         codes_by_inst.setdefault(inst, set())
         if code in codes_by_inst[inst]:
-            report.errors.append(f"duplicate course code {code} at {inst}")
+            _append_error(report, f"duplicate course code {code} at {inst}")
         codes_by_inst[inst].add(code)
+        status = course.get("prerequisite_status")
+        if status not in PREREQ_STATUS_VALUES:
+            _append_error(report, f"course {cid}: invalid prerequisite_status {status!r}")
         validate_provenance(course, f"course:{cid}", report)
         _validate_prereq_ast(course.get("prerequisites_ast"), f"course:{cid}", report)
+    prereq_counts = {"verified": 0, "verified_none": 0, "unverified_missing": 0}
+    for course in courses:
+        st = course.get("prerequisite_status", "unverified_missing")
+        if st in prereq_counts:
+            prereq_counts[st] += 1
     report.stats["course_count"] = len(courses)
+    report.stats.update({f"prerequisite_status_{k}": v for k, v in prereq_counts.items()})
+    report.completeness["prerequisite_status_counts"] = prereq_counts
+    if courses:
+        verified_cov = prereq_counts["verified"] + prereq_counts["verified_none"]
+        pct = round(100.0 * verified_cov / len(courses), 2)
+        report.completeness["prerequisite_verified_coverage_percent"] = pct
+        if prereq_counts["unverified_missing"] > 0:
+            _append_completeness_warning(
+                report,
+                f"Prerequisite data: {prereq_counts['unverified_missing']}/{len(courses)} courses are "
+                f"unverified_missing — confirm prerequisites in the official BHCC catalog (do not assume "
+                f"no prerequisites). Verified coverage: {verified_cov}/{len(courses)} ({pct}%).",
+            )
 
 
 def _validate_prereq_ast(node: Any, ctx: str, report: ValidationReport) -> None:
     if node is None:
         return
     if not isinstance(node, dict):
-        report.errors.append(f"{ctx}: prerequisites_ast must be object")
+        _append_error(report, f"{ctx}: prerequisites_ast must be object")
         return
     kind = node.get("kind")
     if kind in ("AND", "OR"):
         children = node.get("children", [])
         if not children:
-            report.warnings.append(f"{ctx}: empty {kind} prerequisite group")
+            _append_schema_warning(report, f"{ctx}: empty {kind} prerequisite group")
         for child in children:
             _validate_prereq_ast(child, ctx, report)
     elif kind == "COURSE":
         if not node.get("course_id") and not node.get("course_code"):
-            report.errors.append(f"{ctx}: COURSE node missing course reference")
+            _append_error(report, f"{ctx}: COURSE node missing course reference")
     elif kind in ("MIN_GRADE", "PLACEMENT", "PERMISSION", "COREQUISITE"):
         pass
     elif kind == "TRUE":
         pass
     else:
-        report.warnings.append(f"{ctx}: unknown prerequisite kind {kind}")
+        _append_schema_warning(report, f"{ctx}: unknown prerequisite kind {kind}")
 
 
 def validate_equivalencies(data: dict[str, Any], report: ValidationReport) -> None:
@@ -142,11 +223,11 @@ def validate_equivalencies(data: dict[str, Any], report: ValidationReport) -> No
     for rec in records:
         rid = rec.get("id")
         if rid in ids:
-            report.errors.append(f"duplicate equivalency id: {rid}")
+            _append_error(report, f"duplicate equivalency id: {rid}")
         ids.add(rid)
         cls = rec.get("classification")
         if cls not in CLASSIFICATIONS:
-            report.errors.append(f"equivalency {rid}: invalid classification {cls}")
+            _append_error(report, f"equivalency {rid}: invalid classification {cls}")
         validate_provenance(rec, f"equivalency:{rid}", report)
     report.stats["equivalency_count"] = len(records)
 
@@ -154,26 +235,38 @@ def validate_equivalencies(data: dict[str, Any], report: ValidationReport) -> No
 def validate_pathway_requirements(data: dict[str, Any], report: ValidationReport) -> None:
     pathways = data.get("pathways", {})
     if not pathways:
-        report.warnings.append("pathway_requirements: no pathway specs")
+        _append_schema_warning(report, "pathway_requirements: no pathway specs")
         return
     for pid, spec in pathways.items():
         groups = spec.get("requirement_groups", [])
         if not groups:
-            report.warnings.append(f"pathway_requirements:{pid}: empty requirement_groups")
+            _append_schema_warning(report, f"pathway_requirements:{pid}: empty requirement_groups")
         for group in groups:
             gid = group.get("id", "?")
             if group.get("one_of"):
                 if not group.get("choose_n", 1) >= 1:
-                    report.errors.append(f"{pid}:{gid}: invalid choose_n for ONE_OF")
+                    _append_error(report, f"{pid}:{gid}: invalid choose_n for ONE_OF")
                 if len(group["one_of"]) < 2:
-                    report.warnings.append(f"{pid}:{gid}: ONE_OF with fewer than 2 options")
+                    _append_schema_warning(report, f"{pid}:{gid}: ONE_OF with fewer than 2 options")
             elif not group.get("all_of"):
-                report.errors.append(f"{pid}:{gid}: group missing all_of or one_of")
+                _append_error(report, f"{pid}:{gid}: group missing all_of or one_of")
             kind = group.get("kind", "MANDATORY")
             if kind not in ("MANDATORY", "RECOMMENDED"):
-                report.errors.append(f"{pid}:{gid}: invalid kind {kind}")
+                _append_error(report, f"{pid}:{gid}: invalid kind {kind}")
         validate_provenance(spec, f"pathway_requirements:{pid}", report)
     report.stats["pathway_requirement_spec_count"] = len(pathways)
+    pathways_with_specs = len(pathways)
+    report.completeness["structured_pathway_spec_count"] = pathways_with_specs
+    pathways_doc = report.stats.get("pathway_count")
+    if isinstance(pathways_doc, int) and pathways_doc:
+        pct = round(100.0 * pathways_with_specs / pathways_doc, 2)
+        report.completeness["structured_pathway_coverage_percent"] = pct
+        if pathways_with_specs < pathways_doc:
+            _append_completeness_warning(
+                report,
+                f"Structured pathway requirements cover {pathways_with_specs}/{pathways_doc} "
+                f"pathway documents ({pct}%).",
+            )
 
 
 def validate_pathways(data: dict[str, Any], report: ValidationReport) -> None:
@@ -182,7 +275,7 @@ def validate_pathways(data: dict[str, Any], report: ValidationReport) -> None:
     for pw in pathways:
         pid = pw.get("id")
         if pid in ids:
-            report.errors.append(f"duplicate pathway id: {pid}")
+            _append_error(report, f"duplicate pathway id: {pid}")
         ids.add(pid)
         validate_provenance(pw, f"pathway:{pid}", report)
     report.stats["pathway_count"] = len(pathways)
@@ -222,7 +315,7 @@ def detect_prerequisite_cycles(catalog: dict[str, Any], report: ValidationReport
 
     def dfs(cid: str) -> None:
         if cid in stack:
-            report.errors.append(f"prerequisite cycle detected involving {cid}")
+            _append_error(report, f"prerequisite cycle detected involving {cid}")
             return
         if cid in visited:
             return
@@ -248,19 +341,19 @@ def validate_all(data_root: Path) -> ValidationReport:
     pathway_requirements = _load_json(req_path) if req_path.exists() else {"pathways": {}}
     registry = _load_json(data_root / "institutions" / "source_registry.json")
 
+    validate_pathways(pathways, report)
     validate_institutions(institutions, report)
     validate_courses(catalog, report)
     validate_equivalencies(equivalencies, report)
-    validate_pathways(pathways, report)
     validate_pathway_requirements(pathway_requirements, report)
     detect_prerequisite_cycles(catalog, report)
 
     if not registry.get("sources"):
-        report.warnings.append("source_registry has no sources")
+        _append_schema_warning(report, "source_registry has no sources")
     report.stats["source_count"] = len(registry.get("sources", []))
 
     stale = [s["id"] for s in registry.get("sources", []) if s.get("retrieval_date") != "2026-12-27"]
     if stale:
-        report.warnings.append(f"stale source retrieval dates: {stale[:10]}")
+        _append_schema_warning(report, f"stale source retrieval dates: {stale[:10]}")
 
     return report

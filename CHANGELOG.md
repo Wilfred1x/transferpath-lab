@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.1] - 2026-12-27
+
+### Verified data & diagnostics
+- **`prerequisite_status`** on every BHCC course (`verified`, `verified_none`, `unverified_missing`); MassTransfer A2B map chains for MAT/BIO/CHM; UI distinguishes verified none vs unverified missing; Explorer coverage counts and authoritative graph edges only.
+- **Benchmark scenarios:** scoped pathway/subject pools (no unintended 41-term sentinels); `scenario_status` (`valid_heuristic`, `infeasible`, …); Research Lab horizontal bar labels and status table.
+- **UMass Amherst tuition:** verified 2026–27 in-state per-credit total $1,256.50 from UMass Bursar; Economic Simulator combined BHCC + UMass cost.
+- **Data Quality Dashboard:** schema vs completeness sections; prerequisite/tuition/pathway coverage metrics.
+- **UI:** document title; demo import navigates to Dashboard; Cytoscape label readability.
+
+### Tests
+- Pytest `test_v111.py`; Vitest prerequisite status, data quality, UMass economics, demo navigation.
+
 ## [1.1.0] - 2026-12-27
 
 ### Application overhaul

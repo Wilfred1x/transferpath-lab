@@ -32,7 +32,7 @@ make pipeline    # acquire, validate, tests, literature, benchmarks, publication
 ```
 
 Publications: `make publications` → `paper/output/` and `web/public/publications/`.  
-**Release:** v1.1.0 — collapsible sidebar navigation, lazy routes, prerequisite downstream unlocks, tuition/sentinel integrity.  
+**Release:** v1.1.1 — `prerequisite_status` integrity, scoped benchmark scenarios, verified UMass Amherst tuition, schema vs completeness data quality.  
 Audit: see `AUDIT_REPORT.md` (**v1.0.1** institutional accuracy remediation).
 
 ## Citation

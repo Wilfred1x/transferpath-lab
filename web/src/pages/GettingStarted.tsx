@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
 import { useProfile } from '../context/ProfileContext'
 
 export function GettingStarted() {
+  const navigate = useNavigate()
   const { demoProfiles, loadSyntheticDemo, activeProfile } = useProfile()
 
   return (
@@ -25,7 +26,9 @@ export function GettingStarted() {
             <button
               type="button"
               className="mt-3 rounded-lg bg-teal-700 px-3 py-2 text-sm text-white hover:bg-teal-800 dark:bg-teal-600"
-              onClick={() => loadSyntheticDemo(demo.id)}
+              onClick={() => {
+                if (loadSyntheticDemo(demo.id)) navigate('/dashboard')
+              }}
             >
               Import into Dashboard
             </button>

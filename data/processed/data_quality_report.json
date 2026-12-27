@@ -1,14 +1,51 @@
 {
   "valid": true,
+  "schema_valid": true,
   "error_count": 0,
-  "warning_count": 0,
+  "warning_count": 3,
+  "schema": {
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": []
+  },
+  "completeness": {
+    "warning_count": 3,
+    "warnings": [
+      "Institution tuition coverage: 2/12 institutions have verified per-credit or annual tuition (16.67%).",
+      "Prerequisite data: 321/330 courses are unverified_missing \u2014 confirm prerequisites in the official BHCC catalog (do not assume no prerequisites). Verified coverage: 9/330 (2.73%).",
+      "Structured pathway requirements cover 9/12 pathway documents (75.0%)."
+    ],
+    "metrics": {
+      "institution_tuition_verified_count": 2,
+      "institution_tuition_known_count": 2,
+      "institution_count": 12,
+      "institution_tuition_verified_percent": 16.67,
+      "prerequisite_status_counts": {
+        "verified": 6,
+        "verified_none": 3,
+        "unverified_missing": 321
+      },
+      "prerequisite_verified_coverage_percent": 2.73,
+      "structured_pathway_spec_count": 9,
+      "structured_pathway_coverage_percent": 75.0
+    }
+  },
   "errors": [],
-  "warnings": [],
+  "warnings": [
+    "Institution tuition coverage: 2/12 institutions have verified per-credit or annual tuition (16.67%).",
+    "Prerequisite data: 321/330 courses are unverified_missing \u2014 confirm prerequisites in the official BHCC catalog (do not assume no prerequisites). Verified coverage: 9/330 (2.73%).",
+    "Structured pathway requirements cover 9/12 pathway documents (75.0%)."
+  ],
   "stats": {
+    "pathway_count": 12,
     "institution_count": 12,
     "course_count": 330,
+    "prerequisite_status_verified": 6,
+    "prerequisite_status_verified_none": 3,
+    "prerequisite_status_unverified_missing": 321,
     "equivalency_count": 41,
-    "pathway_count": 12,
     "pathway_requirement_spec_count": 9,
     "prerequisite_cycle_check": "completed",
     "source_count": 32

@@ -9,6 +9,7 @@ import { runDegreeAudit } from '../engine/degreeAudit'
 import { validateSemesterPlan } from '../engine/planValidation'
 import { buildPlannerHeuristicBanner } from '../engine/plannerHeuristic'
 import type { Course, EquivalencyRecord, PlannedTerm } from '../types/data'
+import { prerequisiteStatusLabel } from '../lib/prerequisiteStatus'
 
 function newTerm(index: number): PlannedTerm {
   return { id: `term-${index}-${crypto.randomUUID()}`, label: `Term ${index + 1}`, courseIds: [] }
@@ -50,6 +51,7 @@ function SemesterPlannerInner({
   })
 
   const pool = audit.remainingCourseIds.filter((id) => !terms.some((t) => t.courseIds.includes(id)))
+  const courseById = Object.fromEntries(courses.map((c) => [c.id, c]))
 
   const validation = validateSemesterPlan(
     courses,
@@ -172,6 +174,15 @@ function SemesterPlannerInner({
                   aria-grabbed={dragCourseId === id}
                 >
                   <CourseLabel courses={courses} courseId={id} />
+                  {courseById[id]?.prerequisite_status === 'verified_none' ? (
+                    <span className="block text-[10px] text-teal-800 dark:text-teal-200">
+                      {prerequisiteStatusLabel('verified_none')}
+                    </span>
+                  ) : courseById[id]?.prerequisite_status === 'unverified_missing' ? (
+                    <span className="block text-[10px] text-amber-800 dark:text-amber-200">
+                      {prerequisiteStatusLabel('unverified_missing')}
+                    </span>
+                  ) : null}
                 </button>
                 {focusedCourse === id ? (
                   <span className="mt-1 flex flex-wrap gap-1">

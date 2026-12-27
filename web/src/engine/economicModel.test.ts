@@ -7,6 +7,22 @@ import { projectTransferCosts, verifiedAnnualTuition } from './economicModel'
 describe('economicModel tuition display', () => {
   const institutions = institutionsDoc.institutions as Institution[]
 
+  it('computes combined BHCC + UMass Amherst cost with verified per-credit tuition', () => {
+    const umass = institutions.find((i) => i.id === 'umass-amherst')!
+    const proj = projectTransferCosts(institutions, {
+      communityCollegeId: 'bhcc',
+      universityId: 'umass-amherst',
+      ccTerms: 4,
+      ccCreditsPerTerm: 12,
+      universityYears: 2,
+    })
+    expect(proj.uniPerCreditUsd).toBe(1256.5)
+    expect(proj.totalCostUsd).not.toBeNull()
+    expect(proj.totalCostUsd).toBeGreaterThan(0)
+    const tuitionProv = umass.tuition_fees?.provenance as { verification_status?: string } | undefined
+    expect(tuitionProv?.verification_status).toBe('verified')
+  })
+
   it('uses verified annual tuition for UMass Dartmouth', () => {
     const uni = institutions.find((i) => i.id === 'umass-dartmouth')!
     const annual = verifiedAnnualTuition(uni)

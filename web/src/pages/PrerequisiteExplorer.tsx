@@ -21,9 +21,14 @@ import {
   type NodeStatusClass,
 } from '../engine/prerequisiteGraph'
 import { pathwaySeedCourseIds } from '../lib/pathwayCourses'
+import {
+  coursesByPrerequisiteStatus,
+  prerequisiteStatusCounts,
+  prerequisiteStatusLabel,
+} from '../lib/prerequisiteStatus'
 
 type ViewMode = 'pathway' | 'department' | 'focus'
-type ContentTab = 'graph' | 'unconnected' | 'list'
+type ContentTab = 'graph' | 'verified_none' | 'unverified' | 'list'
 
 const DEPT_OPTIONS = ['MAT', 'ECO', 'ENG', 'BIO', 'CHM', 'ACC', 'COM', 'CIS', 'PSY'] as const
 
@@ -82,7 +87,12 @@ export function PrerequisiteExplorer() {
             : []
         }
 
-        const disconnected = unconnectedCourses(data.courses)
+        const statusCounts = prerequisiteStatusCounts(data.courses)
+        const verifiedNoneList = coursesByPrerequisiteStatus(data.courses, 'verified_none')
+        const unverifiedList = coursesByPrerequisiteStatus(data.courses, 'unverified_missing')
+        const disconnected = unconnectedCourses(
+          data.courses.filter((c) => c.prerequisite_status === 'verified_none'),
+        )
 
         const cycles = detectPrerequisiteCycles(filtered)
         const order = topologicalOrder(filtered)
@@ -125,6 +135,9 @@ export function PrerequisiteExplorer() {
             topoFilter={topoFilter}
             setTopoFilter={setTopoFilter}
             disconnected={disconnected}
+            verifiedNoneList={verifiedNoneList}
+            unverifiedList={unverifiedList}
+            statusCounts={statusCounts}
             criticalIds={criticalIds}
             focusId={focusId}
           />
@@ -156,6 +169,9 @@ function PrereqGraphView({
   topoFilter,
   setTopoFilter,
   disconnected,
+  verifiedNoneList,
+  unverifiedList,
+  statusCounts,
   criticalIds,
   focusId,
 }: {
@@ -180,6 +196,9 @@ function PrereqGraphView({
   topoFilter: string
   setTopoFilter: (s: string) => void
   disconnected: import('../types/data').Course[]
+  verifiedNoneList: import('../types/data').Course[]
+  unverifiedList: import('../types/data').Course[]
+  statusCounts: Record<'verified' | 'verified_none' | 'unverified_missing', number>
   criticalIds?: Set<string>
   focusId: string | null
 }) {
@@ -200,6 +219,7 @@ function PrereqGraphView({
       criticalPathIds: criticalIds,
       statusById,
       focusId: selected,
+      authoritativeEdgesOnly: true,
     })
     if (cyRef.current) cyRef.current.destroy()
     const cy = cytoscape({
@@ -214,15 +234,17 @@ function PrereqGraphView({
             label: 'data(label)',
             'text-valign': 'center',
             'text-halign': 'center',
-            'font-size': '11px',
+            'font-size': '13px',
+            'font-weight': 'bold',
             'text-wrap': 'wrap',
-            'text-max-width': '100px',
-            width: '72px',
-            height: '72px',
-            'background-color': '#64748b',
-            color: '#fff',
-            'text-outline-width': '1px',
-            'text-outline-color': '#334155',
+            'text-max-width': '120px',
+            width: '88px',
+            height: '88px',
+            padding: '6px',
+            'background-color': '#475569',
+            color: '#f8fafc',
+            'text-outline-width': 2,
+            'text-outline-color': '#0f172a',
           },
         },
         { selector: 'node.status-completed', style: { 'background-color': '#0f766e' } },
@@ -255,8 +277,8 @@ function PrereqGraphView({
       layout: {
         name: 'breadthfirst',
         directed: true,
-        padding: 40,
-        spacingFactor: 1.35,
+        padding: 48,
+        spacingFactor: 1.55,
         avoidOverlap: true,
       },
     })
@@ -380,7 +402,12 @@ function PrereqGraphView({
             <span className="h-3 w-3 rounded-full bg-red-600" /> Bottleneck (≥2 dependents)
           </span>
         </div>
-        <p className="mt-2 text-xs text-zinc-500">
+        <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
+          Catalog prerequisite coverage: verified {statusCounts.verified} · verified none{' '}
+          {statusCounts.verified_none} · unverified missing {statusCounts.unverified_missing}. Graph edges
+          draw only verified prerequisite chains.
+        </p>
+        <p className="mt-1 text-xs text-zinc-500">
           Showing {courses.length} course{courses.length === 1 ? '' : 's'} in this subgraph.
           {focusId && downstream.length ? (
             <span className="ml-1">
@@ -391,8 +418,9 @@ function PrereqGraphView({
         <div className="mt-3 flex flex-wrap gap-2 text-sm">
           {(
             [
-              ['graph', 'Graph'],
-              ['unconnected', `Unconnected (${disconnected.length})`],
+              ['graph', 'Verified graph'],
+              ['verified_none', `No prereqs (verified) (${verifiedNoneList.length})`],
+              ['unverified', `Unverified data (${unverifiedList.length})`],
               ['list', 'Table / list'],
             ] as const
           ).map(([id, label]) => (
@@ -410,7 +438,18 @@ function PrereqGraphView({
         </div>
       </Card>
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card title={contentTab === 'graph' ? 'Graph' : contentTab === 'unconnected' ? 'Unconnected courses' : 'Course list'} className="lg:col-span-2">
+        <Card
+          title={
+            contentTab === 'graph'
+              ? 'Graph'
+              : contentTab === 'verified_none'
+                ? 'No prerequisites (verified)'
+                : contentTab === 'unverified'
+                  ? 'Prerequisite data unverified'
+                  : 'Course list'
+          }
+          className="lg:col-span-2"
+        >
           {contentTab === 'graph' ? (
             <>
               <div className="mb-2 flex flex-wrap gap-2">
@@ -446,13 +485,33 @@ function PrereqGraphView({
                 </div>
               )}
             </>
-          ) : contentTab === 'unconnected' ? (
+          ) : contentTab === 'verified_none' ? (
             <ul className="max-h-[540px] list-disc overflow-auto pl-5 text-sm">
-              {disconnected.slice(0, 500).map((c) => (
+              {verifiedNoneList.map((c) => (
                 <li key={c.id}>
-                  {c.code} — {c.title}
+                  {c.code} — {c.title}{' '}
+                  <span className="text-xs text-teal-800 dark:text-teal-200">({prerequisiteStatusLabel(c.prerequisite_status)})</span>
                 </li>
               ))}
+              {disconnected.length ? (
+                <li className="mt-2 list-none text-xs text-zinc-500">
+                  Isolated verified-none in graph: {disconnected.map((c) => c.code).join(', ')}
+                </li>
+              ) : null}
+            </ul>
+          ) : contentTab === 'unverified' ? (
+            <ul className="max-h-[540px] list-disc overflow-auto pl-5 text-sm">
+              {unverifiedList.slice(0, 500).map((c) => (
+                <li key={c.id}>
+                  {c.code} — {c.title}{' '}
+                  <span className="text-xs text-amber-800 dark:text-amber-200">
+                    ({prerequisiteStatusLabel(c.prerequisite_status)})
+                  </span>
+                </li>
+              ))}
+              {unverifiedList.length > 500 ? (
+                <li className="list-none text-xs text-zinc-500">…and {unverifiedList.length - 500} more</li>
+              ) : null}
             </ul>
           ) : (
             <div className="max-h-[540px] overflow-auto">
@@ -462,6 +521,7 @@ function PrereqGraphView({
                     <th className="py-1 pr-2">Code</th>
                     <th className="py-1">Title</th>
                     <th className="py-1">Credits</th>
+                    <th className="py-1">Prereq data</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -470,6 +530,7 @@ function PrereqGraphView({
                       <td className="py-1 pr-2 font-mono">{c.code}</td>
                       <td className="py-1">{c.title}</td>
                       <td className="py-1 tabular-nums">{c.credits}</td>
+                      <td className="py-1 text-[10px] leading-tight">{prerequisiteStatusLabel(c.prerequisite_status)}</td>
                     </tr>
                   ))}
                 </tbody>

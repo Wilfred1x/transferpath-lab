@@ -32,7 +32,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ARB101",
@@ -63,7 +65,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ARB102",
@@ -94,7 +98,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:AST102",
@@ -125,7 +131,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:BIO105",
@@ -156,7 +164,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:BIO108",
@@ -187,7 +197,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:BIO111",
@@ -218,7 +230,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:BIO115",
@@ -249,7 +263,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:BIO120",
@@ -280,7 +296,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:BIO195",
@@ -311,7 +329,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "verified_none",
+      "prerequisite_verification_source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)"
     },
     {
       "id": "bhcc:BIO196",
@@ -344,7 +364,9 @@
           "Prerequisite edge derived from MassTransfer recommended sequencing in pathway maps."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)"
     },
     {
       "id": "bhcc:BIO203",
@@ -375,7 +397,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:BIO204",
@@ -406,7 +430,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:BIO205",
@@ -437,7 +463,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:BIO207",
@@ -468,7 +496,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:BIO208",
@@ -499,7 +529,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:BIO210",
@@ -530,7 +562,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:BIO261",
@@ -561,7 +595,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:BIO270",
@@ -592,7 +628,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:BME100",
@@ -623,7 +661,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:BME200",
@@ -654,7 +694,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:CHM120",
@@ -685,7 +727,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:CHM121",
@@ -716,7 +760,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:CHM201",
@@ -747,7 +793,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "verified_none",
+      "prerequisite_verification_source_url": "https://www.mass.edu/masstransfer/a2b/mapped/chemistry_umboston.asp?from=3&ccprog=Chemical+Science+Concentration+(AA)"
     },
     {
       "id": "bhcc:CHM202",
@@ -780,7 +828,9 @@
           "Prerequisite edge derived from MassTransfer recommended sequencing in pathway maps."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://www.mass.edu/masstransfer/a2b/mapped/chemistry_umboston.asp?from=3&ccprog=Chemical+Science+Concentration+(AA)"
     },
     {
       "id": "bhcc:CHM251",
@@ -811,7 +861,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:CHM252",
@@ -842,7 +894,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:CHN101",
@@ -873,7 +927,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:CHN102",
@@ -904,7 +960,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:COM101",
@@ -935,7 +993,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:COM102",
@@ -966,7 +1026,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:COM110",
@@ -997,7 +1059,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:COM171",
@@ -1028,7 +1092,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:COM172",
@@ -1059,7 +1125,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:COM210",
@@ -1090,7 +1158,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:COM211",
@@ -1121,7 +1191,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:COM212",
@@ -1152,7 +1224,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:COM241",
@@ -1183,7 +1257,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:COM242",
@@ -1214,7 +1290,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:COM250",
@@ -1245,7 +1323,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:COM254",
@@ -1276,7 +1356,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:COM272",
@@ -1307,7 +1389,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:COM299",
@@ -1338,7 +1422,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ECO201",
@@ -1369,7 +1455,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ECO202",
@@ -1400,7 +1488,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ECO220",
@@ -1431,7 +1521,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ELL101",
@@ -1462,7 +1554,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ELL102",
@@ -1493,7 +1587,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ELL103",
@@ -1524,7 +1620,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ELL110",
@@ -1555,7 +1653,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ELL111",
@@ -1586,7 +1686,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ELL112",
@@ -1617,7 +1719,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ELL113",
@@ -1648,7 +1752,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ELL114",
@@ -1679,7 +1785,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENG111",
@@ -1710,7 +1818,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENG112",
@@ -1741,7 +1851,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENG115",
@@ -1772,7 +1884,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENG203",
@@ -1803,7 +1917,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENG231",
@@ -1834,7 +1950,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENG232",
@@ -1865,7 +1983,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENG233",
@@ -1896,7 +2016,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENG234",
@@ -1927,7 +2049,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENR101",
@@ -1958,7 +2082,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENR103",
@@ -1989,7 +2115,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENR260",
@@ -2020,7 +2148,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENR265",
@@ -2051,7 +2181,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENR267",
@@ -2082,7 +2214,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENR275",
@@ -2113,7 +2247,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENV105",
@@ -2144,7 +2280,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENV110",
@@ -2175,7 +2313,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENV111",
@@ -2206,7 +2346,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENV112",
@@ -2237,7 +2379,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENV113",
@@ -2268,7 +2412,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENV115",
@@ -2299,7 +2445,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENV120",
@@ -2330,7 +2478,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENV211",
@@ -2361,7 +2511,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENV223",
@@ -2392,7 +2544,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENV225",
@@ -2423,7 +2577,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ENV250",
@@ -2454,7 +2610,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ESM105",
@@ -2485,7 +2643,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ESM205",
@@ -2516,7 +2676,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ESM211",
@@ -2547,7 +2709,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ESM299",
@@ -2578,7 +2742,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:FIN112",
@@ -2609,7 +2775,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:FRE101",
@@ -2640,7 +2808,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:FRE102",
@@ -2671,7 +2841,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:FRE201",
@@ -2702,7 +2874,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:FRE202",
@@ -2733,7 +2907,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:GEO101",
@@ -2764,7 +2940,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:GER101",
@@ -2795,7 +2973,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:GER102",
@@ -2826,7 +3006,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:GIS224",
@@ -2857,7 +3039,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:HIS102",
@@ -2888,7 +3072,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:HIS103",
@@ -2919,7 +3105,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:HIS111",
@@ -2950,7 +3138,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:HIS112",
@@ -2981,7 +3171,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:HIS117",
@@ -3012,7 +3204,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:HIS121",
@@ -3043,7 +3237,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:HIS151",
@@ -3074,7 +3270,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:HIS152",
@@ -3105,7 +3303,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:HIS230",
@@ -3136,7 +3336,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:HIS231",
@@ -3167,7 +3369,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:HIS232",
@@ -3198,7 +3402,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:HON200",
@@ -3229,7 +3435,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:HUM120",
@@ -3260,7 +3468,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:INT101",
@@ -3291,7 +3501,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:INT110",
@@ -3322,7 +3534,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ITL101",
@@ -3353,7 +3567,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:ITL102",
@@ -3384,7 +3600,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:JPN101",
@@ -3415,7 +3633,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:JPN102",
@@ -3446,7 +3666,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:KOR101",
@@ -3477,7 +3699,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:KOR102",
@@ -3508,7 +3732,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT201",
@@ -3539,7 +3765,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT203",
@@ -3570,7 +3798,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT204",
@@ -3601,7 +3831,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT205",
@@ -3632,7 +3864,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT206",
@@ -3663,7 +3897,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT207",
@@ -3694,7 +3930,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT211",
@@ -3725,7 +3963,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT212",
@@ -3756,7 +3996,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT217",
@@ -3787,7 +4029,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT218",
@@ -3818,7 +4062,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT219",
@@ -3849,7 +4095,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT220",
@@ -3880,7 +4128,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT221",
@@ -3911,7 +4161,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT223",
@@ -3942,7 +4194,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT224",
@@ -3973,7 +4227,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT225",
@@ -4004,7 +4260,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT227",
@@ -4035,7 +4293,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT229",
@@ -4066,7 +4326,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT230",
@@ -4097,7 +4359,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT231",
@@ -4128,7 +4392,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT233",
@@ -4159,7 +4425,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT241",
@@ -4190,7 +4458,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT242",
@@ -4221,7 +4491,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:LIT250",
@@ -4252,7 +4524,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MAN105",
@@ -4283,7 +4557,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MAN112",
@@ -4314,7 +4590,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MAT171",
@@ -4345,7 +4623,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MAT172",
@@ -4376,7 +4656,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MAT174",
@@ -4407,7 +4689,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MAT181",
@@ -4438,7 +4722,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MAT193",
@@ -4469,7 +4755,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MAT194",
@@ -4500,7 +4788,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MAT197",
@@ -4531,7 +4821,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MAT231",
@@ -4562,7 +4854,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MAT281",
@@ -4593,7 +4887,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "verified_none",
+      "prerequisite_verification_source_url": "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)"
     },
     {
       "id": "bhcc:MAT282",
@@ -4626,7 +4922,9 @@
           "Prerequisite edge derived from MassTransfer recommended sequencing in pathway maps."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)"
     },
     {
       "id": "bhcc:MAT283",
@@ -4659,7 +4957,9 @@
           "Prerequisite edge derived from MassTransfer recommended sequencing in pathway maps."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)"
     },
     {
       "id": "bhcc:MAT285",
@@ -4692,7 +4992,9 @@
           "Prerequisite edge derived from MassTransfer recommended sequencing in pathway maps."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)"
     },
     {
       "id": "bhcc:MAT291",
@@ -4725,7 +5027,9 @@
           "Prerequisite edge derived from MassTransfer recommended sequencing in pathway maps."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://www.mass.edu/masstransfer/a2b/mapped/math_umboston.asp?from=3&ccprog=Mathematics+Concentration+(AA)"
     },
     {
       "id": "bhcc:MUS101",
@@ -4756,7 +5060,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS103",
@@ -4787,7 +5093,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS105",
@@ -4818,7 +5126,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS106",
@@ -4849,7 +5159,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS110",
@@ -4880,7 +5192,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS113",
@@ -4911,7 +5225,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS116",
@@ -4942,7 +5258,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS120",
@@ -4973,7 +5291,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS125",
@@ -5004,7 +5324,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS128",
@@ -5035,7 +5357,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS130",
@@ -5066,7 +5390,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS137",
@@ -5097,7 +5423,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS141",
@@ -5128,7 +5456,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS144",
@@ -5159,7 +5489,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS151",
@@ -5190,7 +5522,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS162",
@@ -5221,7 +5555,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS170",
@@ -5252,7 +5588,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS171",
@@ -5283,7 +5621,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS173",
@@ -5314,7 +5654,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS175",
@@ -5345,7 +5687,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS177",
@@ -5376,7 +5720,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS180",
@@ -5407,7 +5753,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS195",
@@ -5438,7 +5786,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS195A",
@@ -5469,7 +5819,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS195B",
@@ -5500,7 +5852,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS195C",
@@ -5531,7 +5885,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS195D",
@@ -5562,7 +5918,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS195E",
@@ -5593,7 +5951,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS195F",
@@ -5624,7 +5984,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS195G",
@@ -5655,7 +6017,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS195H",
@@ -5686,7 +6050,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS195I",
@@ -5717,7 +6083,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS195J",
@@ -5748,7 +6116,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS195X",
@@ -5779,7 +6149,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS208",
@@ -5810,7 +6182,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS233",
@@ -5841,7 +6215,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS234",
@@ -5872,7 +6248,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS274",
@@ -5903,7 +6281,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS275",
@@ -5934,7 +6314,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS278",
@@ -5965,7 +6347,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS279",
@@ -5996,7 +6380,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS289",
@@ -6027,7 +6413,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS295",
@@ -6058,7 +6446,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS295A",
@@ -6089,7 +6479,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS295B",
@@ -6120,7 +6512,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS295C",
@@ -6151,7 +6545,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS295D",
@@ -6182,7 +6578,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS295E",
@@ -6213,7 +6611,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS295F",
@@ -6244,7 +6644,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS295G",
@@ -6275,7 +6677,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS295H",
@@ -6306,7 +6710,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS295I",
@@ -6337,7 +6743,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS295J",
@@ -6368,7 +6776,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:MUS295X",
@@ -6399,7 +6809,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PHL101",
@@ -6430,7 +6842,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PHL103",
@@ -6461,7 +6875,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PHL290",
@@ -6492,7 +6908,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PHY191",
@@ -6523,7 +6941,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PHY201",
@@ -6554,7 +6974,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PHY202",
@@ -6585,7 +7007,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PHY251",
@@ -6616,7 +7040,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PHY252",
@@ -6647,7 +7073,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:POR101",
@@ -6678,7 +7106,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:POR102",
@@ -6709,7 +7139,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSC101",
@@ -6740,7 +7172,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSC150",
@@ -6771,7 +7205,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSC210",
@@ -6802,7 +7238,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSC211",
@@ -6833,7 +7271,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSC220",
@@ -6864,7 +7304,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY101",
@@ -6895,7 +7337,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY105",
@@ -6926,7 +7370,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY107",
@@ -6957,7 +7403,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY131",
@@ -6988,7 +7436,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY141",
@@ -7019,7 +7469,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY201",
@@ -7050,7 +7502,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY203",
@@ -7081,7 +7535,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY209",
@@ -7112,7 +7568,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY213",
@@ -7143,7 +7601,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY215",
@@ -7174,7 +7634,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY219",
@@ -7205,7 +7667,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY223",
@@ -7236,7 +7700,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY224",
@@ -7267,7 +7733,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY227",
@@ -7298,7 +7766,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY233",
@@ -7329,7 +7799,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:PSY235",
@@ -7360,7 +7832,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:REL111",
@@ -7391,7 +7865,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:RUS101",
@@ -7422,7 +7898,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:RUS102",
@@ -7453,7 +7931,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SCI105",
@@ -7484,7 +7964,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SCI150",
@@ -7515,7 +7997,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SCI221",
@@ -7546,7 +8030,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SOC101",
@@ -7577,7 +8063,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SOC109",
@@ -7608,7 +8096,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SOC110",
@@ -7639,7 +8129,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SOC203",
@@ -7670,7 +8162,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SOC204",
@@ -7701,7 +8195,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SOC205",
@@ -7732,7 +8228,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SOC206",
@@ -7763,7 +8261,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SOC207",
@@ -7794,7 +8294,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SOC211",
@@ -7825,7 +8327,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SOC225",
@@ -7856,7 +8360,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SOC227",
@@ -7887,7 +8393,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SOC229",
@@ -7918,7 +8426,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SPN101",
@@ -7949,7 +8459,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SPN102",
@@ -7980,7 +8492,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SPN110",
@@ -8011,7 +8525,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SPN201",
@@ -8042,7 +8558,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SPN202",
@@ -8073,7 +8591,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:SPN280",
@@ -8104,7 +8624,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR101",
@@ -8135,7 +8657,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR110",
@@ -8166,7 +8690,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR115",
@@ -8197,7 +8723,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR130",
@@ -8228,7 +8756,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR131",
@@ -8259,7 +8789,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR132",
@@ -8290,7 +8822,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR140",
@@ -8321,7 +8855,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR142",
@@ -8352,7 +8888,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR146",
@@ -8383,7 +8921,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR150",
@@ -8414,7 +8954,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR181",
@@ -8445,7 +8987,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR195",
@@ -8476,7 +9020,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR201",
@@ -8507,7 +9053,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR202",
@@ -8538,7 +9086,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR235",
@@ -8569,7 +9119,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR282",
@@ -8600,7 +9152,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR283",
@@ -8631,7 +9185,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:THR299",
@@ -8662,7 +9218,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA100",
@@ -8693,7 +9251,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA102",
@@ -8724,7 +9284,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA103",
@@ -8755,7 +9317,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA104",
@@ -8786,7 +9350,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA105",
@@ -8817,7 +9383,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA106",
@@ -8848,7 +9416,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA107",
@@ -8879,7 +9449,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA110",
@@ -8910,7 +9482,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA111",
@@ -8941,7 +9515,9 @@
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA112",
@@ -8972,7 +9548,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA113",
@@ -9003,7 +9581,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA114",
@@ -9034,7 +9614,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA115",
@@ -9065,7 +9647,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA118",
@@ -9096,7 +9680,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA122",
@@ -9127,7 +9713,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA123",
@@ -9158,7 +9746,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA124",
@@ -9189,7 +9779,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA125",
@@ -9220,7 +9812,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA129",
@@ -9251,7 +9845,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA130",
@@ -9282,7 +9878,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA132",
@@ -9313,7 +9911,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA133",
@@ -9344,7 +9944,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA135",
@@ -9375,7 +9977,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA140",
@@ -9406,7 +10010,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA141",
@@ -9437,7 +10043,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA151",
@@ -9468,7 +10076,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA161",
@@ -9499,7 +10109,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA205",
@@ -9530,7 +10142,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA207",
@@ -9561,7 +10175,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA221",
@@ -9592,7 +10208,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA223",
@@ -9623,7 +10241,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA224",
@@ -9654,7 +10274,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA225",
@@ -9685,7 +10307,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA227",
@@ -9716,7 +10340,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA232",
@@ -9747,7 +10373,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA233",
@@ -9778,7 +10406,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA241",
@@ -9809,7 +10439,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA242",
@@ -9840,7 +10472,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA243",
@@ -9871,7 +10505,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA244",
@@ -9902,7 +10538,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA252",
@@ -9933,7 +10571,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA261",
@@ -9964,7 +10604,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA262",
@@ -9995,7 +10637,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA263",
@@ -10026,7 +10670,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA271",
@@ -10057,7 +10703,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA273",
@@ -10088,7 +10736,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA274",
@@ -10119,7 +10769,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA275",
@@ -10150,7 +10802,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA276",
@@ -10181,7 +10835,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA290",
@@ -10212,7 +10868,9 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     },
     {
       "id": "bhcc:VMA299M",
@@ -10243,7 +10901,10 @@
           "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
         "collection_method": "automated_http_fetch"
-      }
+      },
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null
     }
-  ]
+  ],
+  "prerequisite_status_notice": "unverified_missing means prerequisite data was not fetched from catalog.bhcc.edu; do not treat as having no prerequisites."
 }

@@ -7,10 +7,11 @@ import pathways from '../../public/data/degree_requirements/pathways.json'
 import { runDegreeAudit } from './degreeAudit'
 import { activeCoursesForPathway, pathwayProgress } from './requirementGroups'
 import { scheduleCourses } from './scheduler'
+import type { Course } from '../types/data'
 
 describe('v1.0.1 requirement groups', () => {
   const reqs = reqsJson as PathwayRequirementsFile
-  const courses = catalog.courses
+  const courses = catalog.courses as Course[]
   const coursesById = Object.fromEntries(courses.map((c) => [c.id, c]))
   const econSpec = reqs.pathways['pathway-econ-umass']!
 

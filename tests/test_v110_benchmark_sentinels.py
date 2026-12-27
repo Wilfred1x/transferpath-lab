@@ -14,8 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_benchmark_sentinel_rows_have_null_cost():
     data = load_and_run(ROOT)
     rows = data["rows"]
-    sentinel_ids = {r["scenario_id"] for r in rows if r.get("term_horizon_sentinel")}
-    assert "syn-full-time" in sentinel_ids
+    assert data["summary"]["unintended_term_horizon_sentinel_count"] == 0
     for row in rows:
         if row.get("term_horizon_sentinel"):
             assert row["baseline_cost_usd"] is None

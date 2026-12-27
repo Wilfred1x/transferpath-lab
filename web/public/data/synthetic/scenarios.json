@@ -5,6 +5,7 @@
     {
       "id": "syn-zero-credits",
       "archetype": "zero_credits",
+      "status": "valid_heuristic",
       "completed_course_ids": [],
       "course_pool_filter": "MAT",
       "max_terms": 8,
@@ -14,8 +15,9 @@
     {
       "id": "syn-partial-degree",
       "archetype": "partial_degree",
+      "status": "valid_heuristic",
       "completed_course_ids": ["bhcc:MAT281", "bhcc:ECO201"],
-      "course_pool_filter": "ALL",
+      "pathway_id": "map-bhcc-economics-liberal-arts-umass-amherst",
       "max_terms": 10,
       "max_credits_per_term": 15,
       "expected_feasible": true
@@ -23,6 +25,7 @@
     {
       "id": "syn-developmental-math",
       "archetype": "developmental_math",
+      "status": "valid_heuristic",
       "completed_course_ids": [],
       "course_pool_filter": "MAT",
       "max_terms": 6,
@@ -32,8 +35,9 @@
     {
       "id": "syn-full-time",
       "archetype": "full_time",
+      "status": "valid_heuristic",
       "completed_course_ids": [],
-      "course_pool_filter": "ALL",
+      "pathway_id": "map-bhcc-business-transfer-umb",
       "max_terms": 6,
       "max_credits_per_term": 15,
       "expected_feasible": true
@@ -41,8 +45,9 @@
     {
       "id": "syn-part-time",
       "archetype": "part_time",
+      "status": "valid_heuristic",
       "completed_course_ids": [],
-      "course_pool_filter": "ALL",
+      "pathway_id": "map-bhcc-business-transfer-umb",
       "max_terms": 12,
       "max_credits_per_term": 6,
       "expected_feasible": true
@@ -50,6 +55,7 @@
     {
       "id": "syn-employment-constraints",
       "archetype": "employment_constraints",
+      "status": "valid_heuristic",
       "completed_course_ids": ["bhcc:MAT281"],
       "course_pool_filter": "MAT",
       "max_terms": 10,
@@ -59,6 +65,7 @@
     {
       "id": "syn-major-change",
       "archetype": "major_change",
+      "status": "valid_heuristic",
       "completed_course_ids": ["bhcc:ECO201", "bhcc:ECO202"],
       "course_pool_filter": "MAT",
       "max_terms": 8,
@@ -68,20 +75,27 @@
     {
       "id": "syn-university-comparison",
       "archetype": "university_comparison",
+      "status": "valid_heuristic",
       "completed_course_ids": ["bhcc:MAT281", "bhcc:MAT282"],
       "pathway_id": "map-bhcc-math-concentration-umb",
+      "max_terms": 8,
+      "max_credits_per_term": 15,
       "expected_feasible": true
     },
     {
       "id": "syn-unknown-equivalencies",
       "archetype": "unknown_equivalencies",
+      "status": "valid_heuristic",
       "completed_course_ids": ["bhcc:COM101"],
-      "destination_institution_id": "mit",
+      "course_pool_filter": "COM",
+      "max_terms": 8,
+      "max_credits_per_term": 12,
       "expected_feasible": true
     },
     {
       "id": "syn-repeated-courses",
       "archetype": "repeated_courses",
+      "status": "valid_heuristic",
       "completed_course_ids": ["bhcc:MAT281", "bhcc:MAT281"],
       "course_pool_filter": "MAT",
       "max_terms": 6,
@@ -91,6 +105,7 @@
     {
       "id": "syn-alternative-prereqs",
       "archetype": "alternative_prerequisites",
+      "status": "valid_heuristic",
       "completed_course_ids": [],
       "course_pool_filter": "MAT",
       "max_terms": 8,
@@ -100,6 +115,7 @@
     {
       "id": "syn-concurrent-requirements",
       "archetype": "concurrent_requirements",
+      "status": "valid_heuristic",
       "completed_course_ids": ["bhcc:CHM201"],
       "course_pool_filter": "CHM",
       "max_terms": 4,
@@ -109,8 +125,9 @@
     {
       "id": "syn-infeasible-plan",
       "archetype": "intentionally_infeasible",
+      "status": "infeasible",
       "completed_course_ids": [],
-      "course_pool_filter": "ALL",
+      "pathway_id": "map-bhcc-business-transfer-umb",
       "max_terms": 1,
       "max_credits_per_term": 3,
       "expected_feasible": false
