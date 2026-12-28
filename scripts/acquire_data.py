@@ -437,6 +437,43 @@ def build_pathway_requirements_payload(
     return {"record_version": RECORD_VERSION, "pathways": pathways}
 
 
+def merge_persisted_bhcc_catalog_verification(courses_by_id: dict[str, dict]) -> None:
+    """Keep catalog.bhcc.edu prerequisite verification rows when refreshing from MassTransfer snapshots."""
+    catalog_path = ROOT / "data" / "course_catalogs" / "bhcc.json"
+    if not catalog_path.is_file():
+        return
+    try:
+        existing = json.loads(catalog_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return
+    by_id = {c["id"]: c for c in existing.get("courses", []) if c.get("id")}
+    preserve = (
+        "prerequisite_status",
+        "prerequisite_verification_source_url",
+        "prerequisite_catalog_verification",
+        "prerequisites_ast",
+        "corequisites_ast",
+    )
+    for cid, course in courses_by_id.items():
+        prev = by_id.get(cid)
+        if not prev or not prev.get("prerequisite_catalog_verification"):
+            continue
+        for key in preserve:
+            if key in prev:
+                course[key] = prev[key]
+        prev_prov = prev.get("provenance")
+        if isinstance(prev_prov, dict) and prev_prov.get("catalog_prerequisite_source_url"):
+            course_prov = course.setdefault("provenance", {})
+            if isinstance(course_prov, dict):
+                for pk in (
+                    "catalog_prerequisite_source_url",
+                    "catalog_prerequisite_retrieval_date",
+                    "verification_status",
+                ):
+                    if pk in prev_prov:
+                        course_prov[pk] = prev_prov[pk]
+
+
 def merge_verified_bhcc_catalog_supplements(courses_by_id: dict[str, dict]) -> None:
     """Catalog rows verified from BHCC 2026–27 course pages (not on A2B maps)."""
     supplements = [
@@ -971,6 +1008,7 @@ def main() -> None:
 
     apply_verified_prerequisite_chains(courses_by_id)
     merge_verified_bhcc_catalog_supplements(courses_by_id)
+    merge_persisted_bhcc_catalog_verification(courses_by_id)
 
     from engine.prerequisite_status import annotate_course_prerequisite_status
 
