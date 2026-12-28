@@ -16,7 +16,7 @@ async function shot(
   if (route === '/#/dashboard') {
     await page.goto('http://127.0.0.1:4173/#/getting-started')
     await page.waitForLoadState('networkidle')
-    const importBtn = page.getByRole('button', { name: 'Import into Dashboard' }).first()
+    const importBtn = page.getByRole('button', { name: /Explore this demo/i }).first()
     if (await importBtn.isVisible()) await importBtn.click()
     await page.waitForURL('**/#/dashboard')
   } else {

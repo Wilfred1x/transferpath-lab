@@ -202,11 +202,11 @@ function SemesterPlannerInner({
             persistTerms(seeded)
           }}
         >
-          Seed from remaining courses
+          Generate Suggested Schedule
         </button>
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card title="Unscheduled pool" className="lg:col-span-1">
+        <Card title="Courses to Schedule" className="lg:col-span-1">
           <ul className="space-y-1 text-sm" aria-label="Courses not yet placed in a term">
             {pool.map((id) => (
               <li key={id}>
@@ -295,7 +295,7 @@ function SemesterPlannerInner({
                       type="button"
                       className="rounded-md border border-zinc-300 p-1 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
                       onClick={() => removeToPool(id)}
-                      aria-label="Move course back to unscheduled pool"
+                      aria-label="Move course back to courses to schedule"
                     >
                       <X className="size-4" aria-hidden />
                     </button>

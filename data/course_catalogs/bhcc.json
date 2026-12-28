@@ -11012,5 +11012,6 @@
       "prerequisite_status": "unverified_missing",
       "prerequisite_verification_source_url": null
     }
-  ]
+  ],
+  "prerequisite_status_notice": "unverified_missing means prerequisite data was not fetched from catalog.bhcc.edu; do not treat as having no prerequisites."
 }

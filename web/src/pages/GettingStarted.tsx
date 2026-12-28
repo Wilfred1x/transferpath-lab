@@ -11,7 +11,7 @@ export function GettingStarted() {
     <>
       <PageHeader
         title="Getting Started"
-        description="Choose a fictional, synthetic demo profile to explore the app. These are not real students and use only course IDs from the shipped JSON catalog."
+        description="Explore fictional, synthetic demo students. Demo profiles are clearly labeled and never assigned as your personal record unless you import one explicitly."
       />
       <div className="grid gap-4 md:grid-cols-2">
         {demoProfiles.map((demo) => (
@@ -30,7 +30,7 @@ export function GettingStarted() {
                 if (loadSyntheticDemo(demo.id)) navigate('/dashboard')
               }}
             >
-              Import into Dashboard
+              Explore this demo (synthetic)
             </button>
           </Card>
         ))}

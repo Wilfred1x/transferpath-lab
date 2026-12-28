@@ -26,7 +26,7 @@ describe('GettingStarted demo import', () => {
         </ProfileProvider>
       </MemoryRouter>,
     )
-    const btn = screen.getAllByRole('button', { name: /import into dashboard/i })[0]!
+    const btn = screen.getAllByRole('button', { name: /explore this demo/i })[0]!
     fireEvent.click(btn)
     expect(navigateMock).toHaveBeenCalledWith('/dashboard')
   })

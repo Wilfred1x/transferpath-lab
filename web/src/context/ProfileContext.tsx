@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
 import { SYNTHETIC_DEMO_PROFILES } from '../data/demoProfiles'
-import { blankProfile, importDashboardJson, loadDashboard, saveDashboard } from '../lib/storage'
+import { blankProfile, DASHBOARD_SCHEMA_VERSION, importDashboardJson, loadDashboard, saveDashboard } from '../lib/storage'
 import type { AcademicProfile, SavedDashboard } from '../types/data'
 
 interface ProfileContextValue {
@@ -64,7 +64,13 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     deleteProfile,
     importJson: (text) => persist(importDashboardJson(text)),
     exportJson: () => JSON.stringify(dashboard, null, 2),
-    resetStorage: () => persist({ version: 1, profiles: [], activeProfileId: null, updatedAt: new Date().toISOString() }),
+    resetStorage: () =>
+      persist({
+        version: DASHBOARD_SCHEMA_VERSION,
+        profiles: [],
+        activeProfileId: null,
+        updatedAt: new Date().toISOString(),
+      }),
     loadSyntheticDemo: (id) => {
       const demo = SYNTHETIC_DEMO_PROFILES.find((p) => p.id === id)
       if (!demo) return false

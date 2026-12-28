@@ -31,6 +31,10 @@ export function institutionShortName(id: string, institutions?: Institution[]): 
 export function formatPathwayHeadline(pw: Pathway, institutions?: Institution[]): string {
   const dest = institutionShortName(pw.destination_institution_id, institutions)
   const program = pw.destination_program || pw.name.split('→').pop()?.trim() || 'Pathway'
+  const origin = pw.origin_program?.trim()
+  if (origin) {
+    return `BHCC ${origin} → ${dest} — ${program}`
+  }
   return `BHCC → ${dest} — ${program}`
 }
 

@@ -32,7 +32,7 @@ make pipeline    # acquire, validate, tests, literature, benchmarks, publication
 ```
 
 Publications: `make publications` → `paper/output/` and `web/public/publications/`.  
-**Release:** v1.2.0 — six-workspace UI/UX overhaul, contextual tabs, accessibility polish, and v1.1.4 audit UI fixes (planner mismatch, publications labels, benchmark optimizer column, incomplete cost charts).  
+**Release:** v1.3.0 — first-time onboarding, authoritative requirement-group pathway progress, navigation recovery, plain-language semester planning, and profile UX (see `CHANGELOG.md`).  
 Audit: see `AUDIT_REPORT.md` (**v1.0.1** institutional accuracy remediation).
 
 ## Citation

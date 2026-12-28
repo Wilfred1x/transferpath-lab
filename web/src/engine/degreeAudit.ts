@@ -2,6 +2,7 @@ import type { Course, EquivalencyRecord, Institution, Pathway } from '../types/d
 import { passingCompletedSet, summarizeCredits } from './academicProgress'
 import { filterEquivalencies, sourceCoursesForPathway } from './equivalencies'
 import { destinationPathwayCompatible, suppressMassTransferEquivalencies } from './pathwayDestination'
+import { summarizeMandatoryGroupProgress, type MandatoryGroupProgressView } from '../lib/pathwayProgress'
 import {
   AUDIT_SCOPE_PARTIAL,
   activeCoursesForPathway,
@@ -51,6 +52,8 @@ export interface DegreeAuditResult {
   equivalencySuppressed: boolean
   gradesSnapshot: Record<string, string>
   unofficialNotice: string
+  /** Mandatory requirement-group progress (authoritative across workspaces). */
+  mandatoryGroupProgress: MandatoryGroupProgressView
 }
 
 const PARTIAL_NOTICE =
@@ -101,6 +104,7 @@ export function runDegreeAudit(input: {
 
   let required: string[]
   let pathwayMappedComplete = false
+  const evaluationAvailable = Boolean(spec) && compatibility.compatible && !suppressEquiv && Boolean(input.pathwayDocumentId)
   if (spec) {
     required = activeCoursesForPathway(spec, passing, coursesById)
     pathwayMappedComplete = pathwayProgress(spec, passing).pathwayMappedComplete
@@ -109,6 +113,12 @@ export function runDegreeAudit(input: {
   } else {
     required = []
   }
+
+  const mandatoryGroupProgress = summarizeMandatoryGroupProgress({
+    spec,
+    completed: passing,
+    evaluationAvailable,
+  })
 
   const completedInPathway = required.filter((id) => passing.has(id))
   const remaining = required.filter((id) => !passing.has(id))
@@ -149,5 +159,6 @@ export function runDegreeAudit(input: {
     equivalencySuppressed: suppressEquiv,
     gradesSnapshot,
     unofficialNotice: 'Unofficial audit only; not a degree evaluation from any institution.',
+    mandatoryGroupProgress,
   }
 }

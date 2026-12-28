@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.3.0] - 2026-12-28
+
+### User experience & reliability
+- First-time visitors with no saved profiles see **Create My Academic Profile** and **Explore a Demo** on Overview; guided onboarding at `/#/onboarding` with skippable steps and session resume.
+- Personal vs synthetic demo profiles are badged in Overview, sidebar, and Academic Profile; blank profiles no longer default to UMass Amherst.
+- Broken Overview link **Choose a documented pathway** now routes to `/#/pathways`; unknown hash routes show a recovery page instead of silent redirect.
+- **Authoritative pathway progress** uses mandatory requirement groups (`web/src/lib/pathwayProgress.ts`) — e.g. UMass Amherst Economics with ECO 201 + ECO 202 shows **2/3 (66.7%)** on Overview and matches Degree Audit / Transfer Tracker.
+- Semester Planner plain-language controls: **Generate Suggested Schedule**, **Courses to Schedule**, **Choose one of these courses**, **Prerequisite Information Not Verified**.
+- Dashboard storage schema migrates to version 2 without dropping existing profiles.
+
+### Prerequisite data
+- BHCC catalog (`https://catalog.bhcc.edu/`) is reachable from the release environment; automated keyword search did not return parseable course URLs for bulk updates in this run.
+- Verified prerequisite coverage remains **7 verified, 2 verified_none, 324 unverified_missing** (333 total, **2.7%** verified+none) — no prerequisites were inferred or fabricated.
+
+### Tests
+- Vitest: `pathwayProgress.test.ts`; Pytest: `test_v130_pathway_progress.py`; Playwright: `v130-personas.spec.ts` and updated smoke suite.
+
+AI-assisted tools were used during project development, including programming, debugging, statistical implementation, cross-checking numerical results, and document preparation.
+
 ## [1.2.2] - 2026-12-28
 
 ### Maintenance

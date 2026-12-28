@@ -8,6 +8,7 @@ import { SkipLink } from './SkipLink'
 import { WorkspaceTabs } from './WorkspaceTabs'
 import { useTheme } from '../context/ThemeContext'
 import { useProfile } from '../context/ProfileContext'
+import { profileKindBadgeClass, profileKindLabel } from '../lib/profileBadges'
 import { APP_VERSION } from '../lib/appVersion'
 import type { LucideIcon } from 'lucide-react'
 import { PRIMARY_WORKSPACES, SECONDARY_NAV } from '../lib/workspaces'
@@ -97,6 +98,7 @@ export function Layout() {
                 {dashboard.profiles.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.label}
+                    {p.synthetic ? ' (demo)' : ' (personal)'}
                   </option>
                 ))}
               </select>
@@ -241,7 +243,19 @@ export function Layout() {
               Menu
             </button>
             <span className="truncate text-xs text-zinc-600 dark:text-zinc-400">
-              {activeProfile ? activeProfile.label : 'No profile'} · v{APP_VERSION}
+              {activeProfile ? (
+                <>
+                  {activeProfile.label}
+                  {profileKindLabel(activeProfile) ? (
+                    <span className={`ml-1 ${profileKindBadgeClass(activeProfile.synthetic)}`}>
+                      {profileKindLabel(activeProfile)}
+                    </span>
+                  ) : null}
+                </>
+              ) : (
+                'No profile'
+              )}{' '}
+              · v{APP_VERSION}
             </span>
           </header>
           <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">

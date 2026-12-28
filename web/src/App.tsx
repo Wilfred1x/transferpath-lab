@@ -1,5 +1,5 @@
 import { lazy } from 'react'
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { HashRouter, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { ProfileProvider } from './context/ProfileContext'
 import { ThemeProvider } from './context/ThemeContext'
@@ -34,6 +34,8 @@ const Feedback = lazy(() => import('./pages/Feedback').then((m) => ({ default: m
 const Publications = lazy(() => import('./pages/Publications').then((m) => ({ default: m.Publications })))
 const Methodology = lazy(() => import('./pages/Methodology').then((m) => ({ default: m.Methodology })))
 const Documentation = lazy(() => import('./pages/Documentation').then((m) => ({ default: m.Documentation })))
+const Onboarding = lazy(() => import('./pages/Onboarding').then((m) => ({ default: m.Onboarding })))
+const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
 
 export default function App() {
   return (
@@ -47,6 +49,7 @@ export default function App() {
               <Route path="getting-started" element={<GettingStarted />} />
               <Route path="dashboard" element={<Dashboard />} />
               <Route path="profile" element={<AcademicProfilePage />} />
+              <Route path="onboarding" element={<Onboarding />} />
               <Route path="pathways" element={<PathwayBuilder />} />
               <Route path="semester-planner" element={<SemesterPlanner />} />
               <Route path="degree-audit" element={<DegreeAuditPage />} />
@@ -65,7 +68,7 @@ export default function App() {
               <Route path="methodology" element={<Methodology />} />
               <Route path="documentation" element={<Documentation />} />
               <Route path="scenario-lab" element={<ScenarioLab />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
         </HashRouter>

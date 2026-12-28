@@ -73,6 +73,14 @@ export function DegreeAuditPage() {
               ) : null}
               <div className="grid gap-4 md:grid-cols-3">
                 <Card title="Summary">
+                  {!mismatch && hasPathway && audit.mandatoryGroupProgress.status !== 'unavailable' ? (
+                    <p className="mb-2 text-2xl font-semibold tabular-nums" data-testid="mandatory-group-progress">
+                      {audit.mandatoryGroupProgress.fractionLabel}{' '}
+                      <span className="text-base font-medium text-zinc-600 dark:text-zinc-300">
+                        ({audit.mandatoryGroupProgress.percentLabel})
+                      </span>
+                    </p>
+                  ) : null}
                   <p className="text-2xl font-semibold">{audit.totalCreditsCompleted}</p>
                   <p className="text-sm text-zinc-500">degree credits earned (passing attempts)</p>
                   <p className="mt-1 text-xs text-zinc-500">
@@ -83,9 +91,9 @@ export function DegreeAuditPage() {
                       ? 'Cannot evaluate — no pathway selected.'
                       : mismatch
                         ? 'Unavailable — institutional review required (destination/pathway mismatch).'
-                        : `Scheduled pathway courses still needed: ${audit.remainingCourseIds.length} (${
-                            audit.pathwayMappedComplete ? 'mapped groups satisfied' : 'in progress'
-                          })`}
+                        : `Mandatory groups: ${audit.mandatoryGroupProgress.fractionLabel} (${audit.mandatoryGroupProgress.percentLabel}) · ${
+                            audit.remainingCourseIds.length
+                          } active courses still to schedule`}
                   </p>
                   <p className="mt-1 text-xs text-zinc-500">Scope: {formatAuditScope(audit.auditScope)}</p>
                 </Card>

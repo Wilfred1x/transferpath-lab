@@ -30,7 +30,7 @@ function row(status: Course['prerequisite_status']): Course {
 describe('prerequisiteStatus', () => {
   it('labels verified_none distinctly from unverified_missing', () => {
     expect(prerequisiteStatusLabel('verified_none')).toContain('No prerequisites (verified)')
-    expect(prerequisiteStatusLabel('unverified_missing')).toContain('unverified')
+    expect(prerequisiteStatusLabel('unverified_missing')).toBe('Prerequisite Information Not Verified')
     expect(prerequisiteStatusLabel('unverified_missing')).not.toContain('No prerequisites')
   })
 

@@ -48,9 +48,11 @@ export function Dashboard() {
           : undefined
         const audit =
           activeProfile?.pathwayId ? runDegreeAudit(degreeAuditInput(data, activeProfile)) : null
-        const required = audit?.requiredCourseIds.length ?? 0
-        const mappedDone = audit?.completedInPathway.length ?? 0
-        const mappedPct = required > 0 ? Math.round((mappedDone / required) * 100) : 0
+        const groupProgress = audit?.mandatoryGroupProgress
+        const mappedFraction = groupProgress?.fractionLabel ?? '—'
+        const mappedPctLabel = groupProgress?.percentLabel ?? '—'
+        const mappedPct = groupProgress?.percent ?? 0
+        const progressUnavailable = groupProgress?.status === 'unavailable'
         const planned = activeProfile?.plannedTerms?.flatMap((t) => t.courseIds) ?? []
         const plannedCredits = planned.reduce(
           (n, id) => n + (data.courses.find((c) => c.id === id)?.credits ?? 0),
@@ -73,7 +75,7 @@ export function Dashboard() {
             : []
         const nextActions = [
           activeProfile && !activeProfile.pathwayId
-            ? { label: 'Choose a documented pathway', to: '/pathway-builder', primary: true }
+            ? { label: 'Choose a documented pathway', to: '/pathways', primary: true }
             : null,
           audit?.remainingCourseIds.length
             ? { label: 'Schedule remaining courses', to: '/semester-planner', primary: true }
@@ -94,23 +96,36 @@ export function Dashboard() {
               </p>
             ) : null}
 
-            {!activeProfile ? (
-              <Card title="Get started" className="mb-4">
-                <p className="text-sm tpl-muted">
-                  No active profile. Import a demo from{' '}
-                  <Link className="font-medium text-teal-800 underline dark:text-teal-300" to="/getting-started">
-                    Getting Started
-                  </Link>{' '}
-                  or create a blank profile below.
+            {!dashboard.profiles.length ? (
+              <Card title="Welcome to TransferPath Lab" className="mb-4">
+                <p className="mb-4 text-sm tpl-muted">
+                  No academic profile is saved in this browser yet. Create a personal profile to track your courses, or explore a
+                  fictional demo student without making it your own record.
                 </p>
+                <div className="flex flex-wrap gap-3">
+                  <Link to="/onboarding" className="tpl-btn-primary inline-flex">
+                    Create My Academic Profile
+                  </Link>
+                  <Link to="/getting-started" className="tpl-btn-secondary inline-flex">
+                    Explore a Demo
+                  </Link>
+                </div>
               </Card>
-            ) : (
+            ) : null}
+
+            {!activeProfile && dashboard.profiles.length ? (
+              <Card title="Select a profile" className="mb-4">
+                <p className="text-sm tpl-muted">Choose an active profile from the sidebar or create another below.</p>
+              </Card>
+            ) : null}
+
+            {activeProfile ? (
               <div className="mb-4 space-y-4">
                 <header className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                   <OverviewField
                     label="Active profile"
                     value={activeProfile.label}
-                    badge={activeProfile.synthetic ? 'Synthetic demo' : undefined}
+                    badge={activeProfile.synthetic ? 'Synthetic demo' : 'Personal'}
                   />
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
                     <OverviewField label="Transfer destination" value={dest?.name ?? 'Not set'} />
@@ -122,8 +137,8 @@ export function Dashboard() {
                 </header>
 
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  <OverviewMetric label="Mapped courses done" value={`${mappedDone}/${required || '—'}`} />
-                  <OverviewMetric label="Map progress" value={required ? `${mappedPct}%` : '—'} />
+                  <OverviewMetric label="Mandatory groups satisfied" value={mappedFraction} />
+                  <OverviewMetric label="Map progress (groups)" value={progressUnavailable ? 'Unavailable' : mappedPctLabel} />
                   <OverviewMetric label="Earned credits (passing)" value={String(audit?.totalCreditsCompleted ?? 0)} />
                   <OverviewMetric label="Mapped courses remaining" value={String(audit?.remainingCourseIds.length ?? 0)} />
                   <OverviewMetric label="Planned courses" value={String(planned.length)} />
@@ -133,8 +148,8 @@ export function Dashboard() {
                 <div className="grid gap-4 lg:grid-cols-2">
                   <Card title="Mapped pathway progress">
                     <p className="mb-2 text-xs tpl-muted">
-                      Mandatory courses on the <strong>partial transfer-pathway map</strong> only — not full BHCC degree
-                      completion.
+                      Mandatory <strong>requirement groups</strong> on the partial transfer-pathway map — not individual course
+                      counts alone, and not full BHCC associate-degree completion.
                     </p>
                     {audit?.auditScopeNotice ? (
                       <p className="mb-3 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
@@ -145,17 +160,22 @@ export function Dashboard() {
                       label="Status"
                       value={
                         audit
-                          ? `${audit.pathwayMappedComplete ? 'Complete' : 'In progress'} · ${mappedDone}/${required} mapped courses`
+                          ? progressUnavailable
+                            ? 'Unavailable — select a documented pathway or resolve destination mismatch'
+                            : `${audit.pathwayMappedComplete ? 'Complete' : 'In progress'} · ${mappedFraction} mandatory groups (${mappedPctLabel})`
                           : '—'
                       }
                     />
-                    <div className="mt-3" aria-label="Mapped pathway course progress">
+                    <div className="mt-3" aria-label="Mapped pathway requirement-group progress">
                       <div className="mb-1 flex justify-between text-xs tpl-muted">
-                        <span>Mapped courses completed</span>
-                        <span className="tabular-nums">{mappedPct}%</span>
+                        <span>Mandatory groups satisfied</span>
+                        <span className="tabular-nums">{progressUnavailable ? '—' : mappedPctLabel}</span>
                       </div>
                       <div className="tpl-progress-track">
-                        <div className="tpl-progress-fill" style={{ width: `${required ? mappedPct : 0}%` }} />
+                        <div
+                          className="tpl-progress-fill"
+                          style={{ width: `${progressUnavailable || mappedPct == null ? 0 : mappedPct}%` }}
+                        />
                       </div>
                     </div>
                     <div className="mt-3 flex flex-wrap gap-2">
@@ -213,7 +233,7 @@ export function Dashboard() {
                   </ul>
                 </Card>
               </div>
-            )}
+            ) : null}
 
             <details className="mb-4 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
               <summary className="cursor-pointer text-sm font-medium text-zinc-800 dark:text-zinc-200">

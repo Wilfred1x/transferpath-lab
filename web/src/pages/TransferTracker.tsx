@@ -87,15 +87,19 @@ export function TransferTracker() {
                         : `Verified-direct rows completed: ${transferReady.length}`}
                   </p>
                 </Card>
-                <Card title="Remaining map courses">
+                <Card title="Pathway requirement groups">
                   {!activeProfile.pathwayId ? (
                     <p className="text-sm text-zinc-600 dark:text-zinc-300">Cannot evaluate — no pathway selected.</p>
-                  ) : audit?.equivalencySuppressed || !audit?.destinationPathwayCompatibility.compatible ? (
-                    <p className="text-sm text-amber-800 dark:text-amber-200">
-                      Unavailable (institutional review required)
-                    </p>
+                  ) : audit?.mandatoryGroupProgress.status === 'unavailable' ? (
+                    <p className="text-sm text-amber-800 dark:text-amber-200">Unavailable</p>
                   ) : (
-                    <p className="text-2xl font-semibold">{audit.remainingCourseIds.length}</p>
+                    <>
+                      <p className="text-2xl font-semibold tabular-nums">{audit!.mandatoryGroupProgress.fractionLabel}</p>
+                      <p className="text-sm text-zinc-600 dark:text-zinc-300">
+                        {audit!.mandatoryGroupProgress.percentLabel} mandatory groups satisfied · {audit!.remainingCourseIds.length}{' '}
+                        courses still active on map
+                      </p>
+                    </>
                   )}
                 </Card>
               </div>

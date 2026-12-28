@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { DataGate } from '../components/DataGate'
 import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
 import { CourseLabel } from '../components/CourseLabel'
 import { useProfile } from '../context/ProfileContext'
+import { profileKindBadgeClass } from '../lib/profileBadges'
 import type { AcademicProfile } from '../types/data'
 import { subjectPrefix } from '../engine/prerequisiteGraph'
 import { formatPathwayHeadline } from '../lib/formatLabels'
@@ -19,7 +21,22 @@ export function AcademicProfilePage() {
       {(data) => {
         if (!dashboard.profiles.length) {
           return (
-            <PageHeader title="Academic Profile" description="Create a profile from the Dashboard or Getting Started first." />
+            <>
+              <PageHeader
+                title="Academic Profile"
+                description="Create a personal profile or explore a synthetic demo. Nothing is stored until you save in this browser."
+              />
+              <Card title="No profile yet">
+                <div className="flex flex-wrap gap-3">
+                  <Link to="/onboarding" className="tpl-btn-primary inline-flex">
+                    Create Profile
+                  </Link>
+                  <Link to="/getting-started" className="tpl-btn-secondary inline-flex">
+                    Explore a Demo
+                  </Link>
+                </div>
+              </Card>
+            </>
           )
         }
         const profile = activeProfile ?? dashboard.profiles[0]!
@@ -74,12 +91,19 @@ function AcademicProfileEditor({
   const [dept, setDept] = useState('')
   const [status, setStatus] = useState<'all' | 'completed' | 'remaining'>('all')
   const [page, setPage] = useState(0)
+  const [savedNotice, setSavedNotice] = useState<string | null>(null)
+
+  const savePatch = (patch: Partial<AcademicProfile>) => {
+    update(patch)
+    setSavedNotice('Changes saved in this browser.')
+    window.setTimeout(() => setSavedNotice(null), 2500)
+  }
 
   const toggleCourse = (courseId: string) => {
     const set = new Set(profile.completedCourseIds)
     if (set.has(courseId)) set.delete(courseId)
     else set.add(courseId)
-    update({ completedCourseIds: [...set] })
+    savePatch({ completedCourseIds: [...set] })
   }
 
   const departments = useMemo(() => {
@@ -108,7 +132,15 @@ function AcademicProfileEditor({
         title="Academic Profile"
         description="Searchable course manager with department and completion filters. Data stays in localStorage."
       />
-      <div className="mb-4 flex flex-wrap gap-2">
+      {savedNotice ? (
+        <p className="mb-3 rounded-lg border border-teal-200 bg-teal-50 px-3 py-2 text-sm text-teal-950 dark:border-teal-800 dark:bg-teal-950/40 dark:text-teal-100" role="status">
+          {savedNotice}
+        </p>
+      ) : null}
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <Link to="/onboarding" className="tpl-btn-primary text-xs">
+          Create Profile
+        </Link>
         {dashboard.profiles.map((p) => (
           <button
             key={p.id}
@@ -119,6 +151,7 @@ function AcademicProfileEditor({
             }`}
           >
             {p.label}
+            {p.synthetic ? ' (demo)' : ''}
           </button>
         ))}
       </div>
@@ -140,9 +173,15 @@ function AcademicProfileEditor({
               onChange={(e) => update({ name: e.target.value })}
             />
           </label>
-          {profile.synthetic ? (
-            <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">Synthetic demo profile</p>
-          ) : null}
+          <p className="mt-2">
+            <span className={profileKindBadgeClass(profile.synthetic)}>{profile.synthetic ? 'Synthetic demo' : 'Personal'}</span>
+          </p>
+          <p className="mt-2 text-xs tpl-muted">
+            Checked courses count as attempted/completed for auditing. F, W, and incomplete grades do not earn pathway credit.
+            Repeat attempts use the latest grade unless you maintain a full attempt history in{' '}
+            <code className="text-[10px]">gradeAttemptsByCourse</code> in exported JSON — the default form does not track every
+            retake separately.
+          </p>
         </Card>
         <Card title="Transfer targets">
           <label className="block text-sm">

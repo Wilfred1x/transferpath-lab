@@ -16,12 +16,12 @@ function groupTitle(group: RequirementGroup, completed: Set<string>): { title: s
     const pick = satisfiedOneOf(group, completed)
     if (pick) {
       return {
-        title: `Choose ${n} of ${opts} (OR)`,
+        title: `Choose one of these courses (${n} of ${opts})`,
         subtitle: 'Satisfied via completed course below',
       }
     }
     return {
-      title: `Choose ${n} of ${opts} (OR)`,
+      title: `Choose one of these courses (${n} of ${opts})`,
       subtitle: `Choose ${n} remaining — complete any one option`,
     }
   }

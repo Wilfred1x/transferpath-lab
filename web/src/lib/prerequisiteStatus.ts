@@ -9,9 +9,9 @@ export function prerequisiteStatusLabel(status: PrerequisiteStatus | string | un
     case 'verified_none':
       return 'No prerequisites (verified)'
     case 'unverified_missing':
-      return 'Prerequisite data unverified — confirm in official BHCC catalog'
+      return 'Prerequisite Information Not Verified'
     default:
-      return 'Prerequisite data unverified — confirm in official BHCC catalog'
+      return 'Prerequisite Information Not Verified'
   }
 }
 
