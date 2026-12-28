@@ -24,9 +24,14 @@ export function TransferTracker() {
   const { activeProfile } = useProfile()
   const [checklist, setChecklist] = useState<Record<string, boolean>>({})
 
+  const profileId = activeProfile?.id ?? null
   useEffect(() => {
-    if (activeProfile) setChecklist(loadTransferChecklist(activeProfile.id))
-  }, [activeProfile?.id])
+    if (!profileId) return
+    const timer = window.setTimeout(() => {
+      setChecklist(loadTransferChecklist(profileId))
+    }, 0)
+    return () => window.clearTimeout(timer)
+  }, [profileId])
 
   const persistChecklist = (next: Record<string, boolean>) => {
     setChecklist(next)

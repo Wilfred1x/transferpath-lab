@@ -7,6 +7,7 @@ export function normalizeGrade(grade: string | undefined | null): string {
   const g = grade.trim().toUpperCase().replace(/\s/g, '')
   if (g === '' || g === 'IP' || g === 'IN_PROGRESS' || g === 'INPROGRESS') return 'IP'
   if (g === 'W' || g === 'WD' || g === 'WITHDRAW' || g === 'WITHDRAWN') return 'W'
+  if (g === 'I' || g === 'INC' || g === 'INCOMPLETE') return 'I'
   const m = /^([A-F])([+-])?$/.exec(g)
   if (m) return `${m[1]}${m[2] ?? ''}`
   return g
@@ -28,9 +29,13 @@ export function isInProgress(grade: string | undefined | null): boolean {
   return normalizeGrade(grade) === 'IP'
 }
 
+export function isIncomplete(grade: string | undefined | null): boolean {
+  return normalizeGrade(grade) === 'I'
+}
+
 export function gradePasses(grade: string | undefined | null, minGrade?: string | null): boolean {
   const g = normalizeGrade(grade)
-  if (!g || g === 'W' || g === 'F' || g === 'IP') return false
+  if (!g || g === 'W' || g === 'F' || g === 'IP' || g === 'I') return false
   if (minGrade) {
     const gi = gradeIndex(g)
     const mi = gradeIndex(minGrade)
@@ -57,6 +62,7 @@ export function courseCountsTowardDegree(course: CourseCreditFlags): boolean {
 export function attemptStatus(grade: string | undefined | null, planned = false): string {
   if (planned) return 'planned'
   if (isInProgress(grade)) return 'in_progress'
+  if (isIncomplete(grade)) return 'incomplete'
   if (isWithdrawn(grade)) return 'withdrawn'
   if (isFailing(grade)) return 'failed'
   if (grade && gradePasses(grade)) return 'completed'

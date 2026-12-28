@@ -108,6 +108,38 @@ export function projectTransferCosts(
     universityCreditsPerSemester?: number
   },
 ): CostProjection {
+  if (
+    params.ccTerms < 0 ||
+    params.ccCreditsPerTerm < 0 ||
+    params.universityYears < 0 ||
+    (params.universityCreditsPerYear != null && params.universityCreditsPerYear < 0) ||
+    (params.universityCreditsPerSemester != null && params.universityCreditsPerSemester < 0)
+  ) {
+    return {
+      communityCollegeId: params.communityCollegeId,
+      universityId: params.universityId,
+      ccPerCreditUsd: null,
+      uniPerCreditUsd: null,
+      uniFullTimeSemesterUsd: null,
+      uniAnnualTuition: null,
+      uniPricingMethod: 'none',
+      uniBillingMethodLabel: null,
+      ccTuitionLabel: null,
+      uniTuitionLabel: null,
+      ccCredits: 0,
+      uniCredits: 0,
+      universitySemesters: 0,
+      universityCreditsPerSemester: 0,
+      ccCostUsd: null,
+      uniCostUsd: null,
+      totalCostUsd: null,
+      costEstimateComplete: false,
+      uniTuitionWarning: null,
+      disclaimer: '',
+      error: 'Inputs cannot be negative. Enter zero or positive values.',
+    }
+  }
+
   const byId = Object.fromEntries(institutions.map((i) => [i.id, i]))
   const cc = byId[params.communityCollegeId]
   const uni = byId[params.universityId]

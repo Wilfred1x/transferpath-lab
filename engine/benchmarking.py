@@ -26,6 +26,10 @@ def _term_sentinel(sched: dict[str, Any]) -> bool:
     return bool(unscheduled) and terms >= TERM_SENTINEL_THRESHOLD - 1
 
 
+def _scheduled_credits(sched: dict[str, Any]) -> float:
+    return float(sum(t.get("credits", 0) for t in sched.get("terms", [])))
+
+
 def _schedule_cost(rate: float | None, sched: dict[str, Any]) -> float | None:
     if rate is None:
         return None
@@ -33,8 +37,8 @@ def _schedule_cost(rate: float | None, sched: dict[str, Any]) -> float | None:
         return None
     if not sched.get("feasible"):
         return None
-    terms = len(sched.get("terms", []))
-    return terms * 12 * rate
+    # Use actual scheduled credits rather than assuming 12 cr/term for part-time plans.
+    return round(_scheduled_credits(sched) * rate, 2)
 
 
 def _pool(catalog: dict[str, Any], filt: str | None) -> list[str]:
@@ -141,6 +145,14 @@ def run_benchmarks(
                 "advanced_cost_usd": adv_cost,
                 "course_pool_filter": pool_label,
                 "course_pool_size": len(pool),
+                "remaining_pool_size": len(remaining),
+                "remaining_pool_credits": sum(
+                    float(c.get("credits", 0))
+                    for c in catalog.get("courses", [])
+                    if c["id"] in remaining
+                ),
+                "baseline_scheduled_credits": _scheduled_credits(baseline),
+                "advanced_scheduled_credits": _scheduled_credits(advanced),
                 "term_horizon_sentinel": baseline_sentinel or advanced_sentinel,
                 "baseline_runtime_ms": round(baseline_ms, 2),
                 "advanced_runtime_ms": round(advanced_ms, 2),

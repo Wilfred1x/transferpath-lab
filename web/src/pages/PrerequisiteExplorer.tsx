@@ -317,7 +317,7 @@ function PrereqGraphView({
     <>
       <PageHeader
         title="Prerequisite Explorer"
-        description="Explore prerequisite chains for your active pathway, a department, or a single course. The full 330-course catalog is not drawn at once."
+        description="Explore prerequisite chains for your active pathway, a department, or a single course. The full 333-course catalog is not drawn at once."
       />
       <Card title="View & filters" className="mb-4">
         <div className="flex flex-wrap gap-4 text-sm">

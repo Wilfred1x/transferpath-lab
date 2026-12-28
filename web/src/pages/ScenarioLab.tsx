@@ -59,7 +59,7 @@ export function ScenarioLab() {
                   min={1}
                   className="mt-1 w-full rounded border px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
                   value={ccTerms}
-                  onChange={(e) => setCcTerms(Number(e.target.value))}
+                  onChange={(e) => setCcTerms(Math.max(1, Number(e.target.value)))}
                 />
               </label>
               <label className="text-sm">
@@ -69,7 +69,7 @@ export function ScenarioLab() {
                   min={1}
                   className="mt-1 w-full rounded border px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
                   value={ccCredits}
-                  onChange={(e) => setCcCredits(Number(e.target.value))}
+                  onChange={(e) => setCcCredits(Math.max(1, Number(e.target.value)))}
                 />
               </label>
               <label className="text-sm">
@@ -80,7 +80,7 @@ export function ScenarioLab() {
                   step={0.5}
                   className="mt-1 w-full rounded border px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
                   value={uniYears}
-                  onChange={(e) => setUniYears(Number(e.target.value))}
+                  onChange={(e) => setUniYears(Math.max(0, Number(e.target.value)))}
                 />
               </label>
               <label className="text-sm">
@@ -111,7 +111,7 @@ export function ScenarioLab() {
                   disabled={!summer}
                   className="mt-1 w-full rounded border px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
                   value={summerTerms}
-                  onChange={(e) => setSummerTerms(Number(e.target.value))}
+                  onChange={(e) => setSummerTerms(Math.max(0, Number(e.target.value)))}
                 />
               </label>
               <label className="text-sm md:col-span-2">
@@ -121,7 +121,7 @@ export function ScenarioLab() {
                   min={0}
                   className="mt-1 w-full rounded border px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
                   value={oppCost}
-                  onChange={(e) => setOppCost(Number(e.target.value))}
+                  onChange={(e) => setOppCost(Math.max(0, Number(e.target.value)))}
                 />
               </label>
             </div>

@@ -18,6 +18,10 @@ type ExtendedRow = BenchmarkRow & {
   scenario_status?: string
   declared_status?: string
   course_pool_size?: number
+  remaining_pool_size?: number
+  remaining_pool_credits?: number
+  baseline_scheduled_credits?: number
+  advanced_scheduled_credits?: number
 }
 
 export function ResearchLab() {
@@ -55,14 +59,18 @@ export function ResearchLab() {
 
   const exportCsv = () => {
     const header =
-      'scenario_id,archetype,scenario_status,baseline_terms,advanced_terms,term_horizon_sentinel,baseline_cost_usd,advanced_cost_usd,course_pool_filter'
+      'scenario_id,archetype,scenario_status,course_pool_size,remaining_pool_credits,baseline_terms,advanced_terms,baseline_scheduled_credits,advanced_scheduled_credits,term_horizon_sentinel,baseline_cost_usd,advanced_cost_usd,course_pool_filter'
     const lines = filteredTable.map((r) =>
       [
         r.scenario_id,
         r.archetype,
         r.scenario_status ?? '',
+        r.course_pool_size ?? '',
+        r.remaining_pool_credits ?? '',
         r.baseline_terms,
         r.advanced_terms,
+        r.baseline_scheduled_credits ?? '',
+        r.advanced_scheduled_credits ?? '',
         isTermSentinel(r),
         r.baseline_cost_usd ?? '',
         r.advanced_cost_usd ?? '',
@@ -85,9 +93,10 @@ export function ResearchLab() {
             description="Reproducible baseline vs optimizer benchmarks on synthetic fictional scenarios (v1.1.1)."
           />
           <p className="text-xs text-amber-800 dark:text-amber-200">
-            Synthetic scenarios only — not real students. Valid runs use scoped pathway or subject pools (not full
-            catalog). Runs that hit the {SCHEDULER_HORIZON_TERMS}-term scheduler horizon are classified as{' '}
-            <code>incomplete_cutoff</code> and excluded from comparison charts.
+            Synthetic scenarios only — not real students. Valid runs use scoped pathway or subject pools (5–15 courses;
+            <strong> not identical credit totals across archetypes</strong>). BHCC costs use actual scheduled credits
+            &times; published per-credit rate (not flat 12 cr/term). Runs hitting the {SCHEDULER_HORIZON_TERMS}-term
+            horizon are classified as <code>incomplete_cutoff</code> and excluded from comparison charts.
           </p>
           {sentinels.length > 0 ? (
             <Card title="41-term horizon sentinels" className="mt-4 border-amber-300 dark:border-amber-800">
@@ -155,8 +164,8 @@ export function ResearchLab() {
                     <th className="p-1">Status</th>
                     <th className="p-1">Baseline terms</th>
                     <th className="p-1">Sentinel</th>
-                    <th className="p-1">Pool</th>
-                    <th className="p-1">Baseline cost</th>
+                    <th className="p-1">Pool (n / cr)</th>
+                    <th className="p-1">Baseline cost (actual cr)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -173,8 +182,8 @@ export function ResearchLab() {
                       </td>
                       <td className="p-1 tabular-nums">{r.baseline_terms}</td>
                       <td className="p-1">{isTermSentinel(r) ? 'yes' : 'no'}</td>
-                      <td className="p-1">{r.course_pool_filter}</td>
-                      <td className="p-1 tabular-nums">{r.baseline_cost_usd ?? '—'}</td>
+                      <td className="p-1">{r.course_pool_filter} ({r.course_pool_size ?? '—'} / {r.remaining_pool_credits ?? '—'} cr)</td>
+                      <td className="p-1 tabular-nums">{r.baseline_cost_usd != null ? `$${r.baseline_cost_usd.toLocaleString()}` : '—'}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -16,6 +16,8 @@ def normalize_grade(grade: str | None) -> str:
         return "IP"
     if g in {"W", "WD", "WITHDRAW", "WITHDRAWN"}:
         return "W"
+    if g in {"I", "INC", "INCOMPLETE"}:
+        return "I"
     m = re.match(r"^([A-F])([+-])?$", g)
     if m:
         letter, suffix = m.group(1), m.group(2) or ""
@@ -44,10 +46,14 @@ def is_in_progress(grade: str | None) -> bool:
     return normalize_grade(grade) == "IP"
 
 
+def is_incomplete(grade: str | None) -> bool:
+    return normalize_grade(grade) == "I"
+
+
 def grade_passes(grade: str | None, *, min_grade: str | None = None) -> bool:
     """Passing attempt: not F/W/IP/empty; meets optional minimum letter grade."""
     g = normalize_grade(grade)
-    if not g or g in {"W", "F", "IP"}:
+    if not g or g in {"W", "F", "IP", "I"}:
         return False
     if min_grade:
         mg = normalize_grade(min_grade)
@@ -74,6 +80,8 @@ def attempt_status(grade: str | None, *, planned: bool = False) -> str:
         return "planned"
     if is_in_progress(grade):
         return "in_progress"
+    if is_incomplete(grade):
+        return "incomplete"
     if is_withdrawn(grade):
         return "withdrawn"
     if is_failing(grade):
