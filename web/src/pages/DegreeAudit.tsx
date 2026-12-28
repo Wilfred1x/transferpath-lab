@@ -52,7 +52,7 @@ export function DegreeAuditPage() {
             return (c?.prerequisite_status ?? 'unverified_missing') === 'unverified_missing'
           })
           const pathway = data.pathways.find((p) => p.id === activeProfile.pathwayId)
-          const eqPathway = resolveEquivalencyPathwayId(activeProfile.pathwayId)
+          const eqPathway = !mismatch ? resolveEquivalencyPathwayId(activeProfile.pathwayId) : null
           const spec = eqPathway ? data.pathwayRequirements.pathways[eqPathway] : undefined
 
           return (

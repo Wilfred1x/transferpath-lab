@@ -5,6 +5,7 @@ import { Card } from '../components/Card'
 import { RequirementGroupsPanel } from '../components/RequirementGroupsPanel'
 import { useProfile } from '../hooks/useProfile'
 import { runDegreeAudit } from '../engine/degreeAudit'
+import { passingCompletedSet } from '../engine/academicProgress'
 import { degreeAuditInput } from '../engine/auditContext'
 import { PathwayMismatchBanner } from '../components/PathwayMismatchBanner'
 import { filterEquivalencies } from '../engine/equivalencies'
@@ -47,7 +48,22 @@ export function TransferTracker() {
           ? filterEquivalencies(data.equivalencies, { destinationInstitutionId: destId })
           : []
 
-        const eqPathway = resolveEquivalencyPathwayId(activeProfile?.pathwayId ?? null)
+        const passingCompleted = activeProfile
+          ? passingCompletedSet(
+              new Set(activeProfile.completedCourseIds),
+              activeProfile.grades,
+              { attemptsByCourse: activeProfile?.gradeAttemptsByCourse },
+            )
+          : new Set<string>()
+        const incompatible = Boolean(
+          audit &&
+            activeProfile?.pathwayId &&
+            (!audit.destinationPathwayCompatibility.compatible || audit.equivalencySuppressed),
+        )
+        const eqPathway =
+          activeProfile?.pathwayId && !incompatible
+            ? resolveEquivalencyPathwayId(activeProfile.pathwayId)
+            : null
         const spec = eqPathway ? data.pathwayRequirements.pathways[eqPathway] : undefined
 
         return (
@@ -132,7 +148,7 @@ export function TransferTracker() {
                 <RequirementGroupsPanel
                   spec={spec}
                   courses={data.courses}
-                  completedCourseIds={new Set(activeProfile?.completedCourseIds ?? [])}
+                  completedCourseIds={passingCompleted}
                 />
               </div>
             ) : null}

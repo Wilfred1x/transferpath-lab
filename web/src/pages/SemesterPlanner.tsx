@@ -9,6 +9,7 @@ import { runDegreeAudit } from '../engine/degreeAudit'
 import { degreeAuditInput } from '../engine/auditContext'
 import { passingCompletedSet } from '../engine/academicProgress'
 import { validateSemesterPlan } from '../engine/planValidation'
+import { scheduleCourses } from '../engine/scheduler'
 import { buildPlannerHeuristicBanner } from '../engine/plannerHeuristic'
 import type { Course, EquivalencyRecord, PlannedTerm } from '../types/data'
 import { prerequisiteStatusLabel } from '../lib/prerequisiteStatus'
@@ -37,6 +38,7 @@ function SemesterPlannerInner({
   const { activeProfile, upsertProfile } = useProfile()
   const [dragCourseId, setDragCourseId] = useState<string | null>(null)
   const [focusedCourse, setFocusedCourse] = useState<string | null>(null)
+  const [scheduleError, setScheduleError] = useState<string | null>(null)
 
   if (!activeProfile) {
     return (
@@ -207,18 +209,57 @@ function SemesterPlannerInner({
           type="button"
           className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm dark:border-zinc-600"
           onClick={() => {
-            const seeded = audit.remainingCourseIds.length
-              ? [
-                  { ...newTerm(0), label: 'Fall', courseIds: audit.remainingCourseIds.slice(0, 2) },
-                  { ...newTerm(1), label: 'Spring', courseIds: audit.remainingCourseIds.slice(2) },
-                ]
-              : [newTerm(0)]
-            persistTerms(seeded)
+            setScheduleError(null)
+            if (!audit.remainingCourseIds.length) {
+              setScheduleError('No remaining pathway courses to schedule.')
+              return
+            }
+            const generated = scheduleCourses(courses, audit.remainingCourseIds, {
+              maxCreditsPerTerm: maxCredits,
+              completedCourseIds: [...passingCompleted],
+              completedGrades: activeProfile.grades,
+            })
+            if (!generated.feasible) {
+              const detail =
+                generated.message ?? 'Prerequisites or credit limit make scheduling infeasible.'
+              setScheduleError(
+                `Cannot generate valid schedule: ${detail} Existing plan was not modified.`,
+              )
+              return
+            }
+            const nextTerms: PlannedTerm[] = generated.terms.map((t, idx) => ({
+              ...newTerm(idx),
+              label: idx % 2 === 0 ? `Term ${idx + 1} (Fall)` : `Term ${idx + 1} (Spring)`,
+              courseIds: t.courseIds,
+            }))
+            const check = validateSemesterPlan(
+              courses,
+              passingCompleted,
+              nextTerms.map((t) => t.courseIds),
+              maxCredits,
+            )
+            if (!check.valid) {
+              const blocking = check.issues
+                .filter((i) => i.severity === 'error')
+                .slice(0, 3)
+                .map((i) => i.message)
+                .join(' ')
+              setScheduleError(
+                `Generated schedule failed validation and was not saved: ${blocking || 'constraint violation.'}`,
+              )
+              return
+            }
+            persistTerms(nextTerms)
           }}
         >
           Generate Suggested Schedule
         </button>
       </div>
+      {scheduleError ? (
+        <div className="mb-4">
+          <ErrorAlert title="Suggested schedule not applied" message={scheduleError} />
+        </div>
+      ) : null}
       <div className="grid gap-4 lg:grid-cols-3">
         <Card title="Courses to Schedule" className="lg:col-span-1">
           <ul className="space-y-1 text-sm" aria-label="Courses not yet placed in a term">

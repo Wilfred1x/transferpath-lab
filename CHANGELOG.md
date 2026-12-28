@@ -7,6 +7,12 @@
 - **After:** **298** `verified`, **35** `verified_none`, **0** `unverified_missing` (**333/333**). Each row includes `prerequisite_verification_source_url`, `prereq_raw`, and AST edges parsed via `engine/catalog_prerequisite_parser.py`.
 - Expanded parser for BHCC prose (`; or` / `; and`, trailing minimum-grade qualifiers, certificate credit gates as `PERMISSION`, grade “or higher” masking).
 
+### Final critical bug fixes
+- **Semester Planner (`Generate Suggested Schedule`):** Replaced naive `slice(0, 2)` / `slice(2)` seeding with constraint-aware `scheduleCourses()` + pre-save `validateSemesterPlan()` check. Respects `maxCreditsPerTerm`, prerequisite sequencing (e.g., `MAT-282` strictly before `MAT-283`), creates additional terms as needed, and refuses to overwrite an existing plan when infeasible.
+- **Failed-grade requirement tracking:** Fixed `TransferTracker.tsx` passing raw `completedCourseIds` to `RequirementGroupsPanel` (now passes `passingCompletedSet(...)` so `F`, `W`, `I`, `INC`, `IP`, and below-threshold grades never render as `Satisfied` / `Completed`). Unified `PrerequisiteExplorer.tsx` node completion coloring with `passingCompletedSet(...)`.
+- **Incompatible destination/pathway suppression:** Gated `spec` / `RequirementGroupsPanel` in both `TransferTracker.tsx` and `DegreeAudit.tsx` on `destinationPathwayCompatibility.compatible && !equivalencySuppressed` so incompatible UMass courses are suppressed when destination is changed (e.g., to `MIT`).
+- **Version metadata sync:** Updated `pyproject.toml` and `CITATION.cff` to `1.3.5`.
+
 ### Data and publications
 - Regenerated validation report, benchmarks (**6/13** pairwise comparable scenarios after stricter prereq graph), six PDFs + Markdown briefs, and synced `web/public/data/` and `web/public/publications/`.
 

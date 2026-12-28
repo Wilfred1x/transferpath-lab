@@ -1,3 +1,4 @@
+import { passingCompletedSet } from '../engine/academicProgress'
 import { useEffect, useMemo, useRef, useState, type MutableRefObject, type RefObject } from 'react'
 import cytoscape, { type Core } from 'cytoscape'
 import { DataGate } from '../components/DataGate'
@@ -102,7 +103,11 @@ export function PrerequisiteExplorer() {
         const criticalIds = focusId
           ? new Set(criticalPathToTarget(filtered, focusId))
           : undefined
-        const completed = new Set(activeProfile?.completedCourseIds ?? [])
+        const completed = passingCompletedSet(
+          new Set(activeProfile?.completedCourseIds ?? []),
+          activeProfile?.grades ?? {},
+          { attemptsByCourse: activeProfile?.gradeAttemptsByCourse },
+        )
         const remainingSet = new Set(remaining)
 
         const statusById = new Map<string, NodeStatusClass>()
