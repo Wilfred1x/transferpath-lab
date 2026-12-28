@@ -1,0 +1,3259 @@
+{
+  "catoid": 15,
+  "source_url": "https://catalog.bhcc.edu/content.php?catoid=15&expand=1&navoid=787&print=",
+  "built_at": "2026-12-28T08:52:00+00:00",
+  "codes": {
+    "ACC-101": {
+      "coid": 13043,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13043"
+    },
+    "ACC-102": {
+      "coid": 13044,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13044"
+    },
+    "ACC-104": {
+      "coid": 13052,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13052"
+    },
+    "ACC-105": {
+      "coid": 13047,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13047"
+    },
+    "ACC-107": {
+      "coid": 13050,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13050"
+    },
+    "ACC-201": {
+      "coid": 13045,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13045"
+    },
+    "ACC-202": {
+      "coid": 13046,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13046"
+    },
+    "ACC-203": {
+      "coid": 13053,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13053"
+    },
+    "ACC-204": {
+      "coid": 13054,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13054"
+    },
+    "ACC-205": {
+      "coid": 13048,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13048"
+    },
+    "ACC-207": {
+      "coid": 13041,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13041"
+    },
+    "ACC-216": {
+      "coid": 13042,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13042"
+    },
+    "AHE-095": {
+      "coid": 13060,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13060"
+    },
+    "AHE-101": {
+      "coid": 13066,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13066"
+    },
+    "AHE-102": {
+      "coid": 13067,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13067"
+    },
+    "AHE-104": {
+      "coid": 13069,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13069"
+    },
+    "AHE-106": {
+      "coid": 13055,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13055"
+    },
+    "AHE-110": {
+      "coid": 13061,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13061"
+    },
+    "AHE-111": {
+      "coid": 13062,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13062"
+    },
+    "AHE-112": {
+      "coid": 13063,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13063"
+    },
+    "AHE-115": {
+      "coid": 13070,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13070"
+    },
+    "AHE-117": {
+      "coid": 13065,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13065"
+    },
+    "AHE-120": {
+      "coid": 13910,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13910"
+    },
+    "AHE-201": {
+      "coid": 13056,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13056"
+    },
+    "AHE-205": {
+      "coid": 13058,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13058"
+    },
+    "AHE-206": {
+      "coid": 13059,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13059"
+    },
+    "AHE-209": {
+      "coid": 13064,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13064"
+    },
+    "AHE-220": {
+      "coid": 13911,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13911"
+    },
+    "AHE-221": {
+      "coid": 13912,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13912"
+    },
+    "AHE-299": {
+      "coid": 13068,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13068"
+    },
+    "ARB-101": {
+      "coid": 13071,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13071"
+    },
+    "ARB-102": {
+      "coid": 13072,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13072"
+    },
+    "AST-102": {
+      "coid": 13073,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13073"
+    },
+    "BIO-105": {
+      "coid": 13083,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13083"
+    },
+    "BIO-108": {
+      "coid": 13807,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13807"
+    },
+    "BIO-111": {
+      "coid": 13074,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13074"
+    },
+    "BIO-115": {
+      "coid": 13075,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13075"
+    },
+    "BIO-120": {
+      "coid": 13088,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13088"
+    },
+    "BIO-195": {
+      "coid": 13079,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13079"
+    },
+    "BIO-196": {
+      "coid": 13080,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13080"
+    },
+    "BIO-203": {
+      "coid": 13081,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13081"
+    },
+    "BIO-204": {
+      "coid": 13082,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13082"
+    },
+    "BIO-205": {
+      "coid": 13076,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13076"
+    },
+    "BIO-207": {
+      "coid": 13077,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13077"
+    },
+    "BIO-208": {
+      "coid": 13078,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13078"
+    },
+    "BIO-210": {
+      "coid": 13084,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13084"
+    },
+    "BIO-261": {
+      "coid": 13087,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13087"
+    },
+    "BIO-262": {
+      "coid": 13086,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13086"
+    },
+    "BIO-270": {
+      "coid": 13085,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13085"
+    },
+    "BME-100": {
+      "coid": 13800,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13800"
+    },
+    "BME-200": {
+      "coid": 13091,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13091"
+    },
+    "BUS-101": {
+      "coid": 13040,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13040"
+    },
+    "BUS-106": {
+      "coid": 13093,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13093"
+    },
+    "BUS-111": {
+      "coid": 13095,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13095"
+    },
+    "BUS-201": {
+      "coid": 13092,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13092"
+    },
+    "BUS-207": {
+      "coid": 13094,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13094"
+    },
+    "CHM-120": {
+      "coid": 13099,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13099"
+    },
+    "CHM-121": {
+      "coid": 13802,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13802"
+    },
+    "CHM-151": {
+      "coid": 13096,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13096"
+    },
+    "CHM-201": {
+      "coid": 13808,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13808"
+    },
+    "CHM-202": {
+      "coid": 13801,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13801"
+    },
+    "CHM-251": {
+      "coid": 13097,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13097"
+    },
+    "CHM-252": {
+      "coid": 13098,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13098"
+    },
+    "CHN-101": {
+      "coid": 13100,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13100"
+    },
+    "CHN-102": {
+      "coid": 13101,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13101"
+    },
+    "CIT-101": {
+      "coid": 13124,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13124"
+    },
+    "CIT-102": {
+      "coid": 13136,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13136"
+    },
+    "CIT-110": {
+      "coid": 13125,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13125"
+    },
+    "CIT-113": {
+      "coid": 13129,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13129"
+    },
+    "CIT-118": {
+      "coid": 13126,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13126"
+    },
+    "CIT-121": {
+      "coid": 13108,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13108"
+    },
+    "CIT-122": {
+      "coid": 13860,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13860"
+    },
+    "CIT-128": {
+      "coid": 13127,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13127"
+    },
+    "CIT-130": {
+      "coid": 13142,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13142"
+    },
+    "CIT-133": {
+      "coid": 13128,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13128"
+    },
+    "CIT-137": {
+      "coid": 13135,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13135"
+    },
+    "CIT-162": {
+      "coid": 13137,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13137"
+    },
+    "CIT-167": {
+      "coid": 13138,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13138"
+    },
+    "CIT-182": {
+      "coid": 13116,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13116"
+    },
+    "CIT-183": {
+      "coid": 13133,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13133"
+    },
+    "CIT-187": {
+      "coid": 13141,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13141"
+    },
+    "CIT-211": {
+      "coid": 13102,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13102"
+    },
+    "CIT-216": {
+      "coid": 13121,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13121"
+    },
+    "CIT-218": {
+      "coid": 13122,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13122"
+    },
+    "CIT-219": {
+      "coid": 13123,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13123"
+    },
+    "CIT-220": {
+      "coid": 13110,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13110"
+    },
+    "CIT-221": {
+      "coid": 13109,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13109"
+    },
+    "CIT-223": {
+      "coid": 13111,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13111"
+    },
+    "CIT-230": {
+      "coid": 13105,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13105"
+    },
+    "CIT-233": {
+      "coid": 13117,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13117"
+    },
+    "CIT-234": {
+      "coid": 13118,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13118"
+    },
+    "CIT-245": {
+      "coid": 13106,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13106"
+    },
+    "CIT-250": {
+      "coid": 13119,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13119"
+    },
+    "CIT-262": {
+      "coid": 13112,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13112"
+    },
+    "CIT-264": {
+      "coid": 13824,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13824"
+    },
+    "CIT-267": {
+      "coid": 13139,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13139"
+    },
+    "CIT-268": {
+      "coid": 13143,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13143"
+    },
+    "CIT-270": {
+      "coid": 13120,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13120"
+    },
+    "CIT-271": {
+      "coid": 13114,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13114"
+    },
+    "CIT-273": {
+      "coid": 13130,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13130"
+    },
+    "CIT-275": {
+      "coid": 13131,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13131"
+    },
+    "CIT-276": {
+      "coid": 13861,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13861"
+    },
+    "CIT-277": {
+      "coid": 13140,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13140"
+    },
+    "CIT-278": {
+      "coid": 13812,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13812"
+    },
+    "CIT-279": {
+      "coid": 13825,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13825"
+    },
+    "CIT-282": {
+      "coid": 13103,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13103"
+    },
+    "CIT-288": {
+      "coid": 13134,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13134"
+    },
+    "CIT-299C": {
+      "coid": 13104,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13104"
+    },
+    "CIT-299N": {
+      "coid": 13115,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13115"
+    },
+    "CMT-101": {
+      "coid": 13144,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13144"
+    },
+    "CMT-103": {
+      "coid": 13145,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13145"
+    },
+    "CMT-111": {
+      "coid": 13146,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13146"
+    },
+    "CMT-113": {
+      "coid": 13147,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13147"
+    },
+    "CMT-117": {
+      "coid": 13148,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13148"
+    },
+    "CMT-119": {
+      "coid": 13149,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13149"
+    },
+    "CMT-121": {
+      "coid": 13150,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13150"
+    },
+    "CMT-123": {
+      "coid": 13151,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13151"
+    },
+    "CMT-125": {
+      "coid": 13156,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13156"
+    },
+    "CMT-129": {
+      "coid": 13163,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13163"
+    },
+    "CMT-217": {
+      "coid": 13158,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13158"
+    },
+    "CMT-223": {
+      "coid": 13152,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13152"
+    },
+    "CMT-225": {
+      "coid": 13167,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13167"
+    },
+    "CMT-227": {
+      "coid": 13168,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13168"
+    },
+    "CMT-228": {
+      "coid": 13165,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13165"
+    },
+    "CMT-229": {
+      "coid": 13153,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13153"
+    },
+    "CMT-231": {
+      "coid": 13154,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13154"
+    },
+    "CMT-232": {
+      "coid": 13159,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13159"
+    },
+    "CMT-233": {
+      "coid": 13160,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13160"
+    },
+    "CMT-235": {
+      "coid": 13169,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13169"
+    },
+    "CMT-241": {
+      "coid": 13157,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13157"
+    },
+    "CMT-249": {
+      "coid": 13164,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13164"
+    },
+    "CMT-250": {
+      "coid": 13166,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13166"
+    },
+    "CMT-299": {
+      "coid": 13155,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13155"
+    },
+    "COM-101": {
+      "coid": 13170,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13170"
+    },
+    "COM-102": {
+      "coid": 13171,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13171"
+    },
+    "COM-110": {
+      "coid": 13172,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13172"
+    },
+    "COM-171": {
+      "coid": 13179,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13179"
+    },
+    "COM-172": {
+      "coid": 13913,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13913"
+    },
+    "COM-210": {
+      "coid": 13178,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13178"
+    },
+    "COM-211": {
+      "coid": 13918,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13918"
+    },
+    "COM-212": {
+      "coid": 13917,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13917"
+    },
+    "COM-241": {
+      "coid": 13174,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13174"
+    },
+    "COM-242": {
+      "coid": 13175,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13175"
+    },
+    "COM-250": {
+      "coid": 13177,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13177"
+    },
+    "COM-254": {
+      "coid": 13173,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13173"
+    },
+    "COM-272": {
+      "coid": 13916,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13916"
+    },
+    "COM-299": {
+      "coid": 13849,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13849"
+    },
+    "CRJ-101": {
+      "coid": 13188,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13188"
+    },
+    "CRJ-102": {
+      "coid": 13185,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13185"
+    },
+    "CRJ-103": {
+      "coid": 13180,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13180"
+    },
+    "CRJ-107": {
+      "coid": 13181,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13181"
+    },
+    "CRJ-117": {
+      "coid": 13193,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13193"
+    },
+    "CRJ-202": {
+      "coid": 13183,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13183"
+    },
+    "CRJ-203": {
+      "coid": 13184,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13184"
+    },
+    "CRJ-208": {
+      "coid": 13189,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13189"
+    },
+    "CRJ-209": {
+      "coid": 13192,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13192"
+    },
+    "CRJ-210": {
+      "coid": 13190,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13190"
+    },
+    "CRJ-211": {
+      "coid": 13191,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13191"
+    },
+    "CRJ-214": {
+      "coid": 13194,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13194"
+    },
+    "CRJ-219": {
+      "coid": 13197,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13197"
+    },
+    "CRJ-225": {
+      "coid": 13198,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13198"
+    },
+    "CRJ-230": {
+      "coid": 13186,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13186"
+    },
+    "CRJ-245": {
+      "coid": 13195,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13195"
+    },
+    "CRJ-275": {
+      "coid": 13196,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13196"
+    },
+    "CRJ-299": {
+      "coid": 13187,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13187"
+    },
+    "CSC-120": {
+      "coid": 13200,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13200"
+    },
+    "CSC-125": {
+      "coid": 13205,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13205"
+    },
+    "CSC-129": {
+      "coid": 13201,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13201"
+    },
+    "CSC-131": {
+      "coid": 13202,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13202"
+    },
+    "CSC-135": {
+      "coid": 13203,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13203"
+    },
+    "CSC-225": {
+      "coid": 13204,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13204"
+    },
+    "CSC-229": {
+      "coid": 13206,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13206"
+    },
+    "CSC-236": {
+      "coid": 13207,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13207"
+    },
+    "CSC-237": {
+      "coid": 13208,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13208"
+    },
+    "CSC-238": {
+      "coid": 13209,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13209"
+    },
+    "CSC-239": {
+      "coid": 13210,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13210"
+    },
+    "CSC-240": {
+      "coid": 13211,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13211"
+    },
+    "CSC-242": {
+      "coid": 13199,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13199"
+    },
+    "CSC-244": {
+      "coid": 13218,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13218"
+    },
+    "CSC-284": {
+      "coid": 13213,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13213"
+    },
+    "CSC-285": {
+      "coid": 13214,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13214"
+    },
+    "CSC-287": {
+      "coid": 13215,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13215"
+    },
+    "CSC-290": {
+      "coid": 13909,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13909"
+    },
+    "CSC-299": {
+      "coid": 13217,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13217"
+    },
+    "CTC-111": {
+      "coid": 13219,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13219"
+    },
+    "CTC-211": {
+      "coid": 13220,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13220"
+    },
+    "CTC-299": {
+      "coid": 13221,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13221"
+    },
+    "CUL-101": {
+      "coid": 13813,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13813"
+    },
+    "CUL-108": {
+      "coid": 13235,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13235"
+    },
+    "CUL-111": {
+      "coid": 13222,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13222"
+    },
+    "CUL-113": {
+      "coid": 13240,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13240"
+    },
+    "CUL-115": {
+      "coid": 13814,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13814"
+    },
+    "CUL-116": {
+      "coid": 13237,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13237"
+    },
+    "CUL-117": {
+      "coid": 13816,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13816"
+    },
+    "CUL-119": {
+      "coid": 13233,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13233"
+    },
+    "CUL-125": {
+      "coid": 13815,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13815"
+    },
+    "CUL-126": {
+      "coid": 13863,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13863"
+    },
+    "CUL-135": {
+      "coid": 13817,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13817"
+    },
+    "CUL-208": {
+      "coid": 13236,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13236"
+    },
+    "CUL-211": {
+      "coid": 13227,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13227"
+    },
+    "CUL-215": {
+      "coid": 13818,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13818"
+    },
+    "CUL-216": {
+      "coid": 13238,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13238"
+    },
+    "CUL-217": {
+      "coid": 13234,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13234"
+    },
+    "CUL-219": {
+      "coid": 13862,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13862"
+    },
+    "CUL-225": {
+      "coid": 13819,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13819"
+    },
+    "CUL-235": {
+      "coid": 13820,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13820"
+    },
+    "CUL-241": {
+      "coid": 13245,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13245"
+    },
+    "CUL-243": {
+      "coid": 13241,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13241"
+    },
+    "CUL-245": {
+      "coid": 13821,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13821"
+    },
+    "CUL-247": {
+      "coid": 13244,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13244"
+    },
+    "CUL-249": {
+      "coid": 13242,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13242"
+    },
+    "CUL-299": {
+      "coid": 13822,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13822"
+    },
+    "CUL-299P": {
+      "coid": 13243,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13243"
+    },
+    "ECE-101": {
+      "coid": 13246,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13246"
+    },
+    "ECE-103": {
+      "coid": 13250,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13250"
+    },
+    "ECE-104": {
+      "coid": 13247,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13247"
+    },
+    "ECE-106": {
+      "coid": 13248,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13248"
+    },
+    "ECE-108": {
+      "coid": 13249,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13249"
+    },
+    "ECE-116": {
+      "coid": 13823,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13823"
+    },
+    "ECE-118": {
+      "coid": 13841,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13841"
+    },
+    "ECE-119": {
+      "coid": 13857,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13857"
+    },
+    "ECE-202": {
+      "coid": 13252,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13252"
+    },
+    "ECE-207": {
+      "coid": 13253,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13253"
+    },
+    "ECE-208": {
+      "coid": 13264,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13264"
+    },
+    "ECE-209": {
+      "coid": 13254,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13254"
+    },
+    "ECE-210": {
+      "coid": 13261,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13261"
+    },
+    "ECE-212": {
+      "coid": 13255,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13255"
+    },
+    "ECE-213": {
+      "coid": 13256,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13256"
+    },
+    "ECE-215": {
+      "coid": 13262,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13262"
+    },
+    "ECE-217": {
+      "coid": 13257,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13257"
+    },
+    "ECE-220": {
+      "coid": 13260,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13260"
+    },
+    "ECE-221": {
+      "coid": 13258,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13258"
+    },
+    "ECE-223": {
+      "coid": 13251,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13251"
+    },
+    "ECE-224": {
+      "coid": 13259,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13259"
+    },
+    "ECO-201": {
+      "coid": 13267,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13267"
+    },
+    "ECO-202": {
+      "coid": 13268,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13268"
+    },
+    "ECO-220": {
+      "coid": 13895,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13895"
+    },
+    "EDU-102": {
+      "coid": 13270,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13270"
+    },
+    "EDU-103": {
+      "coid": 13851,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13851"
+    },
+    "EDU-110": {
+      "coid": 13850,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13850"
+    },
+    "EDU-203": {
+      "coid": 13852,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13852"
+    },
+    "EDU-204": {
+      "coid": 13856,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13856"
+    },
+    "EDU-205": {
+      "coid": 13853,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13853"
+    },
+    "EDU-220": {
+      "coid": 13272,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13272"
+    },
+    "ELL-101": {
+      "coid": 13276,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13276"
+    },
+    "ELL-102": {
+      "coid": 13277,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13277"
+    },
+    "ELL-103": {
+      "coid": 13278,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13278"
+    },
+    "ELL-110": {
+      "coid": 13279,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13279"
+    },
+    "ELL-111": {
+      "coid": 13280,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13280"
+    },
+    "ELL-112": {
+      "coid": 13281,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13281"
+    },
+    "ELL-113": {
+      "coid": 13282,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13282"
+    },
+    "ELL-114": {
+      "coid": 13843,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13843"
+    },
+    "EMR-101": {
+      "coid": 13283,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13283"
+    },
+    "EMS-205": {
+      "coid": 13284,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13284"
+    },
+    "EMS-206": {
+      "coid": 13286,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13286"
+    },
+    "EMS-207": {
+      "coid": 13287,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13287"
+    },
+    "EMS-208": {
+      "coid": 13288,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13288"
+    },
+    "EMS-214": {
+      "coid": 13285,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13285"
+    },
+    "EMS-215": {
+      "coid": 13289,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13289"
+    },
+    "EMS-216": {
+      "coid": 13290,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13290"
+    },
+    "EMS-217": {
+      "coid": 13291,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13291"
+    },
+    "EMS-218": {
+      "coid": 13292,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13292"
+    },
+    "EMT-103": {
+      "coid": 13293,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13293"
+    },
+    "ENG-005": {
+      "coid": 13299,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13299"
+    },
+    "ENG-090": {
+      "coid": 13294,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13294"
+    },
+    "ENG-095": {
+      "coid": 13295,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13295"
+    },
+    "ENG-111": {
+      "coid": 13039,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13039"
+    },
+    "ENG-112": {
+      "coid": 13296,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13296"
+    },
+    "ENG-115": {
+      "coid": 13297,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13297"
+    },
+    "ENG-203": {
+      "coid": 13298,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13298"
+    },
+    "ENG-231": {
+      "coid": 13300,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13300"
+    },
+    "ENG-232": {
+      "coid": 13301,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13301"
+    },
+    "ENG-233": {
+      "coid": 13302,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13302"
+    },
+    "ENG-234": {
+      "coid": 13303,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13303"
+    },
+    "ENR-101": {
+      "coid": 13304,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13304"
+    },
+    "ENR-103": {
+      "coid": 13308,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13308"
+    },
+    "ENR-260": {
+      "coid": 13305,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13305"
+    },
+    "ENR-265": {
+      "coid": 13306,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13306"
+    },
+    "ENR-267": {
+      "coid": 13896,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13896"
+    },
+    "ENR-271": {
+      "coid": 13310,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13310"
+    },
+    "ENR-272": {
+      "coid": 13311,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13311"
+    },
+    "ENR-275": {
+      "coid": 13309,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13309"
+    },
+    "ENV-105": {
+      "coid": 13318,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13318"
+    },
+    "ENV-110": {
+      "coid": 13316,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13316"
+    },
+    "ENV-111": {
+      "coid": 13313,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13313"
+    },
+    "ENV-112": {
+      "coid": 13866,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13866"
+    },
+    "ENV-113": {
+      "coid": 13315,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13315"
+    },
+    "ENV-115": {
+      "coid": 13314,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13314"
+    },
+    "ENV-120": {
+      "coid": 13312,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13312"
+    },
+    "ENV-211": {
+      "coid": 13321,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13321"
+    },
+    "ENV-222": {
+      "coid": 13319,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13319"
+    },
+    "ENV-223": {
+      "coid": 13865,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13865"
+    },
+    "ENV-225": {
+      "coid": 13864,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13864"
+    },
+    "ENV-250": {
+      "coid": 13320,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13320"
+    },
+    "EPU-101": {
+      "coid": 13322,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13322"
+    },
+    "EPU-104": {
+      "coid": 13323,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13323"
+    },
+    "EPU-151": {
+      "coid": 13324,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13324"
+    },
+    "EPU-203": {
+      "coid": 13327,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13327"
+    },
+    "EPU-205": {
+      "coid": 13328,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13328"
+    },
+    "EPU-251": {
+      "coid": 13325,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13325"
+    },
+    "EPU-257": {
+      "coid": 13326,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13326"
+    },
+    "ESL-005": {
+      "coid": 13342,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13342"
+    },
+    "ESL-074": {
+      "coid": 13340,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13340"
+    },
+    "ESL-075": {
+      "coid": 13341,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13341"
+    },
+    "ESL-078": {
+      "coid": 13330,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13330"
+    },
+    "ESL-079": {
+      "coid": 13331,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13331"
+    },
+    "ESL-086": {
+      "coid": 13339,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13339"
+    },
+    "ESL-087": {
+      "coid": 13336,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13336"
+    },
+    "ESL-088": {
+      "coid": 13332,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13332"
+    },
+    "ESL-089": {
+      "coid": 13333,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13333"
+    },
+    "ESL-096": {
+      "coid": 13338,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13338"
+    },
+    "ESL-097": {
+      "coid": 13337,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13337"
+    },
+    "ESL-098": {
+      "coid": 13334,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13334"
+    },
+    "ESL-099": {
+      "coid": 13335,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13335"
+    },
+    "ESM-105": {
+      "coid": 13345,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13345"
+    },
+    "ESM-115": {
+      "coid": 13343,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13343"
+    },
+    "ESM-205": {
+      "coid": 13346,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13346"
+    },
+    "ESM-211": {
+      "coid": 13347,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13347"
+    },
+    "ESM-299": {
+      "coid": 13344,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13344"
+    },
+    "ETE-140": {
+      "coid": 13934,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13934"
+    },
+    "ETE-141": {
+      "coid": 13936,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13936"
+    },
+    "ETE-200": {
+      "coid": 13935,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13935"
+    },
+    "ETE-240": {
+      "coid": 13940,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13940"
+    },
+    "ETE-250": {
+      "coid": 13937,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13937"
+    },
+    "ETE-251": {
+      "coid": 13938,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13938"
+    },
+    "ETE-255": {
+      "coid": 13939,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13939"
+    },
+    "ETE-260": {
+      "coid": 13941,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13941"
+    },
+    "FIN-106": {
+      "coid": 13353,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13353"
+    },
+    "FIN-111": {
+      "coid": 13349,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13349"
+    },
+    "FIN-112": {
+      "coid": 13348,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13348"
+    },
+    "FIN-210": {
+      "coid": 13352,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13352"
+    },
+    "FIN-211": {
+      "coid": 13350,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13350"
+    },
+    "FIN-213": {
+      "coid": 13351,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13351"
+    },
+    "FLM-100": {
+      "coid": 13920,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13920"
+    },
+    "FLM-110": {
+      "coid": 13926,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13926"
+    },
+    "FLM-120": {
+      "coid": 13921,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13921"
+    },
+    "FLM-121": {
+      "coid": 13922,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13922"
+    },
+    "FLM-130": {
+      "coid": 13927,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13927"
+    },
+    "FLM-140": {
+      "coid": 13924,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13924"
+    },
+    "FLM-141": {
+      "coid": 13925,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13925"
+    },
+    "FLM-150": {
+      "coid": 13928,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13928"
+    },
+    "FLM-160": {
+      "coid": 13929,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13929"
+    },
+    "FLM-210": {
+      "coid": 13930,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13930"
+    },
+    "FLM-220": {
+      "coid": 13923,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13923"
+    },
+    "FLM-260": {
+      "coid": 13931,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13931"
+    },
+    "FLM-270": {
+      "coid": 13932,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13932"
+    },
+    "FPS-107": {
+      "coid": 13354,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13354"
+    },
+    "FPS-111": {
+      "coid": 13361,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13361"
+    },
+    "FPS-119": {
+      "coid": 13362,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13362"
+    },
+    "FPS-123": {
+      "coid": 13360,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13360"
+    },
+    "FPS-125": {
+      "coid": 13355,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13355"
+    },
+    "FPS-127": {
+      "coid": 13356,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13356"
+    },
+    "FPS-133": {
+      "coid": 13357,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13357"
+    },
+    "FPS-135": {
+      "coid": 13358,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13358"
+    },
+    "FPS-139": {
+      "coid": 13363,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13363"
+    },
+    "FPS-221": {
+      "coid": 13364,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13364"
+    },
+    "FPS-223": {
+      "coid": 13359,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13359"
+    },
+    "FRE-101": {
+      "coid": 13365,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13365"
+    },
+    "FRE-102": {
+      "coid": 13366,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13366"
+    },
+    "FRE-201": {
+      "coid": 13367,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13367"
+    },
+    "FRE-202": {
+      "coid": 13368,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13368"
+    },
+    "GEO-101": {
+      "coid": 13370,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13370"
+    },
+    "GER-101": {
+      "coid": 13372,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13372"
+    },
+    "GER-102": {
+      "coid": 13371,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13371"
+    },
+    "GIS-224": {
+      "coid": 13373,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13373"
+    },
+    "GIS-225": {
+      "coid": 13868,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13868"
+    },
+    "GIS-230": {
+      "coid": 13867,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13867"
+    },
+    "GIS-250": {
+      "coid": 13919,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13919"
+    },
+    "HIS-102": {
+      "coid": 13380,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13380"
+    },
+    "HIS-103": {
+      "coid": 13388,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13388"
+    },
+    "HIS-111": {
+      "coid": 13381,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13381"
+    },
+    "HIS-112": {
+      "coid": 13382,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13382"
+    },
+    "HIS-117": {
+      "coid": 13385,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13385"
+    },
+    "HIS-121": {
+      "coid": 13390,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13390"
+    },
+    "HIS-151": {
+      "coid": 13383,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13383"
+    },
+    "HIS-152": {
+      "coid": 13384,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13384"
+    },
+    "HIS-230": {
+      "coid": 13387,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13387"
+    },
+    "HIS-231": {
+      "coid": 13389,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13389"
+    },
+    "HIS-232": {
+      "coid": 13391,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13391"
+    },
+    "HON-200": {
+      "coid": 13392,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13392"
+    },
+    "HRT-105": {
+      "coid": 13401,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13401"
+    },
+    "HRT-109": {
+      "coid": 13827,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13827"
+    },
+    "HRT-112": {
+      "coid": 13829,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13829"
+    },
+    "HRT-117": {
+      "coid": 13830,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13830"
+    },
+    "HRT-119": {
+      "coid": 13831,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13831"
+    },
+    "HRT-121": {
+      "coid": 13828,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13828"
+    },
+    "HRT-122": {
+      "coid": 13406,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13406"
+    },
+    "HRT-131": {
+      "coid": 13833,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13833"
+    },
+    "HRT-134": {
+      "coid": 13834,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13834"
+    },
+    "HRT-210": {
+      "coid": 13394,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13394"
+    },
+    "HRT-223": {
+      "coid": 13403,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13403"
+    },
+    "HRT-224": {
+      "coid": 13832,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13832"
+    },
+    "HRT-229": {
+      "coid": 13405,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13405"
+    },
+    "HRT-231": {
+      "coid": 13400,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13400"
+    },
+    "HSV-101": {
+      "coid": 13407,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13407"
+    },
+    "HSV-112": {
+      "coid": 13408,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13408"
+    },
+    "HSV-214": {
+      "coid": 13414,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13414"
+    },
+    "HSV-215": {
+      "coid": 13409,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13409"
+    },
+    "HSV-216": {
+      "coid": 13410,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13410"
+    },
+    "HSV-217": {
+      "coid": 13411,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13411"
+    },
+    "HSV-218": {
+      "coid": 13412,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13412"
+    },
+    "HSV-219": {
+      "coid": 13415,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13415"
+    },
+    "HSV-220": {
+      "coid": 13416,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13416"
+    },
+    "HSV-221": {
+      "coid": 13413,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13413"
+    },
+    "HUM-120": {
+      "coid": 13417,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13417"
+    },
+    "INT-101": {
+      "coid": 13419,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13419"
+    },
+    "INT-110": {
+      "coid": 13418,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13418"
+    },
+    "INT-299B": {
+      "coid": 13420,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13420"
+    },
+    "INT-299E": {
+      "coid": 13422,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13422"
+    },
+    "INT-299G": {
+      "coid": 13423,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13423"
+    },
+    "INT-299H": {
+      "coid": 13424,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13424"
+    },
+    "INT-299O": {
+      "coid": 13428,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13428"
+    },
+    "INT-299P": {
+      "coid": 13426,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13426"
+    },
+    "ITL-101": {
+      "coid": 13432,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13432"
+    },
+    "ITL-102": {
+      "coid": 13433,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13433"
+    },
+    "ITL-201": {
+      "coid": 13434,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13434"
+    },
+    "ITL-202": {
+      "coid": 13435,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13435"
+    },
+    "JPN-101": {
+      "coid": 13436,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13436"
+    },
+    "JPN-102": {
+      "coid": 13437,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13437"
+    },
+    "JPN-201": {
+      "coid": 13438,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13438"
+    },
+    "JPN-202": {
+      "coid": 13439,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13439"
+    },
+    "KOR-101": {
+      "coid": 13914,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13914"
+    },
+    "KOR-102": {
+      "coid": 13915,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13915"
+    },
+    "LIT-201": {
+      "coid": 13440,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13440"
+    },
+    "LIT-203": {
+      "coid": 13441,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13441"
+    },
+    "LIT-204": {
+      "coid": 13442,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13442"
+    },
+    "LIT-205": {
+      "coid": 13443,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13443"
+    },
+    "LIT-206": {
+      "coid": 13444,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13444"
+    },
+    "LIT-207": {
+      "coid": 13445,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13445"
+    },
+    "LIT-211": {
+      "coid": 13446,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13446"
+    },
+    "LIT-212": {
+      "coid": 13447,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13447"
+    },
+    "LIT-217": {
+      "coid": 13448,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13448"
+    },
+    "LIT-218": {
+      "coid": 13449,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13449"
+    },
+    "LIT-219": {
+      "coid": 13450,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13450"
+    },
+    "LIT-220": {
+      "coid": 13461,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13461"
+    },
+    "LIT-221": {
+      "coid": 13451,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13451"
+    },
+    "LIT-223": {
+      "coid": 13452,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13452"
+    },
+    "LIT-224": {
+      "coid": 13454,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13454"
+    },
+    "LIT-225": {
+      "coid": 13453,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13453"
+    },
+    "LIT-227": {
+      "coid": 13455,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13455"
+    },
+    "LIT-229": {
+      "coid": 13456,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13456"
+    },
+    "LIT-230": {
+      "coid": 13462,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13462"
+    },
+    "LIT-231": {
+      "coid": 13457,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13457"
+    },
+    "LIT-233": {
+      "coid": 13460,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13460"
+    },
+    "LIT-241": {
+      "coid": 13459,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13459"
+    },
+    "LIT-242": {
+      "coid": 13464,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13464"
+    },
+    "LIT-250": {
+      "coid": 13463,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13463"
+    },
+    "MAC-111": {
+      "coid": 13465,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13465"
+    },
+    "MAC-211": {
+      "coid": 13466,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13466"
+    },
+    "MAC-299": {
+      "coid": 13467,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13467"
+    },
+    "MAN-105": {
+      "coid": 13470,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13470"
+    },
+    "MAN-106": {
+      "coid": 13468,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13468"
+    },
+    "MAN-107": {
+      "coid": 13474,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13474"
+    },
+    "MAN-111": {
+      "coid": 13471,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13471"
+    },
+    "MAN-112": {
+      "coid": 13472,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13472"
+    },
+    "MAN-201": {
+      "coid": 13477,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13477"
+    },
+    "MAN-204": {
+      "coid": 13475,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13475"
+    },
+    "MAN-207": {
+      "coid": 13473,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13473"
+    },
+    "MAN-215": {
+      "coid": 13476,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13476"
+    },
+    "MAN-299": {
+      "coid": 13469,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13469"
+    },
+    "MAT-093": {
+      "coid": 13492,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13492"
+    },
+    "MAT-097": {
+      "coid": 13493,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13493"
+    },
+    "MAT-098": {
+      "coid": 13495,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13495"
+    },
+    "MAT-099": {
+      "coid": 13494,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13494"
+    },
+    "MAT-100": {
+      "coid": 13478,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13478"
+    },
+    "MAT-133": {
+      "coid": 13479,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13479"
+    },
+    "MAT-171": {
+      "coid": 13486,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13486"
+    },
+    "MAT-172": {
+      "coid": 13480,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13480"
+    },
+    "MAT-174": {
+      "coid": 13496,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13496"
+    },
+    "MAT-181": {
+      "coid": 13481,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13481"
+    },
+    "MAT-193": {
+      "coid": 13482,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13482"
+    },
+    "MAT-194": {
+      "coid": 13491,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13491"
+    },
+    "MAT-197": {
+      "coid": 13483,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13483"
+    },
+    "MAT-231": {
+      "coid": 13484,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13484"
+    },
+    "MAT-281": {
+      "coid": 13487,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13487"
+    },
+    "MAT-282": {
+      "coid": 13488,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13488"
+    },
+    "MAT-283": {
+      "coid": 13489,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13489"
+    },
+    "MAT-285": {
+      "coid": 13490,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13490"
+    },
+    "MAT-291": {
+      "coid": 13485,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13485"
+    },
+    "MIG-101": {
+      "coid": 13511,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13511"
+    },
+    "MIG-105": {
+      "coid": 13528,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13528"
+    },
+    "MIG-106": {
+      "coid": 13541,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13541"
+    },
+    "MIG-107": {
+      "coid": 13513,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13513"
+    },
+    "MIG-109": {
+      "coid": 13514,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13514"
+    },
+    "MIG-111": {
+      "coid": 13510,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13510"
+    },
+    "MIG-112": {
+      "coid": 13497,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13497"
+    },
+    "MIG-115": {
+      "coid": 13498,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13498"
+    },
+    "MIG-119": {
+      "coid": 13503,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13503"
+    },
+    "MIG-120": {
+      "coid": 13537,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13537"
+    },
+    "MIG-122": {
+      "coid": 13499,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13499"
+    },
+    "MIG-124F": {
+      "coid": 13524,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13524"
+    },
+    "MIG-124P": {
+      "coid": 13531,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13531"
+    },
+    "MIG-126": {
+      "coid": 13504,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13504"
+    },
+    "MIG-128F": {
+      "coid": 13532,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13532"
+    },
+    "MIG-128P": {
+      "coid": 13533,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13533"
+    },
+    "MIG-131": {
+      "coid": 13538,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13538"
+    },
+    "MIG-133": {
+      "coid": 13539,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13539"
+    },
+    "MIG-161": {
+      "coid": 13521,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13521"
+    },
+    "MIG-201": {
+      "coid": 13505,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13505"
+    },
+    "MIG-203": {
+      "coid": 13506,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13506"
+    },
+    "MIG-205": {
+      "coid": 13507,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13507"
+    },
+    "MIG-207": {
+      "coid": 13529,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13529"
+    },
+    "MIG-211": {
+      "coid": 13520,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13520"
+    },
+    "MIG-213": {
+      "coid": 13500,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13500"
+    },
+    "MIG-215": {
+      "coid": 13501,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13501"
+    },
+    "MIG-216": {
+      "coid": 13512,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13512"
+    },
+    "MIG-217": {
+      "coid": 13508,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13508"
+    },
+    "MIG-220": {
+      "coid": 13509,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13509"
+    },
+    "MIG-222F": {
+      "coid": 13527,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13527"
+    },
+    "MIG-222P": {
+      "coid": 13525,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13525"
+    },
+    "MIG-224": {
+      "coid": 13516,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13516"
+    },
+    "MIG-226": {
+      "coid": 13515,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13515"
+    },
+    "MIG-227": {
+      "coid": 13517,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13517"
+    },
+    "MIG-228F": {
+      "coid": 13526,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13526"
+    },
+    "MIG-228P": {
+      "coid": 13536,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13536"
+    },
+    "MIG-230": {
+      "coid": 13502,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13502"
+    },
+    "MIG-234": {
+      "coid": 13519,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13519"
+    },
+    "MIG-236F": {
+      "coid": 13534,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13534"
+    },
+    "MIG-236P": {
+      "coid": 13535,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13535"
+    },
+    "MIG-238": {
+      "coid": 13518,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13518"
+    },
+    "MIG-251": {
+      "coid": 13522,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13522"
+    },
+    "MIG-261": {
+      "coid": 13530,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13530"
+    },
+    "MIG-299": {
+      "coid": 13523,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13523"
+    },
+    "MIG-299B": {
+      "coid": 13540,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13540"
+    },
+    "MLA-120": {
+      "coid": 13542,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13542"
+    },
+    "MLA-121": {
+      "coid": 13543,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13543"
+    },
+    "MLA-222": {
+      "coid": 13544,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13544"
+    },
+    "MLA-223": {
+      "coid": 13545,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13545"
+    },
+    "MLT-101": {
+      "coid": 13552,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13552"
+    },
+    "MLT-211": {
+      "coid": 13546,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13546"
+    },
+    "MLT-212": {
+      "coid": 13547,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13547"
+    },
+    "MLT-213": {
+      "coid": 13548,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13548"
+    },
+    "MLT-241": {
+      "coid": 13549,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13549"
+    },
+    "MLT-242": {
+      "coid": 13550,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13550"
+    },
+    "MLT-243": {
+      "coid": 13553,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13553"
+    },
+    "MLT-251": {
+      "coid": 13551,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13551"
+    },
+    "MRC-111": {
+      "coid": 13554,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13554"
+    },
+    "MRC-211": {
+      "coid": 13555,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13555"
+    },
+    "MRC-299": {
+      "coid": 13556,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13556"
+    },
+    "MUS-101": {
+      "coid": 13558,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13558"
+    },
+    "MUS-103": {
+      "coid": 13872,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13872"
+    },
+    "MUS-105": {
+      "coid": 13567,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13567"
+    },
+    "MUS-106": {
+      "coid": 13561,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13561"
+    },
+    "MUS-110": {
+      "coid": 13897,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13897"
+    },
+    "MUS-113": {
+      "coid": 13565,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13565"
+    },
+    "MUS-116": {
+      "coid": 13566,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13566"
+    },
+    "MUS-120": {
+      "coid": 13564,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13564"
+    },
+    "MUS-125": {
+      "coid": 13900,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13900"
+    },
+    "MUS-128": {
+      "coid": 13898,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13898"
+    },
+    "MUS-130": {
+      "coid": 13559,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13559"
+    },
+    "MUS-137": {
+      "coid": 13839,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13839"
+    },
+    "MUS-141": {
+      "coid": 13576,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13576"
+    },
+    "MUS-144": {
+      "coid": 13854,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13854"
+    },
+    "MUS-151": {
+      "coid": 13855,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13855"
+    },
+    "MUS-162": {
+      "coid": 13596,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13596"
+    },
+    "MUS-170": {
+      "coid": 13899,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13899"
+    },
+    "MUS-171": {
+      "coid": 13557,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13557"
+    },
+    "MUS-173": {
+      "coid": 13902,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13902"
+    },
+    "MUS-175": {
+      "coid": 13901,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13901"
+    },
+    "MUS-177": {
+      "coid": 13903,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13903"
+    },
+    "MUS-180": {
+      "coid": 13560,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13560"
+    },
+    "MUS-190A": {
+      "coid": 13601,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13601"
+    },
+    "MUS-190B": {
+      "coid": 13602,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13602"
+    },
+    "MUS-190C": {
+      "coid": 13603,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13603"
+    },
+    "MUS-190D": {
+      "coid": 13604,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13604"
+    },
+    "MUS-190E": {
+      "coid": 13605,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13605"
+    },
+    "MUS-190F": {
+      "coid": 13606,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13606"
+    },
+    "MUS-190G": {
+      "coid": 13607,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13607"
+    },
+    "MUS-190H": {
+      "coid": 13608,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13608"
+    },
+    "MUS-190I": {
+      "coid": 13609,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13609"
+    },
+    "MUS-190J": {
+      "coid": 13610,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13610"
+    },
+    "MUS-190X": {
+      "coid": 13611,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13611"
+    },
+    "MUS-195": {
+      "coid": 13570,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13570"
+    },
+    "MUS-195A": {
+      "coid": 13578,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13578"
+    },
+    "MUS-195B": {
+      "coid": 13579,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13579"
+    },
+    "MUS-195C": {
+      "coid": 13580,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13580"
+    },
+    "MUS-195D": {
+      "coid": 13581,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13581"
+    },
+    "MUS-195E": {
+      "coid": 13582,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13582"
+    },
+    "MUS-195F": {
+      "coid": 13583,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13583"
+    },
+    "MUS-195G": {
+      "coid": 13584,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13584"
+    },
+    "MUS-195H": {
+      "coid": 13592,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13592"
+    },
+    "MUS-195I": {
+      "coid": 13593,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13593"
+    },
+    "MUS-195J": {
+      "coid": 13599,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13599"
+    },
+    "MUS-195X": {
+      "coid": 13588,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13588"
+    },
+    "MUS-208": {
+      "coid": 13577,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13577"
+    },
+    "MUS-233": {
+      "coid": 13873,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13873"
+    },
+    "MUS-234": {
+      "coid": 13874,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13874"
+    },
+    "MUS-274": {
+      "coid": 13906,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13906"
+    },
+    "MUS-275": {
+      "coid": 13904,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13904"
+    },
+    "MUS-278": {
+      "coid": 13905,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13905"
+    },
+    "MUS-279": {
+      "coid": 13907,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13907"
+    },
+    "MUS-289": {
+      "coid": 13908,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13908"
+    },
+    "MUS-295": {
+      "coid": 13594,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13594"
+    },
+    "MUS-295A": {
+      "coid": 13585,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13585"
+    },
+    "MUS-295B": {
+      "coid": 13595,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13595"
+    },
+    "MUS-295C": {
+      "coid": 13587,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13587"
+    },
+    "MUS-295D": {
+      "coid": 13586,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13586"
+    },
+    "MUS-295E": {
+      "coid": 13569,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13569"
+    },
+    "MUS-295F": {
+      "coid": 13597,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13597"
+    },
+    "MUS-295G": {
+      "coid": 13589,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13589"
+    },
+    "MUS-295H": {
+      "coid": 13591,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13591"
+    },
+    "MUS-295I": {
+      "coid": 13598,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13598"
+    },
+    "MUS-295J": {
+      "coid": 13600,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13600"
+    },
+    "MUS-295X": {
+      "coid": 13590,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13590"
+    },
+    "NHP-180": {
+      "coid": 13612,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13612"
+    },
+    "NUR-095": {
+      "coid": 13614,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13614"
+    },
+    "NUR-099": {
+      "coid": 13615,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13615"
+    },
+    "NUR-120": {
+      "coid": 13616,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13616"
+    },
+    "NUR-150": {
+      "coid": 13617,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13617"
+    },
+    "NUR-213": {
+      "coid": 13613,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13613"
+    },
+    "NUR-220": {
+      "coid": 13618,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13618"
+    },
+    "NUR-250": {
+      "coid": 13619,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13619"
+    },
+    "OIM-100": {
+      "coid": 13629,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13629"
+    },
+    "OIM-102": {
+      "coid": 13622,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13622"
+    },
+    "OIM-103": {
+      "coid": 13630,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13630"
+    },
+    "OIM-104": {
+      "coid": 13631,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13631"
+    },
+    "OIM-105": {
+      "coid": 13635,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13635"
+    },
+    "OIM-106": {
+      "coid": 13637,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13637"
+    },
+    "OIM-112": {
+      "coid": 13632,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13632"
+    },
+    "OIM-115": {
+      "coid": 13628,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13628"
+    },
+    "OIM-121": {
+      "coid": 13634,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13634"
+    },
+    "OIM-132": {
+      "coid": 13636,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13636"
+    },
+    "OIM-170": {
+      "coid": 13621,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13621"
+    },
+    "OIM-190": {
+      "coid": 13625,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13625"
+    },
+    "OIM-200": {
+      "coid": 13626,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13626"
+    },
+    "OIM-230": {
+      "coid": 13627,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13627"
+    },
+    "OIM-232": {
+      "coid": 13633,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13633"
+    },
+    "OIM-299": {
+      "coid": 13809,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13809"
+    },
+    "PHL-101": {
+      "coid": 13638,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13638"
+    },
+    "PHL-103": {
+      "coid": 13639,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13639"
+    },
+    "PHL-290": {
+      "coid": 13640,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13640"
+    },
+    "PHY-191": {
+      "coid": 13643,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13643"
+    },
+    "PHY-201": {
+      "coid": 13644,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13644"
+    },
+    "PHY-202": {
+      "coid": 13645,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13645"
+    },
+    "PHY-251": {
+      "coid": 13835,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13835"
+    },
+    "PHY-252": {
+      "coid": 13836,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13836"
+    },
+    "PLG-101": {
+      "coid": 13646,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13646"
+    },
+    "PLG-102": {
+      "coid": 13647,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13647"
+    },
+    "PLG-103": {
+      "coid": 13651,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13651"
+    },
+    "PLG-104": {
+      "coid": 13652,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13652"
+    },
+    "PLG-105": {
+      "coid": 13655,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13655"
+    },
+    "PLG-201": {
+      "coid": 13648,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13648"
+    },
+    "PLG-202": {
+      "coid": 13653,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13653"
+    },
+    "PLG-203": {
+      "coid": 13649,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13649"
+    },
+    "PLG-204": {
+      "coid": 13650,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13650"
+    },
+    "PLG-299": {
+      "coid": 13654,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13654"
+    },
+    "PMT-103": {
+      "coid": 13660,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13660"
+    },
+    "PMT-105": {
+      "coid": 13661,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13661"
+    },
+    "PMT-111": {
+      "coid": 13657,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13657"
+    },
+    "PMT-112": {
+      "coid": 13658,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13658"
+    },
+    "PMT-113": {
+      "coid": 13659,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13659"
+    },
+    "PMT-299": {
+      "coid": 13656,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13656"
+    },
+    "POR-101": {
+      "coid": 13662,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13662"
+    },
+    "POR-102": {
+      "coid": 13663,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13663"
+    },
+    "PSC-101": {
+      "coid": 13664,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13664"
+    },
+    "PSC-150": {
+      "coid": 13667,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13667"
+    },
+    "PSC-210": {
+      "coid": 13666,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13666"
+    },
+    "PSC-211": {
+      "coid": 13665,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13665"
+    },
+    "PSC-220": {
+      "coid": 13668,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13668"
+    },
+    "PSY-101": {
+      "coid": 13669,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13669"
+    },
+    "PSY-105": {
+      "coid": 13670,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13670"
+    },
+    "PSY-107": {
+      "coid": 13671,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13671"
+    },
+    "PSY-131": {
+      "coid": 13672,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13672"
+    },
+    "PSY-141": {
+      "coid": 13683,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13683"
+    },
+    "PSY-201": {
+      "coid": 13684,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13684"
+    },
+    "PSY-203": {
+      "coid": 13673,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13673"
+    },
+    "PSY-209": {
+      "coid": 13674,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13674"
+    },
+    "PSY-213": {
+      "coid": 13675,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13675"
+    },
+    "PSY-215": {
+      "coid": 13676,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13676"
+    },
+    "PSY-219": {
+      "coid": 13677,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13677"
+    },
+    "PSY-223": {
+      "coid": 13678,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13678"
+    },
+    "PSY-224": {
+      "coid": 13679,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13679"
+    },
+    "PSY-227": {
+      "coid": 13680,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13680"
+    },
+    "PSY-233": {
+      "coid": 13681,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13681"
+    },
+    "PSY-235": {
+      "coid": 13682,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13682"
+    },
+    "RDG-090": {
+      "coid": 13685,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13685"
+    },
+    "RDG-095": {
+      "coid": 13686,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13686"
+    },
+    "REL-111": {
+      "coid": 13687,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13687"
+    },
+    "RUS-101": {
+      "coid": 13688,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13688"
+    },
+    "RUS-102": {
+      "coid": 13689,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13689"
+    },
+    "SCI-105": {
+      "coid": 13858,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13858"
+    },
+    "SCI-150": {
+      "coid": 13691,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13691"
+    },
+    "SCI-221": {
+      "coid": 13690,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13690"
+    },
+    "SCI-299": {
+      "coid": 13859,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13859"
+    },
+    "SGT-105": {
+      "coid": 13696,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13696"
+    },
+    "SGT-106": {
+      "coid": 13837,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13837"
+    },
+    "SGT-107": {
+      "coid": 13838,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13838"
+    },
+    "SGT-109": {
+      "coid": 13692,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13692"
+    },
+    "SGT-109A": {
+      "coid": 13693,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13693"
+    },
+    "SGT-110": {
+      "coid": 13804,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13804"
+    },
+    "SGT-110A": {
+      "coid": 13805,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13805"
+    },
+    "SGT-111": {
+      "coid": 13806,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13806"
+    },
+    "SGT-117": {
+      "coid": 13695,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13695"
+    },
+    "SGT-208": {
+      "coid": 13698,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13698"
+    },
+    "SGT-209": {
+      "coid": 13942,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13942"
+    },
+    "SGT-216": {
+      "coid": 13811,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13811"
+    },
+    "SGT-251": {
+      "coid": 13810,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13810"
+    },
+    "SOC-101": {
+      "coid": 13699,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13699"
+    },
+    "SOC-109": {
+      "coid": 13700,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13700"
+    },
+    "SOC-110": {
+      "coid": 13701,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13701"
+    },
+    "SOC-203": {
+      "coid": 13708,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13708"
+    },
+    "SOC-204": {
+      "coid": 13709,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13709"
+    },
+    "SOC-205": {
+      "coid": 13702,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13702"
+    },
+    "SOC-206": {
+      "coid": 13703,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13703"
+    },
+    "SOC-207": {
+      "coid": 13704,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13704"
+    },
+    "SOC-211": {
+      "coid": 13707,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13707"
+    },
+    "SOC-225": {
+      "coid": 13705,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13705"
+    },
+    "SOC-227": {
+      "coid": 13710,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13710"
+    },
+    "SOC-229": {
+      "coid": 13706,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13706"
+    },
+    "SON-113": {
+      "coid": 13717,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13717"
+    },
+    "SON-115": {
+      "coid": 13711,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13711"
+    },
+    "SON-116": {
+      "coid": 13875,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13875"
+    },
+    "SON-117": {
+      "coid": 13712,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13712"
+    },
+    "SON-121": {
+      "coid": 13714,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13714"
+    },
+    "SON-123": {
+      "coid": 13716,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13716"
+    },
+    "SON-213": {
+      "coid": 13724,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13724"
+    },
+    "SON-215": {
+      "coid": 13715,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13715"
+    },
+    "SON-216": {
+      "coid": 13876,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13876"
+    },
+    "SON-217": {
+      "coid": 13720,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13720"
+    },
+    "SON-219": {
+      "coid": 13718,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13718"
+    },
+    "SON-221": {
+      "coid": 13722,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13722"
+    },
+    "SON-223": {
+      "coid": 13719,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13719"
+    },
+    "SON-225": {
+      "coid": 13721,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13721"
+    },
+    "SON-227": {
+      "coid": 13723,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13723"
+    },
+    "SPM-101": {
+      "coid": 13728,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13728"
+    },
+    "SPM-201": {
+      "coid": 13726,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13726"
+    },
+    "SPM-211": {
+      "coid": 13731,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13731"
+    },
+    "SPM-213": {
+      "coid": 13730,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13730"
+    },
+    "SPM-215": {
+      "coid": 13727,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13727"
+    },
+    "SPM-217": {
+      "coid": 13729,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13729"
+    },
+    "SPM-299": {
+      "coid": 13725,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13725"
+    },
+    "SPN-101": {
+      "coid": 13732,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13732"
+    },
+    "SPN-102": {
+      "coid": 13733,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13733"
+    },
+    "SPN-110": {
+      "coid": 13740,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13740"
+    },
+    "SPN-201": {
+      "coid": 13735,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13735"
+    },
+    "SPN-202": {
+      "coid": 13734,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13734"
+    },
+    "SPN-280": {
+      "coid": 13739,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13739"
+    },
+    "SWK-101": {
+      "coid": 13844,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13844"
+    },
+    "SWK-201": {
+      "coid": 13845,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13845"
+    },
+    "SWK-222": {
+      "coid": 13846,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13846"
+    },
+    "SWK-227": {
+      "coid": 13847,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13847"
+    },
+    "SWK-255": {
+      "coid": 13848,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13848"
+    },
+    "THR-101": {
+      "coid": 13878,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13878"
+    },
+    "THR-110": {
+      "coid": 13880,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13880"
+    },
+    "THR-115": {
+      "coid": 13746,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13746"
+    },
+    "THR-130": {
+      "coid": 13879,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13879"
+    },
+    "THR-131": {
+      "coid": 13881,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13881"
+    },
+    "THR-132": {
+      "coid": 13882,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13882"
+    },
+    "THR-140": {
+      "coid": 13883,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13883"
+    },
+    "THR-142": {
+      "coid": 13884,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13884"
+    },
+    "THR-146": {
+      "coid": 13886,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13886"
+    },
+    "THR-150": {
+      "coid": 13887,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13887"
+    },
+    "THR-181": {
+      "coid": 13885,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13885"
+    },
+    "THR-195": {
+      "coid": 13891,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13891"
+    },
+    "THR-201": {
+      "coid": 13889,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13889"
+    },
+    "THR-202": {
+      "coid": 13890,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13890"
+    },
+    "THR-235": {
+      "coid": 13888,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13888"
+    },
+    "THR-282": {
+      "coid": 13892,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13892"
+    },
+    "THR-283": {
+      "coid": 13893,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13893"
+    },
+    "THR-299": {
+      "coid": 13894,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13894"
+    },
+    "VMA-100": {
+      "coid": 13826,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13826"
+    },
+    "VMA-102": {
+      "coid": 13778,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13778"
+    },
+    "VMA-103": {
+      "coid": 13779,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13779"
+    },
+    "VMA-104": {
+      "coid": 13751,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13751"
+    },
+    "VMA-105": {
+      "coid": 13752,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13752"
+    },
+    "VMA-106": {
+      "coid": 13783,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13783"
+    },
+    "VMA-107": {
+      "coid": 13877,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13877"
+    },
+    "VMA-110": {
+      "coid": 13795,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13795"
+    },
+    "VMA-111": {
+      "coid": 13749,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13749"
+    },
+    "VMA-112": {
+      "coid": 13753,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13753"
+    },
+    "VMA-113": {
+      "coid": 13754,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13754"
+    },
+    "VMA-114": {
+      "coid": 13755,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13755"
+    },
+    "VMA-115": {
+      "coid": 13756,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13756"
+    },
+    "VMA-118": {
+      "coid": 13796,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13796"
+    },
+    "VMA-122": {
+      "coid": 13780,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13780"
+    },
+    "VMA-123": {
+      "coid": 13757,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13757"
+    },
+    "VMA-124": {
+      "coid": 13758,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13758"
+    },
+    "VMA-125": {
+      "coid": 13787,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13787"
+    },
+    "VMA-129": {
+      "coid": 13788,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13788"
+    },
+    "VMA-130": {
+      "coid": 13793,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13793"
+    },
+    "VMA-132": {
+      "coid": 13781,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13781"
+    },
+    "VMA-133": {
+      "coid": 13782,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13782"
+    },
+    "VMA-135": {
+      "coid": 13798,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13798"
+    },
+    "VMA-140": {
+      "coid": 13794,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13794"
+    },
+    "VMA-141": {
+      "coid": 13759,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13759"
+    },
+    "VMA-151": {
+      "coid": 13760,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13760"
+    },
+    "VMA-161": {
+      "coid": 13748,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13748"
+    },
+    "VMA-205": {
+      "coid": 13797,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13797"
+    },
+    "VMA-207": {
+      "coid": 13774,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13774"
+    },
+    "VMA-221": {
+      "coid": 13775,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13775"
+    },
+    "VMA-223": {
+      "coid": 13761,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13761"
+    },
+    "VMA-224": {
+      "coid": 13762,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13762"
+    },
+    "VMA-225": {
+      "coid": 13777,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13777"
+    },
+    "VMA-227": {
+      "coid": 13776,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13776"
+    },
+    "VMA-232": {
+      "coid": 13784,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13784"
+    },
+    "VMA-233": {
+      "coid": 13785,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13785"
+    },
+    "VMA-241": {
+      "coid": 13763,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13763"
+    },
+    "VMA-242": {
+      "coid": 13764,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13764"
+    },
+    "VMA-243": {
+      "coid": 13765,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13765"
+    },
+    "VMA-244": {
+      "coid": 13766,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13766"
+    },
+    "VMA-252": {
+      "coid": 13768,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13768"
+    },
+    "VMA-261": {
+      "coid": 13769,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13769"
+    },
+    "VMA-262": {
+      "coid": 13791,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13791"
+    },
+    "VMA-263": {
+      "coid": 13792,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13792"
+    },
+    "VMA-271": {
+      "coid": 13770,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13770"
+    },
+    "VMA-273": {
+      "coid": 13771,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13771"
+    },
+    "VMA-274": {
+      "coid": 13772,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13772"
+    },
+    "VMA-275": {
+      "coid": 13789,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13789"
+    },
+    "VMA-276": {
+      "coid": 13773,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13773"
+    },
+    "VMA-290": {
+      "coid": 13786,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13786"
+    },
+    "VMA-299": {
+      "coid": 13933,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13933"
+    },
+    "VMA-299M": {
+      "coid": 13767,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13767"
+    },
+    "EPU-207": {
+      "coid": 14352,
+      "url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14352"
+    }
+  }
+}
