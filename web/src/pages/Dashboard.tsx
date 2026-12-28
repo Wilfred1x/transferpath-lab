@@ -8,6 +8,31 @@ import { formatSavedTimestamp, formatPathwayHeadline } from '../lib/formatLabels
 import { runDegreeAudit } from '../engine/degreeAudit'
 import { degreeAuditInput } from '../engine/auditContext'
 
+function OverviewMetric({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="tpl-kpi">
+      <p className="tpl-label">{label}</p>
+      <p className="tpl-kpi-value">{value}</p>
+    </div>
+  )
+}
+
+function OverviewField({ label, value, badge }: { label: string; value: string; badge?: string }) {
+  return (
+    <div>
+      <p className="tpl-label">{label}</p>
+      <p className="mt-0.5 text-sm font-medium text-zinc-900 dark:text-zinc-50">
+        {value}
+        {badge ? (
+          <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">
+            {badge}
+          </span>
+        ) : null}
+      </p>
+    </div>
+  )
+}
+
 export function Dashboard() {
   const { dashboard, activeProfile, setActiveProfileId, deleteProfile, importJson, exportJson, resetStorage, createBlankProfile, upsertProfile } =
     useProfile()
@@ -15,186 +40,288 @@ export function Dashboard() {
   const [message, setMessage] = useState<string | null>(null)
 
   return (
-  <DataGate>
-    {(data) => (
-    <>
-      <PageHeader
-        title="Overview"
-        description="Actionable summary for the active academic profile. Partial pathway progress only — not full associate-degree completion. Data stays in your browser unless you export JSON."
-      />
-      {message ? (
-        <p className="mb-4 rounded-lg border border-teal-200 bg-teal-50 px-3 py-2 text-sm dark:border-teal-800 dark:bg-teal-950/30">
-          {message}
-        </p>
-      ) : null}
-      {activeProfile ? (
-        <Card title="Academic overview" className="mb-4">
-          {(() => {
-            const pw = data.pathways.find((p) => p.id === activeProfile.pathwayId)
-            const dest = data.institutions.find((i) => i.id === activeProfile.destinationInstitutionId)
-            const audit = activeProfile.pathwayId ? runDegreeAudit(degreeAuditInput(data, activeProfile)) : null
-            const planned = activeProfile.plannedTerms?.flatMap((t) => t.courseIds).length ?? 0
-            return (
-              <>
-                <p className="text-sm">
-                  <strong>{activeProfile.label}</strong>
-                  {activeProfile.synthetic ? (
-                    <span className="ml-2 text-xs text-amber-800 dark:text-amber-200">(synthetic demo)</span>
-                  ) : null}
+    <DataGate>
+      {(data) => {
+        const pw = activeProfile ? data.pathways.find((p) => p.id === activeProfile.pathwayId) : undefined
+        const dest = activeProfile
+          ? data.institutions.find((i) => i.id === activeProfile.destinationInstitutionId)
+          : undefined
+        const audit =
+          activeProfile?.pathwayId ? runDegreeAudit(degreeAuditInput(data, activeProfile)) : null
+        const required = audit?.requiredCourseIds.length ?? 0
+        const mappedDone = audit?.completedInPathway.length ?? 0
+        const mappedPct = required > 0 ? Math.round((mappedDone / required) * 100) : 0
+        const planned = activeProfile?.plannedTerms?.flatMap((t) => t.courseIds) ?? []
+        const plannedCredits = planned.reduce(
+          (n, id) => n + (data.courses.find((c) => c.id === id)?.credits ?? 0),
+          0,
+        )
+        const blocking = audit
+          ? [
+              ...(!audit.destinationPathwayCompatibility.compatible
+                ? ['Destination institution does not match the active pathway map.']
+                : []),
+              ...(audit.equivalencySuppressed
+                ? ['Transfer equivalencies suppressed for this destination/pathway pair.']
+                : []),
+              ...(audit.remainingCourseIds.length > 0 && !planned.length
+                ? ['Remaining mapped courses are not yet placed in a semester plan.']
+                : []),
+            ]
+          : activeProfile
+            ? ['Select a pathway to evaluate mapped requirements.']
+            : []
+        const nextActions = [
+          activeProfile && !activeProfile.pathwayId
+            ? { label: 'Choose a documented pathway', to: '/pathway-builder', primary: true }
+            : null,
+          audit?.remainingCourseIds.length
+            ? { label: 'Schedule remaining courses', to: '/semester-planner', primary: true }
+            : null,
+          { label: 'Compare universities & equivalencies', to: '/universities', primary: false },
+          { label: 'Review prerequisite chains', to: '/prerequisites', primary: false },
+        ].filter((x): x is { label: string; to: string; primary: boolean } => x != null)
+
+        return (
+          <>
+            <PageHeader
+              title="Overview"
+              description="Mapped transfer-pathway progress and planning status for your active profile. This is not full associate-degree completion — only documented pathway maps in the bundled dataset."
+            />
+            {message ? (
+              <p className="mb-4 rounded-lg border border-teal-200 bg-teal-50 px-3 py-2 text-sm text-teal-950 dark:border-teal-800 dark:bg-teal-950/40 dark:text-teal-100">
+                {message}
+              </p>
+            ) : null}
+
+            {!activeProfile ? (
+              <Card title="Get started" className="mb-4">
+                <p className="text-sm tpl-muted">
+                  No active profile. Import a demo from{' '}
+                  <Link className="font-medium text-teal-800 underline dark:text-teal-300" to="/getting-started">
+                    Getting Started
+                  </Link>{' '}
+                  or create a blank profile below.
                 </p>
-                <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
-                  <div>
-                    <dt className="text-xs uppercase text-zinc-500">Destination</dt>
-                    <dd>{dest?.name ?? 'Not set'}</dd>
+              </Card>
+            ) : (
+              <div className="mb-4 space-y-4">
+                <header className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+                  <OverviewField
+                    label="Active profile"
+                    value={activeProfile.label}
+                    badge={activeProfile.synthetic ? 'Synthetic demo' : undefined}
+                  />
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <OverviewField label="Transfer destination" value={dest?.name ?? 'Not set'} />
+                    <OverviewField
+                      label="Mapped pathway"
+                      value={pw ? formatPathwayHeadline(pw, data.institutions) : 'Not selected'}
+                    />
                   </div>
-                  <div>
-                    <dt className="text-xs uppercase text-zinc-500">Pathway map</dt>
-                    <dd>{pw ? formatPathwayHeadline(pw, data.institutions) : 'Not selected'}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs uppercase text-zinc-500">Earned degree credits</dt>
-                    <dd>{audit?.totalCreditsCompleted ?? 0} (passing, college-level)</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs uppercase text-zinc-500">Mapped requirements remaining</dt>
-                    <dd>{audit?.remainingCourseIds.length ?? '—'}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs uppercase text-zinc-500">Planned courses (local plan)</dt>
-                    <dd>{planned}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs uppercase text-zinc-500">Verification</dt>
-                    <dd>
-                      {audit && (!audit.destinationPathwayCompatibility.compatible || audit.equivalencySuppressed)
-                        ? 'Destination/pathway mismatch — transfer equivalencies suppressed'
-                        : 'Using bundled catalog rows; 324/333 prerequisites unverified'}
-                    </dd>
-                  </div>
-                </dl>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <Link
-                    to="/profile"
-                    className="rounded-md bg-teal-800 px-3 py-1.5 text-sm text-white dark:bg-teal-700"
-                  >
-                    Edit profile
-                  </Link>
-                  <Link to="/semester-planner" className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm dark:border-zinc-600">
-                    Review semester plan
-                  </Link>
-                  <Link to="/transfer-tracker" className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm dark:border-zinc-600">
-                    Transfer requirements
-                  </Link>
+                </header>
+
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  <OverviewMetric label="Mapped courses done" value={`${mappedDone}/${required || '—'}`} />
+                  <OverviewMetric label="Map progress" value={required ? `${mappedPct}%` : '—'} />
+                  <OverviewMetric label="Earned credits (passing)" value={String(audit?.totalCreditsCompleted ?? 0)} />
+                  <OverviewMetric label="Mapped courses remaining" value={String(audit?.remainingCourseIds.length ?? 0)} />
+                  <OverviewMetric label="Planned courses" value={String(planned.length)} />
+                  <OverviewMetric label="Planned credits" value={String(plannedCredits)} />
                 </div>
-              </>
-            )
-          })()}
-        </Card>
-      ) : null}
-      <details className="mb-4 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-        <summary className="cursor-pointer text-sm font-medium">Profile management (import, export, delete)</summary>
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <Card title="Saved profiles">
-          {dashboard.profiles.length === 0 ? (
-            <p className="text-sm text-zinc-600 dark:text-zinc-300">No saved profiles yet.</p>
-          ) : (
-            <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
-              {dashboard.profiles.map((p) => (
-                <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-                  <div>
-                    <button
-                      type="button"
-                      className={`text-left font-medium ${dashboard.activeProfileId === p.id ? 'text-teal-700 dark:text-teal-400' : ''}`}
-                      onClick={() => setActiveProfileId(p.id)}
-                    >
-                      {p.label}
-                      {p.synthetic ? ' (synthetic)' : ''}
-                    </button>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400">{p.completedCourseIds.length} courses completed</p>
-                  </div>
+
+                <div className="grid gap-4 lg:grid-cols-2">
+                  <Card title="Mapped pathway progress">
+                    <p className="mb-2 text-xs tpl-muted">
+                      Mandatory courses on the <strong>partial transfer-pathway map</strong> only — not full BHCC degree
+                      completion.
+                    </p>
+                    {audit?.auditScopeNotice ? (
+                      <p className="mb-3 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                        {audit.auditScopeNotice}
+                      </p>
+                    ) : null}
+                    <OverviewField
+                      label="Status"
+                      value={
+                        audit
+                          ? `${audit.pathwayMappedComplete ? 'Complete' : 'In progress'} · ${mappedDone}/${required} mapped courses`
+                          : '—'
+                      }
+                    />
+                    <div className="mt-3" aria-label="Mapped pathway course progress">
+                      <div className="mb-1 flex justify-between text-xs tpl-muted">
+                        <span>Mapped courses completed</span>
+                        <span className="tabular-nums">{mappedPct}%</span>
+                      </div>
+                      <div className="tpl-progress-track">
+                        <div className="tpl-progress-fill" style={{ width: `${required ? mappedPct : 0}%` }} />
+                      </div>
+                    </div>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <Link to="/degree-audit" className="tpl-btn-secondary">
+                        Partial pathway audit
+                      </Link>
+                      <Link to="/profile" className="tpl-btn-secondary">
+                        Edit academic record
+                      </Link>
+                    </div>
+                  </Card>
+
+                  <Card title="Local semester plan">
+                    {planned.length ? (
+                      <ul className="list-inside list-disc text-sm tpl-muted">
+                        {activeProfile.plannedTerms?.map((t) => (
+                          <li key={t.id}>
+                            <span className="font-medium text-zinc-800 dark:text-zinc-200">{t.label}</span>:{' '}
+                            {t.courseIds.length} course{t.courseIds.length === 1 ? '' : 's'}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-sm tpl-muted">No courses scheduled yet in your browser-local plan.</p>
+                    )}
+                    <p className="mt-2 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+                      {plannedCredits} credits in planned terms (catalog credits; not institutional billing).
+                    </p>
+                    <Link to="/semester-planner" className="mt-3 inline-block tpl-btn-primary">
+                      Open semester planner
+                    </Link>
+                  </Card>
+                </div>
+
+                <Card title="Verification & outstanding items">
+                  <ul className="list-inside list-disc space-y-1 text-sm tpl-muted">
+                    {blocking.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                    {audit && audit.destinationPathwayCompatibility.compatible && !audit.equivalencySuppressed ? (
+                      <li>Using bundled catalog rows; 324/333 prerequisites unverified in source data.</li>
+                    ) : null}
+                  </ul>
+                </Card>
+
+                <Card title="Prioritized next actions">
+                  <ul className="flex flex-wrap gap-2">
+                    {nextActions.map((a) => (
+                      <li key={a.to}>
+                        <Link to={a.to} className={a.primary ? 'tpl-btn-primary inline-flex' : 'tpl-btn-secondary inline-flex'}>
+                          {a.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              </div>
+            )}
+
+            <details className="mb-4 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+              <summary className="cursor-pointer text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                Profile management (import, export, delete)
+              </summary>
+              <div className="mt-4 grid gap-4 lg:grid-cols-2">
+                <Card title="Saved profiles">
+                  {dashboard.profiles.length === 0 ? (
+                    <p className="text-sm tpl-muted">No saved profiles yet.</p>
+                  ) : (
+                    <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                      {dashboard.profiles.map((p) => (
+                        <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+                          <div>
+                            <button
+                              type="button"
+                              className={`text-left font-medium ${dashboard.activeProfileId === p.id ? 'text-teal-700 dark:text-teal-300' : 'text-zinc-900 dark:text-zinc-100'}`}
+                              onClick={() => setActiveProfileId(p.id)}
+                            >
+                              {p.label}
+                              {p.synthetic ? ' (synthetic)' : ''}
+                            </button>
+                            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                              {p.completedCourseIds.length} courses marked completed
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            className="text-xs text-red-700 underline dark:text-red-300"
+                            onClick={() => {
+                              if (!window.confirm(`Delete profile "${p.label}" from this browser?`)) return
+                              deleteProfile(p.id)
+                              setMessage('Profile deleted.')
+                            }}
+                          >
+                            Delete
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <button
                     type="button"
-                    className="text-xs text-red-700 underline dark:text-red-400"
+                    className="mt-3 tpl-btn-secondary"
                     onClick={() => {
-                      if (!window.confirm(`Delete profile "${p.label}" from this browser?`)) return
-                      deleteProfile(p.id)
-                      setMessage('Profile deleted.')
+                      const p = createBlankProfile()
+                      p.label = 'New profile'
+                      upsertProfile(p)
+                      setMessage('Blank profile created.')
                     }}
                   >
-                    Delete
+                    New profile
                   </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          <button
-            type="button"
-            className="mt-3 rounded-lg border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-600"
-            onClick={() => {
-              const p = createBlankProfile()
-              p.label = 'New profile'
-              upsertProfile(p)
-              setMessage('Blank profile created.')
-            }}
-          >
-            New profile
-          </button>
-        </Card>
-        <Card title="Import / export">
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              className="rounded-lg bg-zinc-800 px-3 py-2 text-sm text-white dark:bg-zinc-100 dark:text-zinc-900"
-              onClick={() => {
-                void navigator.clipboard.writeText(exportJson())
-                setMessage('Dashboard JSON copied to clipboard.')
-              }}
-            >
-              Copy export JSON
-            </button>
-            <button
-              type="button"
-              className="rounded-lg border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-600"
-              onClick={() => fileRef.current?.click()}
-            >
-              Import JSON file
-            </button>
-            <button
-              type="button"
-              className="rounded-lg border border-red-300 px-3 py-2 text-sm text-red-800 dark:border-red-800 dark:text-red-300"
-              onClick={() => {
-                if (window.confirm('Delete all dashboard data from this browser?')) {
-                  resetStorage()
-                  setMessage('Local dashboard cleared.')
-                }
-              }}
-            >
-              Delete all local data
-            </button>
-          </div>
-          <input
-            ref={fileRef}
-            type="file"
-            accept="application/json"
-            className="hidden"
-            onChange={async (e) => {
-              const file = e.target.files?.[0]
-              if (!file) return
-              const text = await file.text()
-              try {
-                importJson(text)
-                setMessage('Import successful.')
-              } catch {
-                setMessage('Import failed: invalid JSON.')
-              }
-            }}
-          />
-          <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">Last updated: {formatSavedTimestamp(dashboard.updatedAt)}</p>
-        </Card>
-      </div>
-      </details>
-    </>
-    )}
-  </DataGate>
+                </Card>
+                <Card title="Import / export">
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      className="rounded-lg bg-zinc-800 px-3 py-2 text-sm text-white dark:bg-zinc-100 dark:text-zinc-900"
+                      onClick={() => {
+                        void navigator.clipboard.writeText(exportJson())
+                        setMessage('Dashboard JSON copied to clipboard.')
+                      }}
+                    >
+                      Copy export JSON
+                    </button>
+                    <button type="button" className="tpl-btn-secondary" onClick={() => fileRef.current?.click()}>
+                      Import JSON file
+                    </button>
+                    <button
+                      type="button"
+                      className="rounded-lg border border-red-300 px-3 py-2 text-sm text-red-800 dark:border-red-800 dark:text-red-300"
+                      onClick={() => {
+                        if (window.confirm('Delete all dashboard data from this browser?')) {
+                          resetStorage()
+                          setMessage('Local dashboard cleared.')
+                        }
+                      }}
+                    >
+                      Delete all local data
+                    </button>
+                  </div>
+                  <input
+                    ref={fileRef}
+                    type="file"
+                    accept="application/json"
+                    className="hidden"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0]
+                      if (!file) return
+                      const text = await file.text()
+                      try {
+                        importJson(text)
+                        setMessage('Import successful.')
+                      } catch {
+                        setMessage('Import failed: invalid JSON.')
+                      }
+                    }}
+                  />
+                  <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+                    Last updated: {formatSavedTimestamp(dashboard.updatedAt)}
+                  </p>
+                </Card>
+              </div>
+            </details>
+          </>
+        )
+      }}
+    </DataGate>
   )
 }

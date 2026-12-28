@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.2.1] - 2026-12-28
+
+### Visual polish (no feature or dataset changes)
+
+- Design tokens, WCAG AA dark-mode contrast for navigation, forms, tables, and charts.
+- Overview dashboard: mapped-pathway KPIs, progress bar, next actions, semester summary.
+- Prerequisite graph: rectangular nodes, fit/zoom controls, theme-aware colors.
+- Transfer Explorer: human-readable pathway labels and destination-specific official links.
+- Economic simulator: prominent cost totals and UMass Amherst part-time verification preset.
+- Research publications and benchmark table readability improvements.
+
 ## [1.2.0] - 2026-12-28
 
 ### UI/UX overhaul (six workspaces)

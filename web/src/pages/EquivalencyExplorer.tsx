@@ -4,9 +4,21 @@ import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
 import { filterEquivalencies } from '../engine/equivalencies'
 import { CourseLabel } from '../components/CourseLabel'
-import type { Course, EquivalencyRecord } from '../types/data'
+import type { Course, EquivalencyRecord, Institution, Pathway } from '../types/data'
+import { equivalencyPathwayLabel } from '../lib/pathwayLabels'
+import { formatClassification } from '../lib/formatLabels'
 
-function EquivalencyTable({ courses, equivalencies }: { courses: Course[]; equivalencies: EquivalencyRecord[] }) {
+function EquivalencyTable({
+  courses,
+  equivalencies,
+  pathways,
+  institutions,
+}: {
+  courses: Course[]
+  equivalencies: EquivalencyRecord[]
+  pathways: Pathway[]
+  institutions: Institution[]
+}) {
   const [pathwayId, setPathwayId] = useState('')
   const [classification, setClassification] = useState('')
 
@@ -34,7 +46,7 @@ function EquivalencyTable({ courses, equivalencies }: { courses: Course[]; equiv
           <option value="">All pathway maps</option>
           {pathwayIds.map((id) => (
             <option key={id} value={id}>
-              {id}
+              {equivalencyPathwayLabel(id, pathways, institutions)}
             </option>
           ))}
         </select>
@@ -46,7 +58,7 @@ function EquivalencyTable({ courses, equivalencies }: { courses: Course[]; equiv
           <option value="">All classifications</option>
           {classes.map((c) => (
             <option key={c} value={c}>
-              {c}
+              {formatClassification(c)}
             </option>
           ))}
         </select>
@@ -54,28 +66,30 @@ function EquivalencyTable({ courses, equivalencies }: { courses: Course[]; equiv
       </div>
       <Card>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <table className="tpl-table w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-zinc-200 dark:border-zinc-700">
-                <th className="py-2">Source</th>
-                <th>Pathway / Destination</th>
+              <tr>
+                <th>Source</th>
+                <th>Pathway map</th>
                 <th>Destination course</th>
-                <th>Class</th>
-                <th>Credits</th>
+                <th>Status</th>
+                <th className="tabular-nums">Credits</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id} className="border-b border-zinc-100 dark:border-zinc-800">
-                  <td className="py-2">
+                <tr key={r.id}>
+                  <td>
                     <CourseLabel courses={courses} courseId={r.source_course_id} />
                   </td>
-                  <td className="text-xs text-zinc-600 dark:text-zinc-300">{r.pathway_id}</td>
+                  <td className="max-w-[14rem] text-xs leading-snug text-zinc-700 dark:text-zinc-200">
+                    {equivalencyPathwayLabel(r.pathway_id, pathways, institutions)}
+                  </td>
                   <td>
                     {r.destination_course_code} — {r.destination_course_title}
                   </td>
-                  <td className="text-xs">{r.classification}</td>
-                  <td>
+                  <td className="text-xs">{formatClassification(r.classification)}</td>
+                  <td className="tabular-nums">
                     {r.source_credits}→{r.destination_credits_awarded}
                   </td>
                 </tr>
@@ -97,7 +111,12 @@ export function EquivalencyExplorer() {
             title="Equivalency Explorer"
             description="MassTransfer-derived equivalency rows from mass_transfer.json only."
           />
-          <EquivalencyTable courses={data.courses} equivalencies={data.equivalencies} />
+          <EquivalencyTable
+            courses={data.courses}
+            equivalencies={data.equivalencies}
+            pathways={data.pathways}
+            institutions={data.institutions}
+          />
         </>
       )}
     </DataGate>

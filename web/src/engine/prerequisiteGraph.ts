@@ -257,16 +257,12 @@ export function toCytoscapeElements(
     if (opts?.criticalPathIds?.has(c.id)) classes.push('critical-path')
     const st = opts?.statusById?.get(c.id)
     if (st) classes.push(st)
-    const title =
-      c.title.length > 24 ? `${c.title.slice(0, 22)}…` : c.title
-    const statusTag =
-      c.prerequisite_status === 'verified_none'
-        ? '✓ none'
-        : c.prerequisite_status === 'verified'
-          ? '✓ prereq'
-          : '?'
+    const title = c.title.length > 36 ? `${c.title.slice(0, 34)}…` : c.title
     elements.push({
-      data: { id: c.id, label: `${c.code}\n${title}\n${statusTag}` },
+      data: {
+        id: c.id,
+        label: `${c.code}\n${title}`,
+      },
       classes: classes.length ? classes.join(' ') : undefined,
     })
   }

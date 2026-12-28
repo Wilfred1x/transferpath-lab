@@ -15,6 +15,7 @@ import {
   SCHEDULER_HORIZON_TERMS,
   type BenchmarkRow,
 } from '../engine/benchmarkDiagnostics'
+import { useTheme } from '../context/ThemeContext'
 
 type ExtendedRow = BenchmarkRow & {
   scenario_status?: string
@@ -27,6 +28,9 @@ type ExtendedRow = BenchmarkRow & {
 }
 
 export function ResearchLab() {
+  const { theme } = useTheme()
+  const chartGrid = theme === 'dark' ? '#3f3f46' : '#e4e4e7'
+  const chartText = theme === 'dark' ? '#e4e4e7' : '#3f3f46'
   const [rows, setRows] = useState<ExtendedRow[]>([])
   const [search, setSearch] = useState('')
   useEffect(() => {
@@ -123,13 +127,17 @@ export function ResearchLab() {
           <div className="mt-4 h-96">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} layout="vertical" margin={{ left: 8, right: 16, top: 8, bottom: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis type="number" label={{ value: 'Terms scheduled', position: 'insideBottom', offset: -2 }} />
+                <CartesianGrid stroke={chartGrid} strokeDasharray="3 3" />
+                <XAxis
+                  type="number"
+                  tick={{ fill: chartText, fontSize: 11 }}
+                  label={{ value: 'Terms scheduled', position: 'insideBottom', offset: -2, fill: chartText }}
+                />
                 <YAxis
                   type="category"
                   dataKey="label"
                   width={140}
-                  tick={{ fontSize: 11 }}
+                  tick={{ fontSize: 11, fill: chartText }}
                   interval={0}
                 />
                 <Tooltip
@@ -159,23 +167,23 @@ export function ResearchLab() {
               </button>
             </div>
             <div className="max-h-96 overflow-auto">
-              <table className="w-full text-left text-xs">
+              <table className="tpl-table w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-zinc-200 dark:border-zinc-700">
-                    <th className="p-1">Scenario</th>
-                    <th className="p-1">Status</th>
-                    <th className="p-1">Baseline results</th>
-                    <th className="p-1">Optimizer results</th>
-                    <th className="p-1">Sentinel</th>
-                    <th className="p-1">Pool (n / cr)</th>
-                    <th className="p-1">Baseline cost (actual cr)</th>
+                  <tr>
+                    <th>Scenario</th>
+                    <th>Status</th>
+                    <th>Baseline results</th>
+                    <th>Optimizer results</th>
+                    <th>Sentinel</th>
+                    <th>Pool (n / cr)</th>
+                    <th className="tabular-nums">Baseline cost (actual cr)</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredTable.map((r) => (
-                    <tr key={r.scenario_id} className="border-b border-zinc-100 dark:border-zinc-800">
-                      <td className="p-1 font-mono">{r.scenario_id}</td>
-                      <td className="p-1">
+                    <tr key={r.scenario_id}>
+                      <td className="font-mono text-[11px]">{r.scenario_id}</td>
+                      <td>
                         {(() => {
                           const b = scenarioStatusBadge(r.scenario_status)
                           return (

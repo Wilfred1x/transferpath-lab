@@ -10,7 +10,55 @@
 body {
   margin: 0;
   min-height: 100vh;
-  @apply bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100;
+  @apply bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+}
+
+.tpl-muted {
+  @apply text-zinc-600 dark:text-zinc-300;
+}
+
+.tpl-label {
+  @apply text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400;
+}
+
+.tpl-input {
+  @apply rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-sm text-zinc-900 shadow-sm dark:border-zinc-600 dark:bg-zinc-950 dark:text-zinc-100;
+}
+
+.tpl-nav-inactive {
+  @apply text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800;
+}
+
+.tpl-table th {
+  @apply border-b border-zinc-200 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:border-zinc-600 dark:text-zinc-300;
+}
+
+.tpl-table td {
+  @apply border-b border-zinc-100 py-2 dark:border-zinc-800;
+}
+
+.tpl-kpi {
+  @apply rounded-lg border border-zinc-200 bg-zinc-50/80 px-3 py-2.5 dark:border-zinc-700 dark:bg-zinc-900/60;
+}
+
+.tpl-kpi-value {
+  @apply text-xl font-semibold tabular-nums tracking-tight text-zinc-900 dark:text-zinc-50;
+}
+
+.tpl-btn-secondary {
+  @apply rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-zinc-800 shadow-sm hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800;
+}
+
+.tpl-btn-primary {
+  @apply rounded-md bg-teal-800 px-3 py-1.5 text-sm font-medium text-white shadow-sm hover:bg-teal-900 dark:bg-teal-600 dark:hover:bg-teal-500;
+}
+
+.tpl-progress-track {
+  @apply h-2.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800;
+}
+
+.tpl-progress-fill {
+  @apply h-full rounded-full bg-teal-700 transition-[width] dark:bg-teal-500;
 }
 
 .sr-only {

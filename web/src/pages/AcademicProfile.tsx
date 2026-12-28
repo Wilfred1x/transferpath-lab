@@ -6,6 +6,7 @@ import { CourseLabel } from '../components/CourseLabel'
 import { useProfile } from '../context/ProfileContext'
 import type { AcademicProfile } from '../types/data'
 import { subjectPrefix } from '../engine/prerequisiteGraph'
+import { formatPathwayHeadline } from '../lib/formatLabels'
 
 const GRADE_OPTIONS = ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'F', 'I', 'INC', 'INCOMPLETE', 'P', 'W', ''] as const
 const PAGE_SIZE = 25
@@ -154,7 +155,7 @@ function AcademicProfileEditor({
               <option value="">— None —</option>
               {data.pathways.map((pw) => (
                 <option key={pw.id} value={pw.id}>
-                  {pw.name}
+                  {formatPathwayHeadline(pw, data.institutions)}
                 </option>
               ))}
             </select>
@@ -225,10 +226,13 @@ function AcademicProfileEditor({
         <p className="mb-2 text-xs text-zinc-500">
           Showing {pageRows.length} of {filtered.length} matching courses (page {page + 1}/{pageCount})
         </p>
-        <table className="w-full text-left text-sm">
+        <p className="mb-2 text-[11px] tpl-muted">
+          Grades: passing marks earn credit; F/W/INC are attempted without credit; developmental rows follow catalog flags.
+        </p>
+        <table className="tpl-table w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-zinc-200 dark:border-zinc-700">
-              <th className="py-2">Done</th>
+            <tr>
+              <th>Completed</th>
               <th>Course</th>
               <th>Grade</th>
             </tr>

@@ -34,7 +34,7 @@ function SidebarLink({
         `flex items-center gap-2 rounded-md px-2.5 py-2 text-sm transition-colors ${
           isActive
             ? 'bg-teal-800 font-medium text-white dark:bg-teal-700'
-            : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/80'
+            : 'tpl-nav-inactive'
         }`
       }
     >
@@ -85,10 +85,10 @@ export function Layout() {
               </NavLink>
             </div>
 
-            <label className="px-1 text-xs text-zinc-600 dark:text-zinc-400">
-              {!sidebarCollapsed && <span className="mb-1 block font-medium">Active profile</span>}
+            <label className="px-1 text-xs text-zinc-600 dark:text-zinc-300">
+              {!sidebarCollapsed && <span className="mb-1 block font-medium text-zinc-700 dark:text-zinc-200">Active profile</span>}
               <select
-                className="w-full rounded-md border border-zinc-300 bg-white px-2 py-1.5 text-sm dark:border-zinc-600 dark:bg-zinc-950"
+                className="tpl-input w-full"
                 value={dashboard.activeProfileId ?? ''}
                 onChange={(e) => setActiveProfileId(e.target.value || null)}
                 aria-label="Switch academic profile"
@@ -114,7 +114,7 @@ export function Layout() {
                     className={`flex items-center gap-2 rounded-md px-2.5 py-2 text-sm transition-colors ${
                       active
                         ? 'bg-teal-800 font-medium text-white dark:bg-teal-700'
-                        : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/80'
+                        : 'tpl-nav-inactive'
                     }`}
                   >
                     <Icon className="size-[1.125rem] shrink-0" aria-hidden />
@@ -133,7 +133,7 @@ export function Layout() {
               className="mt-2 border-t border-zinc-100 pt-3 dark:border-zinc-800"
             >
               {!sidebarCollapsed ? (
-                <p className="mb-1 px-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
+                <p className="mb-1 px-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                   Help &amp; settings
                 </p>
               ) : (

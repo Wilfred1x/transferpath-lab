@@ -12,6 +12,7 @@ import { validateSemesterPlan } from '../engine/planValidation'
 import { buildPlannerHeuristicBanner } from '../engine/plannerHeuristic'
 import type { Course, EquivalencyRecord, PlannedTerm } from '../types/data'
 import { prerequisiteStatusLabel } from '../lib/prerequisiteStatus'
+import { X } from 'lucide-react'
 import { PathwayMismatchBanner } from '../components/PathwayMismatchBanner'
 
 function newTerm(index: number): PlannedTerm {
@@ -254,11 +255,14 @@ function SemesterPlannerInner({
         </Card>
         <div className="grid gap-3 lg:col-span-2 md:grid-cols-2">
           {terms.map((term, ti) => (
-            <Card key={term.id} title={`${term.label} (${validation.totalCreditsByTerm[ti] ?? 0} cr)`}>
+            <Card
+              key={term.id}
+              title={`${term.label} · ${validation.totalCreditsByTerm[ti] ?? 0} / ${maxCredits} credits`}
+            >
               <div
                 role="list"
                 aria-label={`${term.label} courses`}
-                className="min-h-[120px] rounded-lg border-2 border-dashed border-zinc-200 p-2 dark:border-zinc-700"
+                className="min-h-[120px] rounded-lg border-2 border-dashed border-zinc-200 bg-zinc-50/50 p-2 dark:border-zinc-600 dark:bg-zinc-950/40"
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={() => {
                   if (dragCourseId) {
@@ -270,21 +274,30 @@ function SemesterPlannerInner({
                 {term.courseIds.map((id) => (
                   <div
                     key={id}
-                    className="mb-2 cursor-grab rounded border border-zinc-200 p-2 text-sm dark:border-zinc-700"
+                    className="mb-2 flex cursor-grab items-start gap-2 rounded-md border border-zinc-200 bg-white p-2 text-sm dark:border-zinc-700 dark:bg-zinc-900"
                     draggable
                     onDragStart={() => setDragCourseId(id)}
                     tabIndex={0}
                     onFocus={() => setFocusedCourse(id)}
                     role="listitem"
                   >
-                    <CourseLabel courses={courses} courseId={id} />
+                    <div className="min-w-0 flex-1">
+                      <CourseLabel courses={courses} courseId={id} />
+                      {validation.issues
+                        .filter((i) => i.courseId === id && i.termIndex === ti)
+                        .map((issue, ii) => (
+                          <p key={ii} className="mt-1 text-[11px] text-red-700 dark:text-red-300">
+                            {issue.message}
+                          </p>
+                        ))}
+                    </div>
                     <button
                       type="button"
-                      className="mt-1 text-xs text-red-700 underline dark:text-red-400"
+                      className="rounded-md border border-zinc-300 p-1 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
                       onClick={() => removeToPool(id)}
-                      aria-label="Remove from term"
+                      aria-label="Move course back to unscheduled pool"
                     >
-                      Remove to pool
+                      <X className="size-4" aria-hidden />
                     </button>
                   </div>
                 ))}

@@ -26,6 +26,7 @@ import {
   prerequisiteStatusCounts,
   prerequisiteStatusLabel,
 } from '../lib/prerequisiteStatus'
+import { useTheme } from '../context/ThemeContext'
 
 type ViewMode = 'pathway' | 'department' | 'focus'
 type ContentTab = 'graph' | 'verified_none' | 'unverified' | 'list'
@@ -203,7 +204,35 @@ function PrereqGraphView({
   focusId: string | null
 }) {
   const graphShellRef = useRef<HTMLDivElement>(null)
+  const { theme } = useTheme()
   const highlight = useMemo(() => (selected ? new Set([selected]) : undefined), [selected])
+  const graphColors = useMemo(
+    () =>
+      theme === 'dark'
+        ? {
+            default: '#64748b',
+            completed: '#14b8a6',
+            remaining: '#f59e0b',
+            inprogress: '#818cf8',
+            bottleneck: '#f87171',
+            text: '#f8fafc',
+            outline: '#020617',
+            edge: '#94a3b8',
+            canvas: '#09090b',
+          }
+        : {
+            default: '#64748b',
+            completed: '#0f766e',
+            remaining: '#d97706',
+            inprogress: '#4f46e5',
+            bottleneck: '#dc2626',
+            text: '#0f172a',
+            outline: '#f8fafc',
+            edge: '#475569',
+            canvas: '#f4f4f5',
+          },
+    [theme],
+  )
 
   useEffect(() => {
     if (!containerRef.current) return
@@ -232,64 +261,70 @@ function PrereqGraphView({
           selector: 'node',
           style: {
             label: 'data(label)',
+            shape: 'round-rectangle',
             'text-valign': 'center',
             'text-halign': 'center',
-            'font-size': '13px',
-            'font-weight': 'bold',
+            'font-size': '11px',
+            'font-weight': 600,
             'text-wrap': 'wrap',
-            'text-max-width': '200px',
-            width: '88px',
-            height: '88px',
-            padding: '6px',
-            'background-color': '#475569',
-            color: '#f8fafc',
-            'text-outline-width': 2,
-            'text-outline-color': '#0f172a',
+            'text-max-width': '128px',
+            width: 'label',
+            height: 'label',
+            padding: '10px',
+            'background-color': graphColors.default,
+            color: graphColors.text,
+            'text-outline-width': 0,
+            'border-width': 1,
+            'border-color': graphColors.edge,
           },
         },
-        { selector: 'node.status-completed', style: { 'background-color': '#0f766e' } },
-        { selector: 'node.status-remaining', style: { 'background-color': '#d97706' } },
-        { selector: 'node.status-inprogress', style: { 'background-color': '#6366f1' } },
+        { selector: 'node.status-completed', style: { 'background-color': graphColors.completed } },
+        { selector: 'node.status-remaining', style: { 'background-color': graphColors.remaining } },
+        { selector: 'node.status-inprogress', style: { 'background-color': graphColors.inprogress } },
         {
           selector: 'node.status-bottleneck',
-          style: { 'background-color': '#dc2626', width: '80px', height: '80px' },
+          style: { 'background-color': graphColors.bottleneck, 'border-width': 2, 'border-color': '#fef08a' },
         },
         {
           selector: 'node.highlight',
-          style: { 'border-width': '3px', 'border-color': '#fbbf24' },
+          style: { 'border-width': 3, 'border-color': '#fbbf24' },
         },
         {
           selector: 'node.critical-path',
-          style: { 'border-width': '3px', 'border-color': '#e11d48' },
+          style: { 'border-width': 3, 'border-color': '#e11d48' },
         },
         {
           selector: 'edge',
           style: {
-            width: '2px',
-            'line-color': '#94a3b8',
-            'target-arrow-color': '#94a3b8',
+            width: 2.5,
+            'line-color': graphColors.edge,
+            'target-arrow-color': graphColors.edge,
             'target-arrow-shape': 'triangle',
             'curve-style': 'bezier',
-            'arrow-scale': 1.2,
+            'arrow-scale': 1.35,
           },
         },
       ],
       layout: {
         name: 'breadthfirst',
         directed: true,
-        padding: 48,
-        spacingFactor: 1.55,
+        padding: 32,
+        spacingFactor: courses.length < 12 ? 1.1 : 1.45,
         avoidOverlap: true,
+        nodeDimensionsIncludeLabels: true,
       },
     })
     cy.on('tap', 'node', (evt) => setSelected(evt.target.id()))
-    cy.ready(() => cy.fit(undefined, 40))
+    cy.ready(() => {
+      cy.fit(undefined, courses.length < 8 ? 24 : 40)
+      cy.minZoom(courses.length < 6 ? 0.65 : 0.2)
+    })
     cyRef.current = cy
     return () => {
       cy.destroy()
       cyRef.current = null
     }
-  }, [courses, highlight, criticalIds, statusById, selected, containerRef, cyRef, setSelected])
+  }, [courses, highlight, criticalIds, statusById, selected, containerRef, cyRef, setSelected, graphColors])
 
   const zoom = (factor: number) => cyRef.current?.zoom(cyRef.current.zoom() * factor)
   const fit = () => cyRef.current?.fit(undefined, 40)
@@ -452,22 +487,20 @@ function PrereqGraphView({
         >
           {contentTab === 'graph' ? (
             <>
-              <div className="mb-2 flex flex-wrap gap-2">
-                <button type="button" className="rounded border px-2 py-1 text-xs" onClick={() => zoom(1.2)}>
-                  Zoom in
-                </button>
-                <button type="button" className="rounded border px-2 py-1 text-xs" onClick={() => zoom(0.85)}>
-                  Zoom out
-                </button>
-                <button type="button" className="rounded border px-2 py-1 text-xs" onClick={fit}>
-                  Fit
-                </button>
-                <button type="button" className="rounded border px-2 py-1 text-xs" onClick={resetView}>
-                  Reset view
-                </button>
-                <button type="button" className="rounded border px-2 py-1 text-xs" onClick={() => void toggleFullscreen()}>
-                  Fullscreen
-                </button>
+              <div className="mb-2 flex flex-wrap gap-1.5" role="toolbar" aria-label="Graph view controls">
+                {(
+                  [
+                    ['Zoom in', () => zoom(1.2)],
+                    ['Zoom out', () => zoom(0.85)],
+                    ['Fit graph', fit],
+                    ['Reset view', resetView],
+                    ['Fullscreen', () => void toggleFullscreen()],
+                  ] as const
+                ).map(([label, fn]) => (
+                  <button key={label} type="button" className="tpl-btn-secondary px-2 py-1 text-xs" onClick={fn}>
+                    {label}
+                  </button>
+                ))}
                 {selected ? (
                   <button type="button" className="rounded border px-2 py-1 text-xs" onClick={() => setSelected(null)}>
                     Clear selection
@@ -480,7 +513,7 @@ function PrereqGraphView({
                 <div ref={graphShellRef} className="rounded-lg border border-zinc-200 dark:border-zinc-700">
                   <div
                     ref={containerRef}
-                    className="h-[520px] w-full bg-zinc-100 dark:bg-zinc-950"
+                    className="h-[min(560px,70vh)] w-full bg-zinc-100 dark:bg-zinc-950"
                   />
                 </div>
               )}
@@ -538,14 +571,32 @@ function PrereqGraphView({
             </div>
           )}
           {selected ? (
-            <p className="mt-2 text-sm">
-              Selected: <CourseLabel courses={allCourses} courseId={selected} />
+            <div className="mt-3 rounded-lg border border-teal-200 bg-teal-50/80 p-3 text-sm dark:border-teal-900 dark:bg-teal-950/30">
+              <p className="tpl-label">Selected course</p>
+              <p className="mt-1 font-medium">
+                <CourseLabel courses={allCourses} courseId={selected} />
+              </p>
+              {(() => {
+                const c = allCourses.find((x) => x.id === selected)
+                return c ? (
+                  <dl className="mt-2 grid gap-1 text-xs tpl-muted sm:grid-cols-2">
+                    <div>
+                      <dt className="font-medium text-zinc-700 dark:text-zinc-300">Credits</dt>
+                      <dd className="tabular-nums">{c.credits}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-medium text-zinc-700 dark:text-zinc-300">Prerequisite data</dt>
+                      <dd>{prerequisiteStatusLabel(c.prerequisite_status)}</dd>
+                    </div>
+                  </dl>
+                ) : null
+              })()}
               {criticalIds && criticalIds.size > 1 ? (
-                <span className="ml-2 text-xs text-rose-700 dark:text-rose-300">
-                  Critical path length: {criticalIds.size} nodes (red border).
-                </span>
+                <p className="mt-2 text-xs text-rose-700 dark:text-rose-300">
+                  Critical path: {criticalIds.size} nodes (rose border).
+                </p>
               ) : null}
-            </p>
+            </div>
           ) : null}
           {focusId && downstream.length ? (
             <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">

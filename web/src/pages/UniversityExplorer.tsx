@@ -11,6 +11,7 @@ import {
   compareUniversities,
   type CompareWeights,
 } from '../engine/universityCompare'
+import { officialUrlLabel } from '../lib/officialUrlLabel'
 
 function ComparePanel({ institutions }: { institutions: Institution[] }) {
   const [selected, setSelected] = useState<string[]>(['bhcc', 'umass-boston', 'umass-amherst'])
@@ -148,10 +149,10 @@ export function UniversityExplorer() {
                           <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">{inst.known_limitations[0]}</p>
                         ) : null}
                         <ul className="mt-2">
-                          {inst.official_urls.slice(0, 2).map((u) => (
+                          {inst.official_urls.slice(0, 3).map((u) => (
                             <li key={u}>
-                              <a className="text-teal-700 underline dark:text-teal-400" href={u} target="_blank" rel="noreferrer">
-                                Official link
+                              <a className="text-teal-800 underline dark:text-teal-300" href={u} target="_blank" rel="noreferrer">
+                                {officialUrlLabel(u, inst.name)}
                               </a>
                             </li>
                           ))}

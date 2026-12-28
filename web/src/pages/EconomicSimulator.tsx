@@ -10,6 +10,25 @@ function formatUsd(n: number | null | undefined): string {
   return formatUsdOrUnknown(n)
 }
 
+function CostKpi({
+  label,
+  value,
+  large,
+}: {
+  label: string
+  value: string
+  large?: boolean
+}) {
+  return (
+    <div className="tpl-kpi">
+      <p className="tpl-label">{label}</p>
+      <p className={large ? 'text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-50' : 'tpl-kpi-value'}>
+        {value}
+      </p>
+    </div>
+  )
+}
+
 export function EconomicSimulator() {
   const [ccTerms, setCcTerms] = useState(4)
   const [ccCredits, setCcCredits] = useState(12)
@@ -38,12 +57,36 @@ export function EconomicSimulator() {
             : null,
         ].filter((d): d is { name: string; amount: number; fill: string } => d != null)
 
+        const partTimeCheck =
+          uniId === 'umass-amherst' &&
+          uniCreditsPerTerm === 6 &&
+          uniYears === 2 &&
+          projection.uniCostUsd === 30156
+
         return (
           <>
             <PageHeader
               title="Economic Simulator"
               description={projection.disclaimer}
             />
+            <div className="mb-4 grid gap-3 sm:grid-cols-3">
+              <CostKpi label="BHCC tuition (modeled)" value={formatUsd(projection.ccCostUsd)} />
+              <CostKpi
+                label={`${uni?.name?.replace('University of Massachusetts ', 'UMass ') ?? 'University'} tuition (modeled)`}
+                value={formatUsd(projection.uniCostUsd)}
+              />
+              <CostKpi
+                label={projection.costEstimateComplete ? 'Enrollment total' : 'Total (incomplete)'}
+                value={formatUsd(projection.totalCostUsd)}
+                large
+              />
+            </div>
+            {partTimeCheck ? (
+              <p className="mb-4 text-xs text-teal-800 dark:text-teal-200">
+                Verified: UMass Amherst part-time at 6 credits/semester × 2 years matches bundled $1,256.50/credit →{' '}
+                {formatUsd(30156)} university tuition.
+              </p>
+            ) : null}
             {projection.uniTuitionWarning ? (
               <p className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
                 {projection.uniTuitionWarning}
@@ -51,12 +94,27 @@ export function EconomicSimulator() {
             ) : null}
             <div className="grid gap-4 lg:grid-cols-2">
               <Card title="Inputs (your planning assumptions)">
+                <button
+                  type="button"
+                  className="mb-3 tpl-btn-secondary text-xs"
+                  onClick={() => {
+                    setUniId('umass-amherst')
+                    setUniCreditsPerTerm(6)
+                    setUniYears(2)
+                  }}
+                >
+                  Load UMass Amherst part-time check (6 cr/sem, 2 years)
+                </button>
+                <p className="mb-3 text-[11px] tpl-muted">
+                  Assumptions only — not financial aid, fees beyond published tuition rows, or equal educational outcomes
+                  across scenarios.
+                </p>
                 <label className="block text-sm">
                   CC terms at BHCC
                   <input
                     type="number"
                     min={1}
-                    className="mt-1 w-full rounded border border-zinc-300 px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
+                    className="tpl-input mt-1 w-full"
                     value={ccTerms}
                     onChange={(e) => setCcTerms(Math.max(1, parsePositiveInput(Number(e.target.value), ccTerms)))}
                   />
@@ -66,7 +124,7 @@ export function EconomicSimulator() {
                   <input
                     type="number"
                     min={1}
-                    className="mt-1 w-full rounded border border-zinc-300 px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
+                    className="tpl-input mt-1 w-full"
                     value={ccCredits}
                     onChange={(e) => setCcCredits(Math.max(1, parsePositiveInput(Number(e.target.value), ccCredits)))}
                   />
@@ -76,7 +134,7 @@ export function EconomicSimulator() {
                   <input
                     type="number"
                     min={1}
-                    className="mt-1 w-full rounded border border-zinc-300 px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
+                    className="tpl-input mt-1 w-full"
                     value={uniCreditsPerTerm}
                     onChange={(e) =>
                       setUniCreditsPerTerm(Math.max(1, parsePositiveInput(Number(e.target.value), uniCreditsPerTerm)))
@@ -89,7 +147,7 @@ export function EconomicSimulator() {
                     type="number"
                     min={0}
                     step={0.5}
-                    className="mt-1 w-full rounded border border-zinc-300 px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
+                    className="tpl-input mt-1 w-full"
                     value={uniYears}
                     onChange={(e) => setUniYears(Math.max(0, parsePositiveInput(Number(e.target.value), uniYears)))}
                   />
@@ -97,7 +155,7 @@ export function EconomicSimulator() {
                 <label className="mt-3 block text-sm">
                   University
                   <select
-                    className="mt-1 w-full rounded border border-zinc-300 px-2 py-1 dark:border-zinc-600 dark:bg-zinc-950"
+                    className="tpl-input mt-1 w-full"
                     value={uniId}
                     onChange={(e) => setUniId(e.target.value)}
                   >
