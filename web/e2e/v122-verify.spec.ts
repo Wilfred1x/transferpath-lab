@@ -15,7 +15,9 @@ test('v1.2.2 verification screenshots', async () => {
 
   await page.goto(`${base}/#/research-lab`)
   await page.waitForLoadState('networkidle')
-  await page.waitForTimeout(400)
+  await page.getByText('Excluded from term-comparison chart').waitFor({ timeout: 15_000 })
+  await page.getByRole('heading', { name: /Research Lab/i }).scrollIntoViewIfNeeded()
+  await page.waitForTimeout(300)
   await page.screenshot({ path: path.join(artifacts, 'v122_research_benchmarks.png'), fullPage: true })
 
   await browser.close()
