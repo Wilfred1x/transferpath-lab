@@ -46,6 +46,18 @@ def test_scheduler_seeds_completed_and_respects_credit_cap() -> None:
     assert not result.get("feasible") or all(t["credits"] <= 8 for t in result["terms"])
 
 
+def test_stub_coid_courses_marked_unverified_missing() -> None:
+    catalog = json.loads((ROOT / "data" / "course_catalogs" / "bhcc.json").read_text())
+    stubs = [
+        c
+        for c in catalog["courses"]
+        if int((c.get("prerequisite_catalog_verification") or {}).get("coid") or 0) >= 14800
+        and c["id"] not in ("bhcc:PHY251", "bhcc:PHY252")
+    ]
+    assert len(stubs) == 54
+    assert all(c.get("prerequisite_status") == "unverified_missing" for c in stubs)
+
+
 def test_phy251_not_verified_none_in_catalog() -> None:
     catalog = json.loads((ROOT / "data" / "course_catalogs" / "bhcc.json").read_text())
     phy = next(c for c in catalog["courses"] if c["id"] == "bhcc:PHY251")

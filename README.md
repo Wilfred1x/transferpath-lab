@@ -32,7 +32,7 @@ make pipeline    # acquire, validate, tests, literature, benchmarks, publication
 ```
 
 Publications: `make publications` → `paper/output/` and `web/public/publications/`.  
-**Release:** v1.3.3 — scheduler/validator parity, PHY-251/PHY-252 catalog COID correction, dashboard earned-credit fix without pathway, and benchmark baseline integrity (see `CHANGELOG.md`).  
+**Release:** v1.3.4 — stub COID courses marked unverified_missing, pathway mismatch one-click fixes, publications synced to 10/13 comparable benchmarks (see `CHANGELOG.md`).  
 Audit: see `AUDIT_REPORT.md` (**v1.0.1** institutional accuracy remediation).
 
 ## Citation

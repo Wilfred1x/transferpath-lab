@@ -143,6 +143,7 @@ def main() -> int:
     summary = bench.get("summary", {})
     rows = bench.get("rows", [])
     scenario_n = summary.get("scenario_count", len(rows))
+    comparable_n = sum(1 for r in rows if r.get("baseline_feasible") and r.get("advanced_feasible"))
     cov = load_bhcc_coverage()
 
     sample_lines = []
@@ -167,7 +168,8 @@ def main() -> int:
         f"(actual scheduled credits priced at BHCC's published $289/cr rate; "
         "scenario pools vary from 5 to 15 courses). "
         f"Aggregate feasibility (baseline scheduler): {summary.get('baseline_feasible_rate', 'see JSON'):.4f}; "
-        f"advanced scheduler: {summary.get('advanced_feasible_rate', 'see JSON'):.4f}.\n\n"
+        f"advanced scheduler: {summary.get('advanced_feasible_rate', 'see JSON'):.4f}. "
+        f"Pairwise comparable scenarios (both baseline and optimizer feasible): **{comparable_n} of {scenario_n}**.\n\n"
         f"BHCC catalog coverage: **{cov['total']}** courses "
         f"({cov['verified']} verified prereqs, {cov['verified_none']} verified none, "
         f"{cov['unverified_missing']} unverified/missing, {cov['developmental']} developmental).\n",
@@ -192,6 +194,7 @@ def main() -> int:
         "- `engine/benchmarking.py` — synthetic scenario harness (actual scheduled credits x rate)\n",
         "algorithm_benchmark_report": md_header("Algorithm Benchmark Report")
         + f"Source: `research/results/benchmark_results.json` ({scenario_n} synthetic scenarios; "
+        f"{comparable_n} with both baseline and optimizer feasible; "
         "actual scheduled credits x $289/cr).\n\n"
         "Note: Course pool sizes vary across archetypes (5–15 courses); "
         "credit totals and costs are NOT apples-to-apples across different archetypes.\n\n"

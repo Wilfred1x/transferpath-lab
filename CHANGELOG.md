@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.4] - 2026-12-28
+
+### Catalog integrity (stub COIDs)
+- Reclassified **54** courses tied to Acalog stub COIDs (`coid >= 14800`) from false `verified_none` to **`unverified_missing`** with explicit notes (no fabricated prerequisite absence). PHY-251/PHY-252 remain **verified** at real COIDs `13835`/`13836`.
+- Trimmed `bhcc_catalog_coid_supplement.json` to physics overrides only; retained improved COID scoring in `verify_bhcc_prerequisites.py` for future runs.
+
+### UX and research sync
+- Pathway mismatch banner: **Switch destination to match pathway** and **Clear incompatible pathway** one-click actions.
+- Publications and benchmark briefs report **10/13** pairwise comparable scenarios and live catalog counts (**250** verified, **29** verified_none, **54** unverified_missing).
+
+AI-assisted tools were used during project development, including programming, debugging, statistical implementation, cross-checking numerical results, and document preparation.
+
 ## [1.3.3] - 2026-12-28
 
 ### Scheduling, validation, and benchmark integrity

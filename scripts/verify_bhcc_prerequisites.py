@@ -27,7 +27,7 @@ COID_MIN, COID_MAX = 12_800, 15_000
 CATALOG_VERSION = "2026-2027"
 COID_PROBE_WORKERS = 16
 COID_FETCH_RETRIES = 3
-UA = "TransferPathLab/1.3.3 (catalog verification; wilfred.assolloh@bhcc.edu)"
+UA = "TransferPathLab/1.3.4 (catalog verification; wilfred.assolloh@bhcc.edu)"
 RETRIEVED_AT = "2026-12-28"
 
 

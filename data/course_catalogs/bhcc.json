@@ -294,20 +294,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14830",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14830",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14830
+        "coid": 14830,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -910,20 +912,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14823",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14823",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14823
+        "coid": 14823,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -1040,20 +1044,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14825",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14825",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14825
+        "coid": 14825,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -1516,20 +1522,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14936",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14936",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14936
+        "coid": 14936,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -1602,20 +1610,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14941",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14941",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14941
+        "coid": 14941,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -1644,20 +1654,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14940",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14940",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14940
+        "coid": 14940,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -1862,20 +1874,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14939",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14939",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14939
+        "coid": 14939,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -1904,20 +1918,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14872",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14872",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14872
+        "coid": 14872,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -2034,20 +2050,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14918",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14918",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14918
+        "coid": 14918,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -2384,20 +2402,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14866",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14866",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14866
+        "coid": 14866,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -2954,20 +2974,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14919",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14919",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14919
+        "coid": 14919,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -3172,20 +3194,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14889",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14889",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14889
+        "coid": 14889,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -3390,20 +3414,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14888",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14888",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14888
+        "coid": 14888,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -3432,20 +3458,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14887",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14887",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14887
+        "coid": 14887,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -4926,20 +4954,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14937",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14937",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14937
+        "coid": 14937,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -4968,20 +4998,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14938",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14938",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14938
+        "coid": 14938,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -6873,20 +6905,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14895",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14895",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14895
+        "coid": 14895,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -7003,20 +7037,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14920",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14920",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14920
+        "coid": 14920,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -7177,20 +7213,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14923",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14923",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14923
+        "coid": 14923,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -7219,20 +7257,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14921",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14921",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14921
+        "coid": 14921,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -7305,20 +7345,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14862",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14862",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14862
+        "coid": 14862,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -7391,20 +7433,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14877",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14877",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14877
+        "coid": 14877,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -7433,20 +7477,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14878",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14878",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14878
+        "coid": 14878,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -7519,20 +7565,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14922",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14922",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14922
+        "coid": 14922,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -7605,20 +7653,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14925",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14925",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14925
+        "coid": 14925,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -7647,20 +7697,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14924",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14924",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14924
+        "coid": 14924,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -7689,20 +7741,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14926",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14926",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14926
+        "coid": 14926,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -8347,20 +8401,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14896",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14896",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14896
+        "coid": 14896,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -8389,20 +8445,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14897",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14897",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14897
+        "coid": 14897,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -8431,20 +8489,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14929",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14929",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14929
+        "coid": 14929,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -8473,20 +8533,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14927",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14927",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14927
+        "coid": 14927,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -8515,20 +8577,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14928",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14928",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14928
+        "coid": 14928,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -8557,20 +8621,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14930",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14930",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14930
+        "coid": 14930,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -8599,20 +8665,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14931",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14931",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14931
+        "coid": 14931,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -10672,20 +10740,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14881",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14881",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14881
+        "coid": 14881,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -11594,20 +11664,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14901",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14901",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14901
+        "coid": 14901,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -11636,20 +11708,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14903",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14903",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14903
+        "coid": 14903,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -11722,20 +11796,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14902",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14902",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14902
+        "coid": 14902,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -11764,20 +11840,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14904",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14904",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14904
+        "coid": 14904,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -11806,20 +11884,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14905",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14905",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14905
+        "coid": 14905,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -11848,20 +11928,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14906",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14906",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14906
+        "coid": 14906,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -11890,20 +11972,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14907",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14907",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14907
+        "coid": 14907,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -11932,20 +12016,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14909",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14909",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14909
+        "coid": 14909,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -11974,20 +12060,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14910",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14910",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14910
+        "coid": 14910,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -12016,20 +12104,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14908",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14908",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14908
+        "coid": 14908,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -12058,20 +12148,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14914",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14914",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14914
+        "coid": 14914,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -12100,20 +12192,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14912",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14912",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14912
+        "coid": 14912,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -12142,20 +12236,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14913",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14913",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14913
+        "coid": 14913,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -12184,20 +12280,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14911",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14911",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14911
+        "coid": 14911,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -12226,20 +12324,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14915",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14915",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14915
+        "coid": 14915,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -12268,20 +12368,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14916",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14916",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14916
+        "coid": 14916,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -12310,20 +12412,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14917",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14917",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14917
+        "coid": 14917,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -12352,20 +12456,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14849",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14849",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14849
+        "coid": 14849,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -12614,20 +12720,22 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
+          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14900",
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
       "prerequisite_catalog_verification": {
         "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14900",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
+        "verification_status": "unverified_missing",
         "prerequisite_text": null,
-        "coid": 14900
+        "coid": 14900,
+        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
       }
     },
     {
@@ -14566,5 +14674,6 @@
         "coid": 13767
       }
     }
-  ]
+  ],
+  "prerequisite_status_notice": "unverified_missing means prerequisite data was not fetched from catalog.bhcc.edu; do not treat as having no prerequisites."
 }

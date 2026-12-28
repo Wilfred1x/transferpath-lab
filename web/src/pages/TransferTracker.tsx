@@ -11,9 +11,10 @@ import { filterEquivalencies } from '../engine/equivalencies'
 import { resolveEquivalencyPathwayId } from '../engine/degreeAudit'
 import { loadTransferChecklist, saveTransferChecklist } from '../lib/transferChecklist'
 import { transferChecklistForDestination } from '../lib/transferChecklistDefaults'
+import { applyClearIncompatiblePathway, applySwitchDestinationToPathway } from '../lib/pathwayMismatchActions'
 
 export function TransferTracker() {
-  const { activeProfile } = useProfile()
+  const { activeProfile, upsertProfile } = useProfile()
   const [checklist, setChecklist] = useState<Record<string, boolean>>({})
 
   const profileId = activeProfile?.id ?? null
@@ -55,7 +56,7 @@ export function TransferTracker() {
               title="Transfer Requirements Tracker"
               description="Persistent checklist plus structured ONE_OF pathway requirements."
             />
-            {audit ? (
+            {audit && activeProfile ? (
               <PathwayMismatchBanner
                 compatibility={audit.destinationPathwayCompatibility}
                 destination={dest ?? null}
@@ -64,6 +65,15 @@ export function TransferTracker() {
                     (i) => i.id === audit.destinationPathwayCompatibility.pathwayDestinationInstitutionId,
                   ) ?? null
                 }
+                onSwitchDestinationToPathway={() =>
+                  upsertProfile(
+                    applySwitchDestinationToPathway(
+                      activeProfile,
+                      audit.destinationPathwayCompatibility.pathwayDestinationInstitutionId,
+                    ),
+                  )
+                }
+                onClearPathway={() => upsertProfile(applyClearIncompatiblePathway(activeProfile))}
               />
             ) : null}
             {!activeProfile ? (

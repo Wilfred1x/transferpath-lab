@@ -14,6 +14,7 @@ import type { Course, EquivalencyRecord, PlannedTerm } from '../types/data'
 import { prerequisiteStatusLabel } from '../lib/prerequisiteStatus'
 import { X } from 'lucide-react'
 import { PathwayMismatchBanner } from '../components/PathwayMismatchBanner'
+import { applyClearIncompatiblePathway, applySwitchDestinationToPathway } from '../lib/pathwayMismatchActions'
 import { ProfileOnboardingCTA } from '../components/ProfileOnboardingCTA'
 
 function newTerm(index: number): PlannedTerm {
@@ -84,6 +85,15 @@ function SemesterPlannerInner({
           compatibility={audit.destinationPathwayCompatibility}
           destination={destinationInstitution}
           pathwayDestination={pathwayDestinationInstitution}
+          onSwitchDestinationToPathway={() =>
+            upsertProfile(
+              applySwitchDestinationToPathway(
+                activeProfile,
+                audit.destinationPathwayCompatibility.pathwayDestinationInstitutionId,
+              ),
+            )
+          }
+          onClearPathway={() => upsertProfile(applyClearIncompatiblePathway(activeProfile))}
         />
         <div
           role="status"
