@@ -2,7 +2,7 @@
   "valid": true,
   "schema_valid": true,
   "error_count": 0,
-  "warning_count": 1,
+  "warning_count": 2,
   "schema": {
     "valid": true,
     "error_count": 0,
@@ -11,8 +11,9 @@
     "warnings": []
   },
   "completeness": {
-    "warning_count": 1,
+    "warning_count": 2,
     "warnings": [
+      "Prerequisite AST coverage: 230/344 courses carry raw catalog prerequisite_text while prerequisites_ast is TRUE (primarily non-core GenEd/elective rows pending structured AST parsing).",
       "Prerequisite data: 2/344 courses are unverified_missing \u2014 confirm prerequisites in the official BHCC catalog (do not assume no prerequisites). Verified coverage: 342/344 (99.42%)."
     ],
     "metrics": {
@@ -21,8 +22,8 @@
       "institution_count": 12,
       "institution_tuition_verified_percent": 100.0,
       "prerequisite_status_counts": {
-        "verified": 307,
-        "verified_none": 35,
+        "verified": 308,
+        "verified_none": 34,
         "unverified_missing": 2
       },
       "prerequisite_verified_coverage_percent": 99.42,
@@ -32,14 +33,16 @@
   },
   "errors": [],
   "warnings": [
+    "Prerequisite AST coverage: 230/344 courses carry raw catalog prerequisite_text while prerequisites_ast is TRUE (primarily non-core GenEd/elective rows pending structured AST parsing).",
     "Prerequisite data: 2/344 courses are unverified_missing \u2014 confirm prerequisites in the official BHCC catalog (do not assume no prerequisites). Verified coverage: 342/344 (99.42%)."
   ],
   "stats": {
     "pathway_count": 12,
     "institution_count": 12,
     "course_count": 344,
-    "prerequisite_status_verified": 307,
-    "prerequisite_status_verified_none": 35,
+    "unparsed_prerequisite_text_count": 230,
+    "prerequisite_status_verified": 308,
+    "prerequisite_status_verified_none": 34,
     "prerequisite_status_unverified_missing": 2,
     "equivalency_count": 41,
     "pathway_requirement_spec_count": 12,

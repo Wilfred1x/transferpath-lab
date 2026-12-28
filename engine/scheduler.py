@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from engine.academic_progress import grade_passes
 from engine.prerequisite_ast import StudentContext, course_satisfied
 from engine.schedule_qualification import apply_feasibility_qualification
 
@@ -16,10 +17,12 @@ def _seed_completed(
     completed_course_ids: list[str] | None,
     completed_grades: dict[str, str] | None,
 ) -> tuple[set[str], dict[str, str]]:
-    completed: set[str] = set(completed_course_ids or [])
     grades = dict(completed_grades or {})
-    for cid in completed:
-        grades.setdefault(cid, "A")
+    completed: set[str] = set()
+    for cid in completed_course_ids or []:
+        g = grades.setdefault(cid, "A")
+        if grade_passes(g):
+            completed.add(cid)
     return completed, grades
 
 
@@ -29,8 +32,12 @@ def _course_ready(
     completed: set[str],
     grades: dict[str, str],
     courses_map: dict[str, dict[str, Any]],
+    placements: set[str] | None = None,
 ) -> bool:
-    ctx = StudentContext(completed={cid: grades[cid] for cid in completed if cid in grades}, placements=set())
+    ctx = StudentContext(
+        completed={cid: grades[cid] for cid in completed if cid in grades},
+        placements=set(placements or ()),
+    )
     prereq = course.get("prerequisites_ast") or {"kind": "TRUE"}
     return course_satisfied(prereq, ctx, courses_map)
 
@@ -60,10 +67,13 @@ def schedule_courses(
     start_term_index: int = 0,
     completed_course_ids: list[str] | None = None,
     completed_grades: dict[str, str] | None = None,
+    placements: set[str] | list[str] | None = None,
 ) -> dict[str, Any]:
     courses_map = _courses_by_id(catalog)
     completed, grades = _seed_completed(completed_course_ids, completed_grades)
-    remaining = [cid for cid in course_ids if cid in courses_map and cid not in completed]
+    deduped_ids = list(dict.fromkeys(course_ids))
+    remaining = [cid for cid in deduped_ids if cid in courses_map and cid not in completed]
+    active_placements = set(placements or ())
     terms: list[dict[str, Any]] = []
     term_index = start_term_index
 
@@ -82,7 +92,7 @@ def schedule_courses(
         ready = [
             cid
             for cid in remaining
-            if _course_ready(courses_map[cid], completed=completed, grades=grades, courses_map=courses_map)
+            if _course_ready(courses_map[cid], completed=completed, grades=grades, courses_map=courses_map, placements=active_placements)
         ]
         if not ready:
             return _finalize(
@@ -141,7 +151,8 @@ def schedule_courses(
         for cid in term_courses:
             remaining.remove(cid)
             completed.add(cid)
-            grades.setdefault(cid, "A")
+            if not grade_passes(grades.get(cid)):
+                grades[cid] = "A"
         terms.append({"term_index": term_index, "course_ids": term_courses, "credits": credits})
         term_index += 1
         if term_index - start_term_index > 40:

@@ -64,6 +64,13 @@ export function courseSatisfied(node: PrereqNode | undefined, ctx: StudentContex
         if (!cid || !ctx.completed[cid]) return false
         return gradePasses(ctx.completed[cid], mg)
       }
+      if (mg && (req.kind === 'AND' || req.kind === 'OR')) {
+        return courseSatisfied(
+          { kind: req.kind, children: req.children.map((ch) => ({ kind: 'MIN_GRADE' as const, requirement: ch, min_grade: mg })) },
+          ctx,
+          index,
+        )
+      }
       return courseSatisfied(req, ctx, index)
     }
     default:

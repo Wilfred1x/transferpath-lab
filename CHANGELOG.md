@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.5.1 — Final Comprehensive Stabilization Release (2026-12-28)
+
+- **Official BHCC 2026–2027 STEM prerequisite AST fixes (`data/course_catalogs/bhcc.json` & mirror):**
+  - Fixed `CHM-201` (`verified_none` → `verified`, `MAT-197` min `C` prereq + `ENG-111` pre/coreq), `CHM-202` (`CHM-201` min `C`), `CHM-251` (`CHM-202` min `C` AND `ENG-112` min `C`), and `CHM-252` (`CHM-251` min `C`).
+  - Fixed `BIO-195` (`((ENG-095 AND RDG-095) OR ELL-103) AND MAT-194` min `C`), `BIO-196` (`BIO-195` min `C`), `BIO-207` (`MAT-197 AND BIO-195 AND (BIO-196 OR BIO-120)`), and `BIO-208` (`BIO-196` min `C` + `BIO-207` pre/coreq).
+  - Fixed `MAT-291` wrong prerequisite (`MAT-282` → official `MAT-281` min `C`), added `min_grade: "C"` across `MAT-097..MAT-291` and explicit `course_id` on `PHY-251`/`PHY-252`, and populated `ENG-111`/`ENG-112` gateway ASTs.
+  - Updated catalog status counts: **`308` verified, `34` verified_none, `2` unverified_missing** (`CSC-299`, `INT-299CSC`), and added validation completeness warning surfacing `230/344` remaining non-core courses with raw `prerequisite_text` while `prerequisites_ast` is `TRUE`.
+  - Synced `scripts/acquire_data.py` fallback prerequisite defaults and `engine/prerequisite_status.py` official BHCC URLs so CI never regresses verified ASTs.
+- **Scheduler & AST parity fixes (Python + TypeScript):**
+  - Deduplicated `course_ids` preserving order, excluded failed grades in `completed_course_ids` from counting as completed, fixed retake grade overwrite so rescheduled failed courses unlock downstream prerequisites, added optional `placements` parameter, and propagated `min_grade` through `MIN_GRADE` wrapping `AND`/`OR`.
+  - Added optional `completed_course_ids` support to `project_pathway_remaining_cc_cost`.
+- **Honest benchmark reproduction (`research/results/benchmark_results.json`):**
+  - Re-ran `scripts/benchmark_algorithms.py` without manipulating scenarios: with true `MAT`/`CHM`/`BIO`/`ENG` prerequisites enforced, **`2/13 (15.38%)`** synthetic scenarios are feasible under both baseline and advanced solvers (`0` sentinel violations, `0` constraint violations), honestly reporting unsatisfied external prerequisites on the other `8` previously passing scenarios.
+- **Regression tests:** Added `tests/test_v151_stabilization.py` covering all 12 mandatory stabilization scenarios (`95 passed` in `pytest`).
+
 ## [1.5.0] - 2026-12-28
 
 ### Institutional data and pricing

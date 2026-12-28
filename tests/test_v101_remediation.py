@@ -38,11 +38,11 @@ def test_economics_one_of_math_single_scheduler_course():
     math_opts = {"bhcc:MAT231", "bhcc:MAT281", "bhcc:MAT181"}
     math_scheduled = [c for c in active if c in math_opts]
     assert len(math_scheduled) == 1
-    sched = schedule_courses(catalog, course_ids=active, max_credits_per_term=15)
+    sched = schedule_courses(catalog, course_ids=active, max_credits_per_term=15, completed_course_ids=["bhcc:MAT194"], completed_grades={"bhcc:MAT194": "C"})
     assert sched["feasible"]
     scheduled_math = [c for term in sched["terms"] for c in term["course_ids"] if c in math_opts]
     assert len(scheduled_math) == 1
-    adv = optimize_schedule(catalog, active, max_terms=8, max_credits_per_term=15)
+    adv = optimize_schedule(catalog, active, max_terms=8, max_credits_per_term=15, completed_course_ids=["bhcc:MAT194"])
     adv_math = [c for term in adv.get("terms", []) for c in term.get("course_ids", []) if c in math_opts]
     assert len(adv_math) == 1
 
@@ -52,6 +52,7 @@ def test_economics_one_of_math_single_scheduler_course():
         institutions,
         community_college_id="bhcc",
         course_ids=active,
+        completed_course_ids=["bhcc:MAT194"],
     )
     priced_math = [c for c in cost["scheduled_course_ids"] if c in math_opts]
     assert len(priced_math) == 1

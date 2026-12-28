@@ -24,7 +24,7 @@ AI-assisted tools were used during project development, including programming, d
 
 | Structured pathways | 12/12 mapped | Structured partial audits; institutional review still applies. |
 
-| BHCC catalog | 344 course rows | 307 prerequisite verified; 35 verified none; 2 missing; 0 other; 1 unknown-credit rows. |
+| BHCC catalog | 344 course rows | 308 prerequisite verified; 34 verified none; 2 missing; 0 other; 1 unknown-credit rows. |
 
 A data record is not an official transcript or admission evaluation. Each source record carries a verification status independent of whether all downstream requirements are represented. Retain original provenance through automated refresh; do not silently replace curated records with incomplete acquisition results. The tables below document the active data bundle.
 
@@ -120,7 +120,7 @@ Listed totals are not interchangeable: some per-credit amounts exclude mandatory
 
 | web client | Client-side TypeScript computation; no backend accounts, analytics or telemetry. Exports are intentionally initiated and users should not share unnecessary identifiers. |
 
-**Figure 1:** 10/13 baseline feasible; 10/13 advanced feasible; 9/13 advanced MILP optimal. Figure 1. Counts are regenerated from benchmark_results.json. MILP optimal is a subset, not an improvement estimate.
+**Figure 1:** 2/13 baseline feasible; 2/13 advanced feasible; 2/13 advanced MILP optimal. Figure 1. Counts are regenerated from benchmark_results.json. MILP optimal is a subset, not an improvement estimate.
 
 ## 4. Validation and reproducibility
 

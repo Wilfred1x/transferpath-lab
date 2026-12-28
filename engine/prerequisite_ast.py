@@ -59,6 +59,11 @@ def course_satisfied(node: dict[str, Any], ctx: StudentContext, course_index: di
             if not cid or cid not in ctx.completed:
                 return False
             return grade_passes(ctx.completed[cid], min_grade=mg)
+        if mg and req.get("kind") in ("AND", "OR"):
+            children = []
+            for ch in req.get("children", []):
+                children.append({"kind": "MIN_GRADE", "requirement": ch, "min_grade": mg})
+            return course_satisfied({"kind": req["kind"], "children": children}, ctx, course_index)
         inner = dict(req)
         if mg and inner.get("kind") == "COURSE":
             inner["min_grade"] = mg

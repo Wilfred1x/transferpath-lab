@@ -33,7 +33,7 @@ def test_topological_order_covers_all_courses():
 def test_scheduler_feasible_for_mathematics_subset():
     catalog = load_catalog()
     mat_ids = [c["id"] for c in catalog["courses"] if c["code"].startswith("MAT")]
-    result = schedule_courses(catalog, course_ids=mat_ids, max_credits_per_term=12)
+    result = schedule_courses(catalog, course_ids=mat_ids, max_credits_per_term=12, completed_course_ids=["bhcc:MAT093"])
     assert result["feasible"] is True
 
 

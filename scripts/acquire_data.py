@@ -666,12 +666,13 @@ def apply_verified_prerequisite_chains(courses_by_id: dict[str, dict]) -> None:
         {"kind": "COURSE", "course_code": "MAT 197", "min_grade": "C"},
     )
     # math_umboston map recommends PHY 251/252 alongside calculus sequence
-    set_prereq("MAT 282", {"kind": "COURSE", "course_code": "MAT 281"})
-    set_prereq("MAT 283", {"kind": "COURSE", "course_code": "MAT 282"})
-    set_prereq("MAT 285", {"kind": "COURSE", "course_code": "MAT 282"})
-    set_prereq("MAT 291", {"kind": "COURSE", "course_code": "MAT 282"})
-    set_prereq("CHM 202", {"kind": "COURSE", "course_code": "CHM 201"})
-    set_prereq("BIO 196", {"kind": "COURSE", "course_code": "BIO 195"})
+    set_prereq("MAT 282", {"kind": "COURSE", "course_id": "bhcc:MAT281", "course_code": "MAT 281", "min_grade": "C"})
+    set_prereq("MAT 283", {"kind": "COURSE", "course_id": "bhcc:MAT282", "course_code": "MAT 282", "min_grade": "C"})
+    set_prereq("MAT 285", {"kind": "COURSE", "course_id": "bhcc:MAT282", "course_code": "MAT 282", "min_grade": "C"})
+    set_prereq("MAT 291", {"kind": "COURSE", "course_id": "bhcc:MAT281", "course_code": "MAT 281", "min_grade": "C"})
+    set_prereq("CHM 201", {"kind": "COURSE", "course_id": "bhcc:MAT197", "course_code": "MAT 197", "min_grade": "C"})
+    set_prereq("CHM 202", {"kind": "COURSE", "course_id": "bhcc:CHM201", "course_code": "CHM 201", "min_grade": "C"})
+    set_prereq("BIO 196", {"kind": "COURSE", "course_id": "bhcc:BIO195", "course_code": "BIO 195", "min_grade": "C"})
 
 
 def build_institutions(fetch_log: list[FetchResult]) -> dict:

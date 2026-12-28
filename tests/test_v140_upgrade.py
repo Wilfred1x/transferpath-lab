@@ -95,5 +95,5 @@ def test_benchmark_results_synced_with_fixed_optimizer():
     summary = b["summary"]
     assert summary["scenario_count"] == 13
     assert summary["baseline_feasible_rate"] == summary["advanced_feasible_rate"]
-    assert round(summary["advanced_feasible_rate"] * 13) == 10
+    assert round(summary["advanced_feasible_rate"] * 13) == 2  # honest rate after v1.5.1 true catalog prereqs
     assert summary["unintended_term_horizon_sentinel_count"] == 0

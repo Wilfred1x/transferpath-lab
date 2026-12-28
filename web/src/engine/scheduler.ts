@@ -1,4 +1,5 @@
 import type { Course } from '../types/data'
+import { gradePasses } from './academicProgress'
 import { courseSatisfied, type StudentContext } from './prerequisiteAst'
 import {
   qualifyScheduledCourses,
@@ -26,10 +27,11 @@ function seedCompleted(
   completedCourseIds: string[] | undefined,
   completedGrades: Record<string, string> | undefined,
 ): { completed: Set<string>; grades: Record<string, string> } {
-  const completed = new Set(completedCourseIds ?? [])
   const grades = { ...(completedGrades ?? {}) }
-  for (const cid of completed) {
+  const completed = new Set<string>()
+  for (const cid of completedCourseIds ?? []) {
     if (!grades[cid]) grades[cid] = 'A'
+    if (gradePasses(grades[cid])) completed.add(cid)
   }
   return { completed, grades }
 }
@@ -39,10 +41,11 @@ function courseReady(
   completed: Set<string>,
   grades: Record<string, string>,
   coursesMap: Record<string, Course>,
+  placements?: Set<string>,
 ): boolean {
   const ctx: StudentContext = {
     completed: Object.fromEntries([...completed].map((id) => [id, grades[id] ?? 'A'])),
-    placements: new Set(),
+    placements: placements ?? new Set(),
   }
   return courseSatisfied(
     (course.prerequisites_ast ?? { kind: 'TRUE' }) as import('./prerequisiteAst').PrereqNode,
@@ -83,13 +86,16 @@ export function scheduleCourses(
     startTermIndex?: number
     completedCourseIds?: string[]
     completedGrades?: Record<string, string>
+    placements?: string[] | Set<string>
   },
 ): ScheduleResult {
   const maxCreditsPerTerm = options?.maxCreditsPerTerm ?? 15
   const startTermIndex = options?.startTermIndex ?? 0
   const coursesById = Object.fromEntries(courses.map((c) => [c.id, c]))
   const { completed, grades } = seedCompleted(options?.completedCourseIds, options?.completedGrades)
-  const remaining = courseIds.filter((id) => coursesById[id] && !completed.has(id))
+  const dedupedIds = [...new Set(courseIds)]
+  const remaining = dedupedIds.filter((id) => coursesById[id] && !completed.has(id))
+  const activePlacements = new Set(options?.placements ?? [])
   const terms: ScheduleTerm[] = []
   let termIndex = startTermIndex
 
@@ -104,7 +110,7 @@ export function scheduleCourses(
   }
 
   while (remaining.length) {
-    const ready = remaining.filter((cid) => courseReady(coursesById[cid]!, completed, grades, coursesById))
+    const ready = remaining.filter((cid) => courseReady(coursesById[cid]!, completed, grades, coursesById, activePlacements))
     if (!ready.length) {
       return finalizeSchedule(
         courses,
@@ -165,7 +171,7 @@ export function scheduleCourses(
       const idx = remaining.indexOf(cid)
       if (idx >= 0) remaining.splice(idx, 1)
       completed.add(cid)
-      if (!grades[cid]) grades[cid] = 'A'
+      if (!gradePasses(grades[cid])) grades[cid] = 'A'
     }
     terms.push({ termIndex, courseIds: termCourses, credits })
     termIndex += 1

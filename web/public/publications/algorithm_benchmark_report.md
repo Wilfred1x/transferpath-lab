@@ -16,9 +16,9 @@ AI-assisted tools were used during project development, including programming, d
 
 The harness compares a baseline greedy scheduler with the advanced Python optimizer on the same remaining course pool and synthetic completed-course set. Both methods receive the scenario's credit limit. The MILP also has a finite term horizon. Runtime is an implementation measurement and may vary substantially with hardware, dependency caches and process warmup.
 
-**Figure 1:** 10/13 baseline feasible; 10/13 advanced feasible; 9/13 advanced MILP optimal. Figure 1. Counts are regenerated from benchmark_results.json. MILP optimal is a subset, not an improvement estimate.
+**Figure 1:** 2/13 baseline feasible; 2/13 advanced feasible; 2/13 advanced MILP optimal. Figure 1. Counts are regenerated from benchmark_results.json. MILP optimal is a subset, not an improvement estimate.
 
-The benchmark contains 13 fictional scenarios, not observations of students. The baseline is feasible in 10/13 and the advanced scheduler in 10/13. The MILP returned a labeled optimum in 9/13. Among 10 pairwise-feasible scenarios, 10 have equal term counts and 10 have equal modeled tuition. These results do not establish optimizer superiority, student outcomes, or causal savings.
+The benchmark contains 13 fictional scenarios, not observations of students. The baseline is feasible in 2/13 and the advanced scheduler in 2/13. The MILP returned a labeled optimum in 2/13. Among 2 pairwise-feasible scenarios, 2 have equal term counts and 2 have equal modeled tuition. These results do not establish optimizer superiority, student outcomes, or causal savings.
 
 For a feasible schedule, modeled BHCC tuition equals actual scheduled credits times the published $289.00 per-credit total. Null costs are retained for infeasible plans or unavailable rates. No university tuition or foregone wages enter this benchmark.
 
@@ -28,29 +28,29 @@ For a feasible schedule, modeled BHCC tuition equals actual scheduled credits ti
 
 | --- | --- | --- | --- | --- | --- |
 
-| zero-credits | 15 / 53 | Yes / 5 / 53 | Yes / 5 / 53 | $15,317.00 / $15,317.00 | MILP |
+| zero-credits | 15 / 53 | No / 2 / 15 | No / 2 / 15 | Not available / Not available | Fallback / other |
 
-| partial-degree | 6 / 14 | Yes / 1 / 14 | Yes / 1 / 14 | $4,046.00 / $4,046.00 | MILP |
+| partial-degree | 6 / 14 | No / 1 / 6 | No / 1 / 6 | Not available / Not available | Fallback / other |
 
-| developmental-math | 15 / 53 | Yes / 7 / 53 | Yes / 7 / 53 | $15,317.00 / $15,317.00 | Fallback / other |
+| developmental-math | 15 / 53 | No / 2 / 15 | No / 2 / 15 | Not available / Not available | Fallback / other |
 
 | full-time | 6 / 19 | No / 1 / 15 | No / 1 / 15 | Not available / Not available | Fallback / other |
 
 | part-time | 6 / 19 | No / 3 / 15 | No / 3 / 15 | Not available / Not available | Fallback / other |
 
-| employment-constraints | 15 / 49 | Yes / 6 / 49 | Yes / 6 / 49 | $14,161.00 / $14,161.00 | MILP |
+| employment-constraints | 15 / 49 | No / 4 / 31 | No / 4 / 31 | Not available / Not available | Fallback / other |
 
-| major-change | 15 / 53 | Yes / 5 / 53 | Yes / 5 / 53 | $15,317.00 / $15,317.00 | MILP |
+| major-change | 15 / 53 | No / 2 / 15 | No / 2 / 15 | Not available / Not available | Fallback / other |
 
 | university-comparison | 5 / 12 | Yes / 1 / 12 | Yes / 1 / 12 | $3,468.00 / $3,468.00 | MILP |
 
 | unknown-equivalencies | 14 / 39 | Yes / 4 / 39 | Yes / 4 / 39 | $11,271.00 / $11,271.00 | MILP |
 
-| repeated-courses | 15 / 49 | Yes / 5 / 49 | Yes / 5 / 49 | $14,161.00 / $14,161.00 | MILP |
+| repeated-courses | 15 / 49 | No / 3 / 31 | No / 3 / 31 | Not available / Not available | Fallback / other |
 
-| alternative-prereqs | 15 / 53 | Yes / 5 / 53 | Yes / 5 / 53 | $15,317.00 / $15,317.00 | MILP |
+| alternative-prereqs | 15 / 53 | No / 2 / 15 | No / 2 / 15 | Not available / Not available | Fallback / other |
 
-| concurrent-requirements | 6 / 20 | Yes / 3 / 20 | Yes / 3 / 20 | $5,780.00 / $5,780.00 | MILP |
+| concurrent-requirements | 6 / 20 | No / 2 / 12 | No / 2 / 12 | Not available / Not available | Fallback / other |
 
 | infeasible-plan | 6 / 19 | No / 5 / 15 | No / 5 / 15 | Not available / Not available | Fallback / other |
 
@@ -68,9 +68,9 @@ For infeasible rows, scheduled terms and credits describe partial schedule outpu
 
 | Structured pathways | 12/12 mapped | Structured partial audits; institutional review still applies. |
 
-| BHCC catalog | 344 course rows | 307 prerequisite verified; 35 verified none; 2 missing; 0 other; 1 unknown-credit rows. |
+| BHCC catalog | 344 course rows | 308 prerequisite verified; 34 verified none; 2 missing; 0 other; 1 unknown-credit rows. |
 
-Pairwise comparisons are restricted to 10 scenarios where both methods report feasible. Explicit outputs include 0 horizon flags and 0 reported constraint violations. The harness does not randomly sample students or institution-level decisions; it is a regression and stress-test corpus.
+Pairwise comparisons are restricted to 2 scenarios where both methods report feasible. Explicit outputs include 0 horizon flags and 0 reported constraint violations. The harness does not randomly sample students or institution-level decisions; it is a regression and stress-test corpus.
 
 | Stage | Operational method | Evidence or validation |
 

@@ -163,11 +163,12 @@ def project_pathway_remaining_cc_cost(
     community_college_id: str,
     course_ids: list[str],
     max_credits_per_term: int = 15,
+    completed_course_ids: list[str] | None = None,
 ) -> dict[str, Any]:
     """Price only the listed remaining courses (ONE_OF groups should pass a single alternative)."""
     from engine.scheduler import schedule_courses
 
-    sched = schedule_courses(catalog, course_ids=course_ids, max_credits_per_term=max_credits_per_term)
+    sched = schedule_courses(catalog, course_ids=course_ids, max_credits_per_term=max_credits_per_term, completed_course_ids=completed_course_ids)
     by_id = {i["id"]: i for i in institutions.get("institutions", [])}
     cc = by_id.get(community_college_id)
     rate = per_credit_total(cc) if cc else None

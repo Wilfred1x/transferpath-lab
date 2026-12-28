@@ -148,8 +148,8 @@ def test_bhcc_catalog_coverage_and_mat281_verified() -> None:
         by_status[st] = by_status.get(st, 0) + 1
         if c.get("developmental"):
             dev += 1
-    assert by_status.get("verified") == 307
-    assert by_status.get("verified_none") == 35
+    assert by_status.get("verified") == 308
+    assert by_status.get("verified_none") == 34
     assert by_status.get("unverified_missing", 0) == 2
     assert dev == 2
 
@@ -157,6 +157,7 @@ def test_bhcc_catalog_coverage_and_mat281_verified() -> None:
     assert mat281["prerequisite_status"] == "verified"
     assert mat281["prerequisites_ast"] == {
         "kind": "COURSE",
+        "course_id": "bhcc:MAT197",
         "course_code": "MAT 197",
         "min_grade": "C",
     }

@@ -19,8 +19,8 @@ def test_bhcc_catalog_prerequisite_status_values():
     total = len(catalog["courses"])
     assert counts["verified"] + counts["verified_none"] + counts["unverified_missing"] == total
     # v1.5.0 extends the previously verified catalog with nine verified and two unresolved courses.
-    assert counts["verified"] == 307
-    assert counts["verified_none"] == 35
+    assert counts["verified"] == 308
+    assert counts["verified_none"] == 34
     assert counts["unverified_missing"] == 2
     for course in catalog["courses"]:
         assert course["prerequisite_status"] in VALID_STATUSES

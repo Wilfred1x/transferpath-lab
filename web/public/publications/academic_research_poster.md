@@ -26,9 +26,9 @@ Transfer rules, prerequisite chains and tuition categories are dispersed across 
 
 | Structured pathways | 12/12 mapped | Structured partial audits; institutional review still applies. |
 
-| BHCC catalog | 344 course rows | 307 prerequisite verified; 35 verified none; 2 missing; 0 other; 1 unknown-credit rows. |
+| BHCC catalog | 344 course rows | 308 prerequisite verified; 34 verified none; 2 missing; 0 other; 1 unknown-credit rows. |
 
-**Figure 1:** 10/13 baseline feasible; 10/13 advanced feasible; 9/13 advanced MILP optimal. Figure 1. Counts are regenerated from benchmark_results.json. MILP optimal is a subset, not an improvement estimate.
+**Figure 1:** 2/13 baseline feasible; 2/13 advanced feasible; 2/13 advanced MILP optimal. Figure 1. Counts are regenerated from benchmark_results.json. MILP optimal is a subset, not an improvement estimate.
 
 ## Companion panel A | Methods and results
 
@@ -46,7 +46,7 @@ Transfer rules, prerequisite chains and tuition categories are dispersed across 
 
 | Costing | Benchmark uses actual scheduled credits x $289.00 BHCC rate. | Preserve missing prices as null; distinguish units, annual rates and credit billing. |
 
-The benchmark contains 13 fictional scenarios, not observations of students. The baseline is feasible in 10/13 and the advanced scheduler in 10/13. The MILP returned a labeled optimum in 9/13. Among 10 pairwise-feasible scenarios, 10 have equal term counts and 10 have equal modeled tuition. These results do not establish optimizer superiority, student outcomes, or causal savings.
+The benchmark contains 13 fictional scenarios, not observations of students. The baseline is feasible in 2/13 and the advanced scheduler in 2/13. The MILP returned a labeled optimum in 2/13. Among 2 pairwise-feasible scenarios, 2 have equal term counts and 2 have equal modeled tuition. These results do not establish optimizer superiority, student outcomes, or causal savings.
 
 A local-first architecture keeps the planning state on the user's device. The Python replication engine tests a mixed-integer formulation where SciPy is installed; the live browser uses a heuristic. Source URLs and uncertainty flags permit manual review. A verified rate or partial requirement record is not equivalent to a verified whole degree plan.
 

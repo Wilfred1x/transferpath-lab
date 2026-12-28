@@ -24,15 +24,15 @@ VERIFIED_PREREQ_EDGE: dict[str, str] = {
     "bhcc:MAT282": MASS_MATH_MAP,
     "bhcc:MAT283": MASS_MATH_MAP,
     "bhcc:MAT285": MASS_MATH_MAP,
-    "bhcc:MAT291": MASS_MATH_MAP,
-    "bhcc:BIO196": MASS_BIOLOGY_MAP,
-    "bhcc:CHM202": MASS_CHEMISTRY_MAP,
+    "bhcc:MAT291": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13485",
+    "bhcc:BIO196": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13080",
+    "bhcc:CHM201": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13808",
+    "bhcc:CHM202": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13801",
 }
 
 # Entry courses on those maps with no upstream BHCC course in the verified map table.
 VERIFIED_NONE: dict[str, str] = {
     "bhcc:BIO195": MASS_BIOLOGY_MAP,
-    "bhcc:CHM201": MASS_CHEMISTRY_MAP,
 }
 
 VALID_STATUSES = frozenset({"verified", "verified_none", "unverified_missing"})

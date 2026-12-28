@@ -488,7 +488,40 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "OR",
+            "children": [
+              {
+                "kind": "AND",
+                "children": [
+                  {
+                    "kind": "COURSE",
+                    "course_id": "bhcc:ENG095",
+                    "course_code": "ENG 095"
+                  },
+                  {
+                    "kind": "COURSE",
+                    "course_id": "bhcc:RDG095",
+                    "course_code": "RDG 095"
+                  }
+                ]
+              },
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:ELL103",
+                "course_code": "ELL 103"
+              }
+            ]
+          },
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:MAT194",
+            "course_code": "MAT 194",
+            "min_grade": "C"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -533,7 +566,9 @@
       "developmental": false,
       "prerequisites_ast": {
         "kind": "COURSE",
-        "course_code": "BIO 195"
+        "course_id": "bhcc:BIO195",
+        "course_code": "BIO 195",
+        "min_grade": "C"
       },
       "corequisites_ast": null,
       "availability": {
@@ -710,7 +745,34 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:MAT197",
+            "course_code": "MAT 197"
+          },
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:BIO195",
+            "course_code": "BIO 195"
+          },
+          {
+            "kind": "OR",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:BIO196",
+                "course_code": "BIO 196"
+              },
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:BIO120",
+                "course_code": "BIO 120"
+              }
+            ]
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -754,9 +816,16 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_id": "bhcc:BIO196",
+        "course_code": "BIO 196",
+        "min_grade": "C"
       },
-      "corequisites_ast": null,
+      "corequisites_ast": {
+        "kind": "COURSE",
+        "course_id": "bhcc:BIO207",
+        "course_code": "BIO 207"
+      },
       "availability": {
         "verification_status": "unverified",
         "terms": []
@@ -1135,9 +1204,16 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_id": "bhcc:MAT197",
+        "course_code": "MAT 197",
+        "min_grade": "C"
       },
-      "corequisites_ast": null,
+      "corequisites_ast": {
+        "kind": "COURSE",
+        "course_id": "bhcc:ENG111",
+        "course_code": "ENG 111"
+      },
       "availability": {
         "verification_status": "unverified",
         "terms": []
@@ -1156,14 +1232,16 @@
         ],
         "collection_method": "automated_http_fetch"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://www.mass.edu/masstransfer/a2b/mapped/chemistry_umboston.asp?from=3&ccprog=Chemical+Science+Concentration+(AA)",
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13808",
       "prerequisite_catalog_verification": {
-        "catalog_home": "https://catalog.bhcc.edu/",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13808",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
-        "verification_status": "unverified_missing",
-        "catalog_match_note": "Official catalog page fetched but prerequisite/corequisite sections were not parseable."
+        "catalog_home": "https://catalog.bhcc.edu/",
+        "verification_status": "verified",
+        "prerequisite_text": "MAT-197 or higher with a minimum grade of C. Pre/Corequisites: MAT-281 (Recommended) and ENG-111.",
+        "coid": 13808
       }
     },
     {
@@ -1176,7 +1254,9 @@
       "developmental": false,
       "prerequisites_ast": {
         "kind": "COURSE",
-        "course_code": "CHM 201"
+        "course_id": "bhcc:CHM201",
+        "course_code": "CHM 201",
+        "min_grade": "C"
       },
       "corequisites_ast": null,
       "availability": {
@@ -1199,13 +1279,15 @@
         "collection_method": "automated_http_fetch"
       },
       "prerequisite_status": "verified",
-      "prerequisite_verification_source_url": "https://www.mass.edu/masstransfer/a2b/mapped/chemistry_umboston.asp?from=3&ccprog=Chemical+Science+Concentration+(AA)",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13801",
       "prerequisite_catalog_verification": {
-        "catalog_home": "https://catalog.bhcc.edu/",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13801",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
-        "verification_status": "unverified_missing",
-        "catalog_match_note": "Official catalog page fetched but prerequisite/corequisite sections were not parseable."
+        "catalog_home": "https://catalog.bhcc.edu/",
+        "verification_status": "verified",
+        "prerequisite_text": "CHM-201 with a minimum grade of C or better.",
+        "coid": 13801
       }
     },
     {
@@ -1217,7 +1299,21 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:CHM202",
+            "course_code": "CHM 202",
+            "min_grade": "C"
+          },
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:ENG112",
+            "course_code": "ENG 112",
+            "min_grade": "C"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -1261,7 +1357,10 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_id": "bhcc:CHM251",
+        "course_code": "CHM 251",
+        "min_grade": "C"
       },
       "corequisites_ast": null,
       "availability": {
@@ -2108,7 +2207,7 @@
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
         "verification_status": "verified",
-        "prerequisite_text": "MAT-099 , and RDG-095 and ENG-095 or ELL-103 or Higher. Minimum Grade of \u2018C\u2019 required.",
+        "prerequisite_text": "MAT-099 , and RDG-095 and ENG-095 or ELL-103 or Higher. Minimum Grade of ‘C’ required.",
         "coid": 13200
       }
     },
@@ -2356,7 +2455,7 @@
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
         "verification_status": "verified",
-        "prerequisite_text": "ENG-095 , MAT-194 or higher, and CSC-120 with grade C or better, or passing the CSC-120 \u201ctest out\u201d exam from Center for Prior Learning .",
+        "prerequisite_text": "ENG-095 , MAT-194 or higher, and CSC-120 with grade C or better, or passing the CSC-120 “test out” exam from Center for Prior Learning .",
         "coid": 13210
       }
     },
@@ -2384,7 +2483,7 @@
         "known_limitations": [
           "Course catalog title, credits and prerequisites verified; section availability and destination equivalencies not verified.",
           "Higher math is modeled conservatively using catalogued STEM progression courses; ask an advisor about other accepted equivalents.",
-          "Historical BHCC 2021\u20132023 program catalog recommended B- or higher in CSC-239; not a mandatory prerequisite in the 2026\u20132027 course entry."
+          "Historical BHCC 2021–2023 program catalog recommended B- or higher in CSC-239; not a mandatory prerequisite in the 2026–2027 course entry."
         ],
         "collection_method": "official_primary_source_search",
         "catalog_prerequisite_source_url": "https://bhcc.catalog.acalog.com/preview_course_nopop.php?catoid=15&coid=13199",
@@ -3315,7 +3414,21 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:ENG095",
+            "course_code": "ENG 095",
+            "min_grade": "C"
+          },
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:ELL103",
+            "course_code": "ELL 103",
+            "min_grade": "C"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -3359,7 +3472,10 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_id": "bhcc:ENG111",
+        "course_code": "ENG 111",
+        "min_grade": "C"
       },
       "corequisites_ast": null,
       "availability": {
@@ -4280,7 +4396,7 @@
       "id": "bhcc:ENV211",
       "institution_id": "bhcc",
       "code": "ENV 211",
-      "title": "Environmental\u00a0Microbiology/Lab",
+      "title": "Environmental Microbiology/Lab",
       "credits": 4,
       "college_level": true,
       "developmental": false,
@@ -7174,7 +7290,10 @@
       "is_developmental": true,
       "counts_toward_degree_credits": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_id": "bhcc:MAT093",
+        "course_code": "MAT 093",
+        "min_grade": "C"
       },
       "corequisites_ast": null,
       "availability": {
@@ -7220,7 +7339,10 @@
       "is_developmental": true,
       "counts_toward_degree_credits": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_id": "bhcc:MAT097",
+        "course_code": "MAT 097",
+        "min_grade": "C"
       },
       "corequisites_ast": null,
       "availability": {
@@ -7484,7 +7606,19 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:MAT099",
+            "course_code": "MAT 099",
+            "min_grade": "C"
+          },
+          {
+            "kind": "PLACEMENT",
+            "test": "BHCC math placement into MAT-194 or higher"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -7528,7 +7662,10 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_id": "bhcc:MAT194",
+        "course_code": "MAT 194",
+        "min_grade": "C"
       },
       "corequisites_ast": null,
       "availability": {
@@ -7572,7 +7709,10 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_id": "bhcc:MAT194",
+        "course_code": "MAT 194",
+        "min_grade": "C"
       },
       "corequisites_ast": null,
       "availability": {
@@ -7617,6 +7757,7 @@
       "developmental": false,
       "prerequisites_ast": {
         "kind": "COURSE",
+        "course_id": "bhcc:MAT197",
         "course_code": "MAT 197",
         "min_grade": "C"
       },
@@ -7664,7 +7805,9 @@
       "developmental": false,
       "prerequisites_ast": {
         "kind": "COURSE",
-        "course_code": "MAT 281"
+        "course_id": "bhcc:MAT281",
+        "course_code": "MAT 281",
+        "min_grade": "C"
       },
       "corequisites_ast": null,
       "availability": {
@@ -7710,7 +7853,9 @@
       "developmental": false,
       "prerequisites_ast": {
         "kind": "COURSE",
-        "course_code": "MAT 282"
+        "course_id": "bhcc:MAT282",
+        "course_code": "MAT 282",
+        "min_grade": "C"
       },
       "corequisites_ast": null,
       "availability": {
@@ -7756,7 +7901,9 @@
       "developmental": false,
       "prerequisites_ast": {
         "kind": "COURSE",
-        "course_code": "MAT 282"
+        "course_id": "bhcc:MAT282",
+        "course_code": "MAT 282",
+        "min_grade": "C"
       },
       "corequisites_ast": null,
       "availability": {
@@ -7802,7 +7949,9 @@
       "developmental": false,
       "prerequisites_ast": {
         "kind": "COURSE",
-        "course_code": "MAT 282"
+        "course_id": "bhcc:MAT281",
+        "course_code": "MAT 281",
+        "min_grade": "C"
       },
       "corequisites_ast": null,
       "availability": {
@@ -10665,6 +10814,7 @@
       "developmental": false,
       "prerequisites_ast": {
         "kind": "COURSE",
+        "course_id": "bhcc:MAT281",
         "course_code": "MAT 281",
         "min_grade": "C"
       },
@@ -10711,10 +10861,12 @@
       "developmental": false,
       "prerequisites_ast": {
         "kind": "COURSE",
+        "course_id": "bhcc:PHY251",
         "course_code": "PHY 251"
       },
       "corequisites_ast": {
         "kind": "COURSE",
+        "course_id": "bhcc:MAT282",
         "course_code": "MAT 282",
         "min_grade": "C"
       },

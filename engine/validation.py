@@ -180,6 +180,23 @@ def validate_courses(catalog: dict[str, Any], report: ValidationReport) -> None:
         if st in prereq_counts:
             prereq_counts[st] += 1
     report.stats["course_count"] = len(courses)
+    unparsed_prereq_text = [
+        c["id"]
+        for c in courses
+        if (
+            ((c.get("prerequisite_catalog_verification") or {}).get("prerequisite_text") or "").strip().lower()
+            not in ("", "none", "none.")
+            and c.get("prerequisites_ast") == {"kind": "TRUE"}
+        )
+    ]
+    report.stats["unparsed_prerequisite_text_count"] = len(unparsed_prereq_text)
+    if unparsed_prereq_text:
+        _append_completeness_warning(
+            report,
+            f"Prerequisite AST coverage: {len(unparsed_prereq_text)}/{len(courses)} courses carry raw "
+            f"catalog prerequisite_text while prerequisites_ast is TRUE (primarily non-core GenEd/elective "
+            f"rows pending structured AST parsing).",
+        )
     report.stats.update({f"prerequisite_status_{k}": v for k, v in prereq_counts.items()})
     report.completeness["prerequisite_status_counts"] = prereq_counts
     if courses:

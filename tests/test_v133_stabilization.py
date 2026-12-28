@@ -51,7 +51,7 @@ def test_bhcc_catalog_verification_coverage_v150() -> None:
     catalog = json.loads((ROOT / "data" / "course_catalogs" / "bhcc.json").read_text())
     counts = annotate_catalog(catalog)
     assert len(catalog["courses"]) == 344
-    assert counts == {"verified": 307, "verified_none": 35, "unverified_missing": 2}
+    assert counts == {"verified": 308, "verified_none": 34, "unverified_missing": 2}
     stubs = [
         c
         for c in catalog["courses"]
