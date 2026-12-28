@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.2.0] - 2026-12-28
+
+### UI/UX overhaul (six workspaces)
+- Primary navigation consolidated into **Overview**, **Academic Profile**, **Academic Planner**, **Transfer Explorer**, **Cost Analysis**, and **Research**, with contextual workspace tabs and Lucide icons (no abbreviated collapse labels).
+- Help & settings secondary group: Getting Started, Documentation, About, Privacy, Feedback.
+- Overview dashboard reframed as actionable academic summary; profile import/export moved under profile management.
+- Publications page uses descriptive titles and accurate v1.2.0 labeling (no stale v1.1.0 build text).
+
+### Functional fixes (v1.1.4 audit carryover)
+- Semester Planner suppresses scheduling when destination and pathway map mismatch (e.g., MIT + UMass economics).
+- Research Lab benchmark table adds **Optimizer results** column with `null` / `infeasible` / `unavailable`.
+- Scenario Lab charts omit incomplete cost stacks; totals table keeps Unknown / Verify for partial estimates.
+
+### Tests
+- Vitest: semester planner mismatch, benchmark formatters; Playwright E2E smoke suite.
+
 ## [1.1.4] - 2026-12-27
 - **Critical — Part-time tuition fix:** Fixed `projectTransferCosts` / `project_transfer_costs` to compute billed credits from `universityCreditsPerSemester × 2 × universityYears` when credits/semester is supplied (UMass Amherst 6 cr/term × 2 yrs = **24 credits × $1,256.50 = $30,156**, previously `$75,390`). Added Python negative-input guard and aligned fractional-year math across Python and TypeScript.
 - **Critical — Destination/pathway mismatch & missing pathway:** Removed internal `__policy__` placeholder row from `transferCreditRows` / `transfer_credit_rows`. `DegreeAudit`, `TransferTracker`, and `Dashboard` now suppress `0`-remaining / verified-feasibility displays on mismatch and show `"Cannot evaluate — no pathway selected."` when no pathway is selected.

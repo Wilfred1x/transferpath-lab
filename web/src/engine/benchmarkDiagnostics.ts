@@ -46,6 +46,22 @@ export function rowsForComparativeChart(rows: BenchmarkRow[]): BenchmarkRow[] {
   })
 }
 
+export function formatBaselineResults(row: BenchmarkRow): string {
+  if (row.scenario_status === 'infeasible') return 'infeasible'
+  if (isTermSentinel(row)) return 'unavailable (horizon)'
+  if (row.baseline_feasible === false) return 'unavailable'
+  if (row.baseline_terms == null) return 'null'
+  return `${row.baseline_terms} terms`
+}
+
+export function formatOptimizerResults(row: BenchmarkRow): string {
+  if (row.scenario_status === 'infeasible') return 'infeasible'
+  if (isTermSentinel(row)) return 'unavailable (horizon)'
+  if (row.advanced_feasible === false) return 'unavailable'
+  if (row.advanced_terms == null) return 'null'
+  return `${row.advanced_terms} terms`
+}
+
 export function scenarioStatusBadge(status: string | undefined): {
   label: string
   className: string

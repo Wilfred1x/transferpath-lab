@@ -4,11 +4,9 @@ import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
 import { useProfile } from '../context/ProfileContext'
 import { DataGate } from '../components/DataGate'
-import { formatSavedTimestamp, formatPathwayHeadline, formatAuditScope } from '../lib/formatLabels'
+import { formatSavedTimestamp, formatPathwayHeadline } from '../lib/formatLabels'
 import { runDegreeAudit } from '../engine/degreeAudit'
 import { degreeAuditInput } from '../engine/auditContext'
-import { scheduleCourses } from '../engine/scheduler'
-import { ScheduleFeasibilityBadge, conditionalFeasibilityNote } from '../components/ScheduleFeasibilityBadge'
 
 export function Dashboard() {
   const { dashboard, activeProfile, setActiveProfileId, deleteProfile, importJson, exportJson, resetStorage, createBlankProfile, upsertProfile } =
@@ -21,15 +19,81 @@ export function Dashboard() {
     {(data) => (
     <>
       <PageHeader
-        title="Dashboard"
-        description="Profiles and preferences are stored in your browser localStorage only. Export JSON for backup; nothing is sent to a server."
+        title="Overview"
+        description="Actionable summary for the active academic profile. Partial pathway progress only — not full associate-degree completion. Data stays in your browser unless you export JSON."
       />
       {message ? (
         <p className="mb-4 rounded-lg border border-teal-200 bg-teal-50 px-3 py-2 text-sm dark:border-teal-800 dark:bg-teal-950/30">
           {message}
         </p>
       ) : null}
-      <div className="grid gap-4 lg:grid-cols-2">
+      {activeProfile ? (
+        <Card title="Academic overview" className="mb-4">
+          {(() => {
+            const pw = data.pathways.find((p) => p.id === activeProfile.pathwayId)
+            const dest = data.institutions.find((i) => i.id === activeProfile.destinationInstitutionId)
+            const audit = activeProfile.pathwayId ? runDegreeAudit(degreeAuditInput(data, activeProfile)) : null
+            const planned = activeProfile.plannedTerms?.flatMap((t) => t.courseIds).length ?? 0
+            return (
+              <>
+                <p className="text-sm">
+                  <strong>{activeProfile.label}</strong>
+                  {activeProfile.synthetic ? (
+                    <span className="ml-2 text-xs text-amber-800 dark:text-amber-200">(synthetic demo)</span>
+                  ) : null}
+                </p>
+                <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+                  <div>
+                    <dt className="text-xs uppercase text-zinc-500">Destination</dt>
+                    <dd>{dest?.name ?? 'Not set'}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs uppercase text-zinc-500">Pathway map</dt>
+                    <dd>{pw ? formatPathwayHeadline(pw, data.institutions) : 'Not selected'}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs uppercase text-zinc-500">Earned degree credits</dt>
+                    <dd>{audit?.totalCreditsCompleted ?? 0} (passing, college-level)</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs uppercase text-zinc-500">Mapped requirements remaining</dt>
+                    <dd>{audit?.remainingCourseIds.length ?? '—'}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs uppercase text-zinc-500">Planned courses (local plan)</dt>
+                    <dd>{planned}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs uppercase text-zinc-500">Verification</dt>
+                    <dd>
+                      {audit && (!audit.destinationPathwayCompatibility.compatible || audit.equivalencySuppressed)
+                        ? 'Destination/pathway mismatch — transfer equivalencies suppressed'
+                        : 'Using bundled catalog rows; 324/333 prerequisites unverified'}
+                    </dd>
+                  </div>
+                </dl>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <Link
+                    to="/profile"
+                    className="rounded-md bg-teal-800 px-3 py-1.5 text-sm text-white dark:bg-teal-700"
+                  >
+                    Edit profile
+                  </Link>
+                  <Link to="/semester-planner" className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm dark:border-zinc-600">
+                    Review semester plan
+                  </Link>
+                  <Link to="/transfer-tracker" className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm dark:border-zinc-600">
+                    Transfer requirements
+                  </Link>
+                </div>
+              </>
+            )
+          })()}
+        </Card>
+      ) : null}
+      <details className="mb-4 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+        <summary className="cursor-pointer text-sm font-medium">Profile management (import, export, delete)</summary>
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <Card title="Saved profiles">
           {dashboard.profiles.length === 0 ? (
             <p className="text-sm text-zinc-600 dark:text-zinc-300">No saved profiles yet.</p>
@@ -128,55 +192,7 @@ export function Dashboard() {
           <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">Last updated: {formatSavedTimestamp(dashboard.updatedAt)}</p>
         </Card>
       </div>
-      {activeProfile ? (
-        <Card title="Active profile summary" className="mt-4">
-          <p className="text-sm">
-            <strong>{activeProfile.label}</strong> — {activeProfile.name || 'No name set'}
-          </p>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
-            {(() => {
-              const pw = data.pathways.find((p) => p.id === activeProfile.pathwayId)
-              const audit = activeProfile.pathwayId ? runDegreeAudit(degreeAuditInput(data, activeProfile)) : null
-              const pathwayLabel = pw
-                ? formatPathwayHeadline(pw, data.institutions)
-                : activeProfile.pathwayId ?? 'Cannot evaluate — no pathway selected.'
-              const scopeLabel = audit ? formatAuditScope(audit.auditScope) : null
-              const mismatch = Boolean(
-                audit && (!audit.destinationPathwayCompatibility.compatible || audit.equivalencySuppressed),
-              )
-              const sched =
-                audit && !mismatch && audit.remainingCourseIds.length
-                  ? scheduleCourses(data.courses, audit.remainingCourseIds)
-                  : null
-              return (
-                <>
-                  Pathway: {pathwayLabel}
-                  {scopeLabel ? <span className="ml-1 text-xs text-amber-800 dark:text-amber-200">({scopeLabel})</span> : null}
-                  <br />
-                  Destination: {activeProfile.destinationInstitutionId ?? 'not set'}
-                  {sched?.feasible ? (
-                    <p className="mt-2">
-                      <ScheduleFeasibilityBadge
-                        qualification={sched.feasibilityQualification}
-                        unverifiedCount={sched.unverifiedPrereqCourseCount}
-                        compact
-                      />
-                      {sched.unverifiedPrereqCourseCount > 0 ? (
-                        <span className="mt-1 block text-xs text-amber-900 dark:text-amber-100">
-                          {conditionalFeasibilityNote(sched.unverifiedPrereqCourseCount)}
-                        </span>
-                      ) : null}
-                    </p>
-                  ) : null}
-                </>
-              )
-            })()}
-          </p>
-          <Link className="mt-3 inline-block text-sm text-teal-700 underline dark:text-teal-400" to="/profile">
-            Edit academic profile
-          </Link>
-        </Card>
-      ) : null}
+      </details>
     </>
     )}
   </DataGate>

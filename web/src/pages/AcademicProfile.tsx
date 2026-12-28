@@ -7,7 +7,7 @@ import { useProfile } from '../context/ProfileContext'
 import type { AcademicProfile } from '../types/data'
 import { subjectPrefix } from '../engine/prerequisiteGraph'
 
-const GRADE_OPTIONS = ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'F', 'P', 'W', ''] as const
+const GRADE_OPTIONS = ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'F', 'I', 'INC', 'INCOMPLETE', 'P', 'W', ''] as const
 const PAGE_SIZE = 25
 
 export function AcademicProfilePage() {

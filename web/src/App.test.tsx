@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest'
 import App from './App'
 
 describe('App', () => {
-  it('renders navigation brand', () => {
+  it('renders navigation brand and workspace nav', () => {
     render(<App />)
-    expect(screen.getByRole('link', { name: /TransferPath Lab v1\.1\.4/i })).toBeInTheDocument()
-    expect(screen.getByRole('navigation', { name: /Primary/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /^Home$/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /TransferPath Lab v1\.2\.0/i })).toBeInTheDocument()
+    expect(screen.getByRole('navigation', { name: /Primary workspaces/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /^Overview$/i })).toBeInTheDocument()
   })
 })

@@ -40,6 +40,14 @@ export function ScenarioLab() {
           summerExtraTerms: summerTerms,
           opportunityCostPerTermUsd: oppCost,
         })
+        const barData = points.map((p) => ({
+          ...p,
+          ccBar: p.costComplete ? p.ccCostUsd : null,
+          uniBar: p.costComplete ? p.uniCostUsd : null,
+          oppBar: p.costComplete ? p.opportunityCostUsd : null,
+          totalLine: p.costComplete ? p.totalUsd : null,
+        }))
+        const hasIncomplete = points.some((p) => !p.costComplete)
 
         return (
           <>
@@ -125,10 +133,17 @@ export function ScenarioLab() {
                 />
               </label>
             </div>
-            <Card title="Total modeled cost by scenario">
+            {hasIncomplete ? (
+              <p className="mb-3 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100" role="note">
+                Scenarios with missing tuition or unequal outcomes show <strong>Unknown / Verify</strong> totals in the
+                table. Stacked bars omit incomplete cost components so partial estimates cannot be read as full degree
+                comparisons.
+              </p>
+            ) : null}
+            <Card title="Total modeled cost by scenario (complete estimates only in chart)">
               <div className="h-72" aria-hidden={false}>
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={points}>
+                  <BarChart data={barData}>
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="label" tick={{ fontSize: 10 }} />
                     <YAxis />
@@ -140,9 +155,9 @@ export function ScenarioLab() {
                       }}
                     />
                     <Legend />
-                    <Bar dataKey="ccCostUsd" name="CC tuition (est.)" stackId="a" fill="#0f766e" />
-                    <Bar dataKey="uniCostUsd" name="University tuition (est.)" stackId="a" fill="#0369a1" />
-                    <Bar dataKey="opportunityCostUsd" name="Opportunity (user)" stackId="a" fill="#a16207" />
+                    <Bar dataKey="ccBar" name="CC tuition (est.)" stackId="a" fill="#0f766e" />
+                    <Bar dataKey="uniBar" name="University tuition (est.)" stackId="a" fill="#0369a1" />
+                    <Bar dataKey="oppBar" name="Opportunity (user)" stackId="a" fill="#a16207" />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -150,7 +165,7 @@ export function ScenarioLab() {
             <Card title="Total comparison (line)" className="mt-4">
               <div className="h-56">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={points}>
+                  <LineChart data={barData}>
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="label" tick={{ fontSize: 10 }} />
                     <YAxis />
@@ -161,7 +176,14 @@ export function ScenarioLab() {
                         return row?.costComplete === false ? `${formatUsdOrUnknown(Number(v))} (incomplete)` : formatUsdOrUnknown(Number(v))
                       }}
                     />
-                    <Line type="monotone" dataKey="totalUsd" name="Total USD" stroke="#0f766e" strokeWidth={2} />
+                    <Line
+                      type="monotone"
+                      dataKey="totalLine"
+                      name="Total USD (complete only)"
+                      stroke="#0f766e"
+                      strokeWidth={2}
+                      connectNulls={false}
+                    />
                   </LineChart>
                 </ResponsiveContainer>
               </div>

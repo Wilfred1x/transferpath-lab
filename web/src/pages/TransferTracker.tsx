@@ -60,7 +60,7 @@ export function TransferTracker() {
           <>
             <PageHeader
               title="Transfer Requirements Tracker"
-              description="Persistent checklist plus structured ONE_OF pathway requirements (v1.1.4)."
+              description="Persistent checklist plus structured ONE_OF pathway requirements."
             />
             {audit ? (
               <PathwayMismatchBanner

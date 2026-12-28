@@ -8,6 +8,8 @@ import { dataUrl } from '../lib/paths'
 import {
   isTermSentinel,
   rowsForComparativeChart,
+  formatBaselineResults,
+  formatOptimizerResults,
   scenarioStatusBadge,
   sentinelExplanation,
   SCHEDULER_HORIZON_TERMS,
@@ -90,7 +92,7 @@ export function ResearchLab() {
         <>
           <PageHeader
             title="Research Lab"
-            description="Reproducible baseline vs optimizer benchmarks on synthetic fictional scenarios (v1.1.1)."
+            description="Reproducible baseline vs optimizer benchmarks on synthetic fictional scenarios (decision-support only)."
           />
           <p className="text-xs text-amber-800 dark:text-amber-200">
             Synthetic scenarios only — not real students. Valid runs use scoped pathway or subject pools (5–15 courses;
@@ -162,7 +164,8 @@ export function ResearchLab() {
                   <tr className="border-b border-zinc-200 dark:border-zinc-700">
                     <th className="p-1">Scenario</th>
                     <th className="p-1">Status</th>
-                    <th className="p-1">Baseline terms</th>
+                    <th className="p-1">Baseline results</th>
+                    <th className="p-1">Optimizer results</th>
                     <th className="p-1">Sentinel</th>
                     <th className="p-1">Pool (n / cr)</th>
                     <th className="p-1">Baseline cost (actual cr)</th>
@@ -180,7 +183,8 @@ export function ResearchLab() {
                           )
                         })()}
                       </td>
-                      <td className="p-1 tabular-nums">{r.baseline_terms}</td>
+                      <td className="p-1 tabular-nums">{formatBaselineResults(r)}</td>
+                      <td className="p-1 tabular-nums">{formatOptimizerResults(r)}</td>
                       <td className="p-1">{isTermSentinel(r) ? 'yes' : 'no'}</td>
                       <td className="p-1">{r.course_pool_filter} ({r.course_pool_size ?? '—'} / {r.remaining_pool_credits ?? '—'} cr)</td>
                       <td className="p-1 tabular-nums">{r.baseline_cost_usd != null ? `$${r.baseline_cost_usd.toLocaleString()}` : '—'}</td>

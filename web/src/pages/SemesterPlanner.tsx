@@ -12,6 +12,7 @@ import { validateSemesterPlan } from '../engine/planValidation'
 import { buildPlannerHeuristicBanner } from '../engine/plannerHeuristic'
 import type { Course, EquivalencyRecord, PlannedTerm } from '../types/data'
 import { prerequisiteStatusLabel } from '../lib/prerequisiteStatus'
+import { PathwayMismatchBanner } from '../components/PathwayMismatchBanner'
 
 function newTerm(index: number): PlannedTerm {
   return { id: `term-${index}-${crypto.randomUUID()}`, label: `Term ${index + 1}`, courseIds: [] }
@@ -56,6 +57,43 @@ function SemesterPlannerInner({
   const passingCompleted = passingCompletedSet(new Set(activeProfile.completedCourseIds), activeProfile.grades, {
     attemptsByCourse: activeProfile.gradeAttemptsByCourse,
   })
+
+  const destinationInstitution =
+    institutions.find((i) => i.id === activeProfile.destinationInstitutionId) ?? null
+  const pathwayDestinationInstitution =
+    institutions.find(
+      (i) => i.id === audit.destinationPathwayCompatibility.pathwayDestinationInstitutionId,
+    ) ?? null
+  const planningSuppressed =
+    audit.equivalencySuppressed ||
+    audit.destinationPathwayCompatibility.reason === 'destination_pathway_mismatch'
+
+  if (planningSuppressed) {
+    return (
+      <>
+        <PageHeader
+          title="Semester Planning"
+          description="Term planning is unavailable when the selected destination institution does not match the active pathway map."
+        />
+        <PathwayMismatchBanner
+          compatibility={audit.destinationPathwayCompatibility}
+          destination={destinationInstitution}
+          pathwayDestination={pathwayDestinationInstitution}
+        />
+        <div
+          role="status"
+          className="rounded-lg border border-amber-400 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100"
+        >
+          <p className="font-semibold">Planning suppressed</p>
+          <p className="mt-2">
+            Semester schedules and feasibility checks are tied to a verified pathway–destination pair. Change the
+            destination to match the pathway map (or select a pathway aligned with MIT) before arranging remaining
+            courses.
+          </p>
+        </div>
+      </>
+    )
+  }
 
   const pool = audit.remainingCourseIds.filter((id) => !terms.some((t) => t.courseIds.includes(id)))
   const courseById = Object.fromEntries(courses.map((c) => [c.id, c]))

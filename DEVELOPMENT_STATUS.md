@@ -1,4 +1,4 @@
-# Development Status — v1.1.3
+# Development Status — v1.2.0
 
 **Author:** Wilfred Assolloh, Bunker Hill Community College (`wilfred.assolloh@bhcc.edu`)
 
@@ -8,6 +8,8 @@
 
 | Tag | Focus |
 | --- | --- |
+| `v1.2.0` | Six-workspace UI/UX overhaul, contextual tabs, planner mismatch suppression, benchmark optimizer column, scenario chart incomplete-cost guard |
+| `v1.1.4` | Part-time tuition $30,156, MAT 281 verified prereq, audit remediation |
 | `v1.1.3` | Final corrective: grade-aware audits, destination/pathway mismatch guards, unknown tuition never $0, verified MAT/ACC catalog |
 | `v1.1.2` | Benchmark chart filter, conditional schedule feasibility, full-time flat-band university tuition |
 | `v1.1.1` | `prerequisite_status` coverage, benchmark pool scoping, UMass Amherst verified tuition, data completeness dashboard |
