@@ -14,9 +14,13 @@ MASS_CHEMISTRY_MAP = (
     "https://www.mass.edu/masstransfer/a2b/mapped/chemistry_umboston.asp?"
     "from=3&ccprog=Chemical+Science+Concentration+(AA)"
 )
+BHCC_CATALOG_MAT281 = (
+    "https://bhcc.catalog.acalog.com/preview_course_nopop.php?catoid=15&coid=13487"
+)
 
 # Prerequisite AST edge verified from MassTransfer A2B map sequencing (public fetch 2026-12-27).
 VERIFIED_PREREQ_EDGE: dict[str, str] = {
+    "bhcc:MAT281": BHCC_CATALOG_MAT281,
     "bhcc:MAT282": MASS_MATH_MAP,
     "bhcc:MAT283": MASS_MATH_MAP,
     "bhcc:MAT285": MASS_MATH_MAP,
@@ -27,7 +31,6 @@ VERIFIED_PREREQ_EDGE: dict[str, str] = {
 
 # Entry courses on those maps with no upstream BHCC course in the verified map table.
 VERIFIED_NONE: dict[str, str] = {
-    "bhcc:MAT281": MASS_MATH_MAP,
     "bhcc:BIO195": MASS_BIOLOGY_MAP,
     "bhcc:CHM201": MASS_CHEMISTRY_MAP,
 }

@@ -4990,8 +4990,8 @@
         "record_version": "1.1.3",
         "verification_status": "partial",
         "known_limitations": [
-          "Verified from BHCC 2026-2027 College Catalog: MAT-197 or higher earning a grade of C or higher.",
-          "AST encodes MAT 197 (min grade C); higher-level placement/exemption is not automatically modeled."
+          "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages.",
+          "Prerequisite edge derived from MassTransfer recommended sequencing in pathway maps."
         ],
         "collection_method": "automated_http_fetch"
       },

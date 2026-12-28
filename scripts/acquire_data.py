@@ -612,6 +612,11 @@ def apply_verified_prerequisite_chains(courses_by_id: dict[str, dict]) -> None:
                 "Prerequisite edge derived from MassTransfer recommended sequencing in pathway maps."
             )
 
+    # BHCC 2026-2027 catalog: MAT-281 requires MAT-197 (or higher) with grade C or higher
+    set_prereq(
+        "MAT 281",
+        {"kind": "COURSE", "course_code": "MAT 197", "min_grade": "C"},
+    )
     # math_umboston map recommends PHY 251/252 alongside calculus sequence
     set_prereq("MAT 282", {"kind": "COURSE", "course_code": "MAT 281"})
     set_prereq("MAT 283", {"kind": "COURSE", "course_code": "MAT 282"})

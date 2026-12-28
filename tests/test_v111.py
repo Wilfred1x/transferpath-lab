@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_bhcc_catalog_prerequisite_status_values():
     catalog = json.loads((ROOT / "data/course_catalogs/bhcc.json").read_text())
     counts = annotate_catalog(catalog)
-    assert counts["verified"] == 6
-    assert counts["verified_none"] == 3
+    assert counts["verified"] == 7
+    assert counts["verified_none"] == 2
     total = len(catalog["courses"])
     assert (
         counts["verified"] + counts["verified_none"] + counts["unverified_missing"] == total
