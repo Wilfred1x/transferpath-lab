@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.5.0] - 2026-12-28
+
+### Institutional data and pricing
+- Verified Boston College continuing annual on-campus tuition and recurring fees ($76,424), commuter scenario ($75,778), and one-time entering fees; extra-course billing is separate.
+- Reconciled Brandeis AY 2026–2027 tuition ($73,080) and recurring $598 activity fee with tentative 2027–2028 figures. Kept entering fees separate.
+- Added UMass Boston MA-resident regular-session part-time $712.50 per credit plus $25 fixed mandatory charges per enrolled term; full-time continuing annual total $17,146.
+- Kept MIT light-load $1,030 per MIT unit (minimum $6,180) separate from semester-credit-hour pricing; regular annual tuition and mandatory fee total $67,140.
+- Verified tuition and recurring fee coverage now 12/12, using tuition-level provenance rather than institution-level provenance.
+
+### Catalog and pathways
+- Expanded the BHCC catalog to 344 entries with nine additional catalog-verified CS prerequisites and two internship entries whose prerequisites remain explicitly unverified. CSC-299 credits remain unknown.
+- Linked catalog evidence to all three CS/CIT pathway records while retaining institutional-review-required destination equivalencies. Automatic source refresh preserves separately documented records.
+
+### Research and engineering
+- Expanded all six publications into multi-page, cited research documents; methods, data coverage, synthetic benchmark results, limitations, and AI assistance are disclosed.
+- Added CI lint and headless Playwright checks against the built site. Preserved local-first architecture; no accounts, telemetry, or backend.
+- Synchronized package, citation, documentation, and application versions.
+
 ## [1.4.0] - 2026-12-28
 
 ### Added

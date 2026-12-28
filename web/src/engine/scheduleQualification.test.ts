@@ -6,10 +6,10 @@ import { validateSemesterPlan } from './planValidation'
 
 describe('schedule feasibility qualification', () => {
   const courses = catalog.courses as Course[]
-  const unverified = courses.filter((c) => c.prerequisite_status === 'unverified_missing').slice(0, 6)
+  const unverified = courses.filter((c) => c.prerequisite_status === 'unverified_missing' && c.credits != null).slice(0, 6)
 
   it('scheduler marks conditional_on_available_data when unverified courses scheduled', () => {
-    if (unverified.length < 2) return
+    expect(unverified.length).toBeGreaterThanOrEqual(1)
     const sched = scheduleCourses(courses, unverified.map((c) => c.id), {
       maxCreditsPerTerm: 15,
     })
@@ -20,7 +20,7 @@ describe('schedule feasibility qualification', () => {
   })
 
   it('plan validation never reports verified_feasible when plan includes unverified_missing', () => {
-    if (unverified.length < 1) return
+    expect(unverified.length).toBeGreaterThanOrEqual(1)
     const r = validateSemesterPlan(
       courses,
       new Set(),

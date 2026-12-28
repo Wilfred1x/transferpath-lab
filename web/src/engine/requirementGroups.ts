@@ -18,6 +18,9 @@ export interface PathwayRequirementSpec {
   equivalency_pathway_id: string
   audit_scope: AuditScope
   requirement_groups: RequirementGroup[]
+  catalog_candidate_course_ids?: string[]
+  catalog_candidate_note?: string
+  institutional_review_required?: boolean
 }
 
 export interface PathwayRequirementsFile {

@@ -1,6 +1,7 @@
 import { DataGate } from '../components/DataGate'
 import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
+import { CourseLabel } from '../components/CourseLabel'
 import { useProfile } from '../hooks/useProfile'
 import { filterEquivalencies } from '../engine/equivalencies'
 import { PATHWAY_EQ_ALIAS } from '../engine/degreeAudit'
@@ -91,6 +92,17 @@ export function PathwayBuilder() {
                             : new Set()
                         }
                       />
+                      {data.pathwayRequirements.pathways[eqId].catalog_candidate_course_ids?.length ? (
+                        <div className="mt-3">
+                          <h3 className="text-sm font-semibold">Catalog course candidates — institutional review required</h3>
+                          <p className="text-xs text-zinc-500">{data.pathwayRequirements.pathways[eqId].catalog_candidate_note}</p>
+                          <ul className="list-disc pl-5 text-sm">
+                            {data.pathwayRequirements.pathways[eqId].catalog_candidate_course_ids?.map((cid) => (
+                              <li key={cid}><CourseLabel courseId={cid} courses={data.courses} /></li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : null}
                     </div>
                   ) : null}
                   {dest ? (

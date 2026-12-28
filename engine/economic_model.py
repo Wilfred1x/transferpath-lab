@@ -70,6 +70,8 @@ def project_transfer_costs(
     cc_rate = per_credit_total(cc)
     uni_rate = per_credit_total(uni)
     semester_ft = full_time_semester_usd(uni)
+    uni_tuition = uni.get("tuition_fees") or {}
+    per_term_fixed_part_time = uni_tuition.get("part_time_fixed_mandatory_fees_per_semester_usd")
     credits_per_semester = (
         university_credits_per_semester
         if university_credits_per_semester is not None
@@ -97,13 +99,21 @@ def project_transfer_costs(
         uni_cost = university_semesters * semester_ft
         uni_billing_method_label = "Full-time flat band"
         uni_tuition_label = (
-            "Full-time flat-band tuition + mandatory fees (≥ 12 cr/term)"
+            "Regular full-time MIT tuition + Student Life Fee; credits are a scenario input, not MIT units"
+            if uni_tuition.get("light_load_unit_billing")
+            else "Full-time flat-band tuition + mandatory fees (≥ 12 cr/term)"
         )
     elif not is_full_time and uni_rate is not None:
         uni_pricing_method = "part_time_per_credit"
-        uni_cost = uni_credits * uni_rate
+        uni_cost = uni_credits * uni_rate + (
+            university_semesters * float(per_term_fixed_part_time or 0)
+            if credits_per_semester > 0
+            else 0
+        )
         uni_billing_method_label = "Part-time per-credit"
         uni_tuition_label = f"Part-time per-credit rate (< {FULL_TIME_CREDITS_PER_TERM} cr/term)"
+        if per_term_fixed_part_time:
+            uni_tuition_label += " plus published fixed fees per enrolled term"
     elif is_full_time:
         annual = (uni.get("tuition_fees") or {}).get("annual") or {}
         annual_total = annual.get("tuition_plus_mandatory_fees_usd") or annual.get("tuition_usd")
@@ -112,6 +122,9 @@ def project_transfer_costs(
             uni_cost = university_years * float(annual_total)
             uni_billing_method_label = "Full-time annual"
             uni_tuition_label = "Published academic-year total (tuition + fees where stated)"
+
+    if not is_full_time and uni_tuition.get("light_load_unit_billing"):
+        uni_tuition_label = "Reduced-load tuition billed in MIT units, not semester credit hours; cost not modeled"
 
     total: float | None = None
     if cc_cost is not None and uni_cost is not None:
@@ -124,6 +137,7 @@ def project_transfer_costs(
         "cc_per_credit_usd": cc_rate,
         "uni_per_credit_usd": uni_rate,
         "uni_full_time_semester_usd": semester_ft,
+        "uni_part_time_fixed_mandatory_fees_per_semester_usd": per_term_fixed_part_time,
         "cc_credits": cc_credits,
         "uni_credits": uni_credits,
         "university_semesters": university_semesters,
@@ -137,7 +151,7 @@ def project_transfer_costs(
         "cost_estimate_complete": cost_estimate_complete,
         "disclaimer": (
             "Illustrative model: full-time (≥12 cr/term) uses flat semester rates when published; "
-            "part-time uses per-credit rows."
+            "part-time uses per-credit rows plus separately published fixed fees per enrolled term."
         ),
     }
 

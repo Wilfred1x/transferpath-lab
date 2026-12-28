@@ -454,6 +454,11 @@ def merge_persisted_bhcc_catalog_verification(courses_by_id: dict[str, dict]) ->
         "prerequisites_ast",
         "corequisites_ast",
     )
+    # The MassTransfer fetch excludes many non-Gen-Ed courses. Preserve explicitly
+    # curated catalog supplements, including documented partial internship records.
+    for cid, row in by_id.items():
+        if row.get("provenance", {}).get("collection_method") == "official_primary_source_search":
+            courses_by_id[cid] = row
     for cid, course in courses_by_id.items():
         prev = by_id.get(cid)
         if not prev or not (
@@ -1008,6 +1013,8 @@ def preserve_curated_pathway_data(generated: dict, requirements: dict, existing:
             continue
         requirements["pathways"].setdefault(key, spec)
         document["structured_requirement_id"] = key
+        if spec.get("institutional_review_required"):
+            document["institutional_review_required"] = True
         document["provenance"]["record_version"] = spec["provenance"]["record_version"]
     if any(spec.get("provenance", {}).get("collection_method") == "official_primary_source_search"
            for spec in requirements["pathways"].values()):

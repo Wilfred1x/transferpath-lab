@@ -151,10 +151,10 @@ def run_benchmarks(
                 "course_pool_filter": pool_label,
                 "course_pool_size": len(pool),
                 "remaining_pool_size": len(remaining),
-                "remaining_pool_credits": sum(
-                    float(c.get("credits", 0))
-                    for c in catalog.get("courses", [])
-                    if c["id"] in remaining
+                "remaining_pool_credits": (
+                    None if any(c.get("credits") is None for c in catalog.get("courses", [])
+                                if c["id"] in remaining) else
+                    sum(float(c["credits"]) for c in catalog.get("courses", []) if c["id"] in remaining)
                 ),
                 "baseline_scheduled_credits": _scheduled_credits(baseline),
                 "advanced_scheduled_credits": _scheduled_credits(advanced),

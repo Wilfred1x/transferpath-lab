@@ -93,6 +93,16 @@ export function scheduleCourses(
   const terms: ScheduleTerm[] = []
   let termIndex = startTermIndex
 
+  const unknownCredits = remaining.filter((cid) => coursesById[cid]!.credits == null)
+  if (unknownCredits.length) {
+    return finalizeSchedule(courses, {
+      feasible: false,
+      terms,
+      unscheduled: [...remaining],
+      message: 'Unverified course credits: ' + unknownCredits.map((cid) => coursesById[cid]!.code).join(', '),
+    }, maxCreditsPerTerm)
+  }
+
   while (remaining.length) {
     const ready = remaining.filter((cid) => courseReady(coursesById[cid]!, completed, grades, coursesById))
     if (!ready.length) {
@@ -108,13 +118,13 @@ export function scheduleCourses(
       )
     }
     ready.sort((a, b) => {
-      const cr = coursesById[b]!.credits - coursesById[a]!.credits
+      const cr = coursesById[b]!.credits! - coursesById[a]!.credits!
       return cr !== 0 ? cr : a.localeCompare(b)
     })
     const termCourses: string[] = []
     let credits = 0
     for (const cid of ready) {
-      const cr = coursesById[cid]!.credits
+      const cr = coursesById[cid]!.credits!
       if (termCourses.length && credits + cr > maxCreditsPerTerm) continue
       if (!termCourses.length && cr > maxCreditsPerTerm) {
         return finalizeSchedule(
@@ -135,7 +145,7 @@ export function scheduleCourses(
     }
     if (!termCourses.length) {
       const cid = ready[0]!
-      const cr = coursesById[cid]!.credits
+      const cr = coursesById[cid]!.credits!
       if (cr > maxCreditsPerTerm) {
         return finalizeSchedule(
           courses,

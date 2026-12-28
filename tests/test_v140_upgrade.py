@@ -33,16 +33,18 @@ def test_institution_tuition_and_policy_coverage():
             assert (tp.get("provenance") or {}).get("source_url", "").startswith("https://")
             assert tp.get("provenance", {}).get("catalog_year") == "2026-2027"
 
-    assert verified_tuition == 11
+    assert verified_tuition == 12
     assert with_policy == 12
 
 
-def test_bc_partial_tuition_keeps_mandatory_fees_null():
+def test_bc_verified_tuition_distinguishes_recurring_and_entering_fees():
     insts = {i["id"]: i for i in _load("data/institutions/institutions.json")["institutions"]}
     bc_tf = insts["bc"]["tuition_fees"]
     assert bc_tf["annual"]["tuition_usd"] == 75070.0
-    assert bc_tf["annual"]["tuition_plus_mandatory_fees_usd"] is None
-    assert bc_tf["provenance"]["verification_status"] == "partial"
+    assert bc_tf["annual"]["tuition_plus_mandatory_fees_usd"] == 76424.0
+    assert bc_tf["annual_scenarios"]["off_campus_or_commuter"] == 75778.0
+    assert bc_tf["annual_scenarios"]["incoming_on_campus_including_entering_fees"] == 77144.0
+    assert bc_tf["provenance"]["verification_status"] == "verified"
 
 
 def test_all_12_pathways_have_structured_specs():
@@ -58,7 +60,8 @@ def test_all_12_pathways_have_structured_specs():
         assert spec["institutional_review_required"] is True
         assert spec["provenance"]["source_url"].startswith("https://catalog.bhcc.edu/")
         assert any(g.get("one_of") for g in spec["requirement_groups"])
-        assert len(spec["pending_catalog_courses"]) >= 5
+        assert len(spec["catalog_candidate_course_ids"]) == 11
+        assert len(spec["pending_catalog_courses"]) == 2
 
 
 def test_optimizer_honors_completed_course_ids():

@@ -55,12 +55,30 @@ jobs:
       - name: Web typecheck
         working-directory: web
         run: npm ci && npm run typecheck
+      - name: Web lint (oxlint)
+        working-directory: web
+        run: npm run lint
       - name: Web tests
         working-directory: web
         run: npm run test
       - name: Web build
         working-directory: web
         run: npm run build
+      - name: Install Playwright Chromium
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+      - name: Browser smoke tests (built web/dist)
+        working-directory: web
+        run: npm run test:e2e
+      - name: Upload browser diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-diagnostics
+          path: |
+            web/test-results/
+            web/playwright-report/
+          if-no-files-found: ignore
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3

@@ -11,6 +11,9 @@ import {
 } from './requirementGroups'
 
 export const PATHWAY_EQ_ALIAS: Record<string, string> = {
+  'a2b-bhcc-cs-transfer-umass-amherst': 'pathway-cs-transfer-umass',
+  'a2b-bhcc-cs-concentration-umass-amherst': 'pathway-cs-concentration-umass',
+  'a2b-bhcc-cit-cs-transfer-umb': 'pathway-cit-cs-transfer-umb',
   'map-bhcc-economics-liberal-arts-umass-amherst': 'pathway-econ-umass',
   'map-bhcc-economics-liberal-arts-umb': 'pathway-econ-umb',
   'map-bhcc-economics-liberal-arts-umass-lowell': 'pathway-econ-uml',
@@ -132,6 +135,19 @@ export function runDegreeAudit(input: {
       destinationCourseCode: rec.destination_course_code,
       destinationCreditsAwarded: rec.destination_credits_awarded,
     }))
+    if (spec?.institutional_review_required) {
+      const existing = new Set(transferCreditRows.map((r) => r.sourceCourseId))
+      for (const cid of spec.catalog_candidate_course_ids ?? []) {
+        if (!existing.has(cid)) transferCreditRows.push({
+          sourceCourseId: cid,
+          completed: passing.has(cid),
+          classification: 'institutional_review_required',
+          destinationCourseCode: 'Not verified',
+          destinationCreditsAwarded: null,
+          note: 'Catalog candidate only; confirm destination applicability with an advisor.',
+        })
+      }
+    }
   } else if (input.pathwayDocumentId && suppressEquiv) {
     transferCreditRows = []
   }

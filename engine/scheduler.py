@@ -67,6 +67,17 @@ def schedule_courses(
     terms: list[dict[str, Any]] = []
     term_index = start_term_index
 
+    unknown_credits = [cid for cid in remaining if courses_map[cid].get("credits") is None]
+    if unknown_credits:
+        return _finalize(
+            catalog, {
+                "feasible": False,
+                "terms": terms,
+                "unscheduled": remaining,
+                "message": "Unverified course credits: " + ", ".join(courses_map[c]["code"] for c in unknown_credits),
+            }, max_credits_per_term,
+        )
+
     while remaining:
         ready = [
             cid

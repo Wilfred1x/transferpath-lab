@@ -17,14 +17,14 @@ async function noHorizontalOverflow(page: import('@playwright/test').Page) {
 test.describe('TransferPath Lab v1.3.0 personas', () => {
   test('1 — new BHCC student (0 credits) sees onboarding CTAs', async ({ page }) => {
     await freshContext(page)
-    await page.goto('/#/')
+    await page.goto('#/')
     await expect(page.getByRole('link', { name: 'Create My Academic Profile' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Explore a Demo' })).toBeVisible()
   })
 
   test('2 — economics UMass: ECO 201+202 shows 2/3 (66.7%) on Overview and audit', async ({ page }) => {
     await freshContext(page)
-    await page.goto('/#/onboarding')
+    await page.goto('#/onboarding')
     await page.getByPlaceholder('e.g. My BHCC plan').fill('Econ transfer test')
     await page.getByRole('button', { name: /Continue/i }).first().click()
     await page.getByRole('button', { name: /Continue/i }).first().click()
@@ -42,7 +42,7 @@ test.describe('TransferPath Lab v1.3.0 personas', () => {
     await page.getByRole('button', { name: /Open my Overview dashboard/i }).click()
     await expect(page.getByRole('main').getByText('66.7%').first()).toBeVisible()
     await expect(page.getByRole('main').getByText('2/3').first()).toBeVisible()
-    await page.goto('/#/degree-audit')
+    await page.goto('#/degree-audit')
     await expect(page.getByRole('heading', { name: /Degree Audit/i })).toBeVisible({ timeout: 15_000 })
     await expect(page.getByTestId('mandatory-group-progress')).toBeVisible({ timeout: 15_000 })
     await expect(page.getByTestId('mandatory-group-progress')).toContainText('2/3')
@@ -51,7 +51,7 @@ test.describe('TransferPath Lab v1.3.0 personas', () => {
 
   test('10 — explore demo without personal onboarding default', async ({ page }) => {
     await freshContext(page)
-    await page.goto('/#/getting-started')
+    await page.goto('#/getting-started')
     await page.getByRole('button', { name: /Explore this demo/i }).first().click()
     await page.waitForURL('**/#/dashboard')
     await expect(page.locator('#main-content').getByText('Synthetic demo').first()).toBeVisible()
@@ -59,7 +59,7 @@ test.describe('TransferPath Lab v1.3.0 personas', () => {
 
   test('unknown route shows recovery page', async ({ page }) => {
     await freshContext(page)
-    await page.goto('/#/nonexistent-route')
+    await page.goto('#/nonexistent-route')
     await expect(page.getByRole('heading', { name: /Page not found/i })).toBeVisible()
     await expect(page.getByRole('link', { name: /Overview \(home\)/i })).toBeVisible()
   })
@@ -67,7 +67,7 @@ test.describe('TransferPath Lab v1.3.0 personas', () => {
   test('mobile onboarding layout 390px', async ({ page }) => {
     await freshContext(page)
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/#/')
+    await page.goto('#/')
     await expect(page.getByRole('link', { name: 'Create My Academic Profile' })).toBeVisible()
     await noHorizontalOverflow(page)
   })
@@ -80,7 +80,7 @@ test.describe('v1.3.0 security & privacy', () => {
     page.on('request', (req) => {
       if (req.method() === 'POST' && !req.url().includes('localhost')) urls.push(req.url())
     })
-    await page.goto('/#/onboarding')
+    await page.goto('#/onboarding')
     await page.getByPlaceholder('e.g. My BHCC plan').fill('Privacy test')
     await page.getByRole('button', { name: /Save now/i }).click()
     await page.waitForURL('**/#/')

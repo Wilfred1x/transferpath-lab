@@ -3,7 +3,7 @@ import { DataGate } from '../components/DataGate'
 import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
 import { downloadText } from '../lib/download'
-import { perCreditTotal } from '../engine/economicModel'
+import { perCreditTotal, verifiedAnnualTuition } from '../engine/economicModel'
 import { formatUsdOrUnknown } from '../lib/money'
 import type { Institution } from '../types/data'
 import {
@@ -135,6 +135,8 @@ export function UniversityExplorer() {
                 <div className="grid gap-4 md:grid-cols-2">
                   {list.map((inst) => {
                     const rate = perCreditTotal(inst)
+                    const annual = verifiedAnnualTuition(inst)
+                    const tuitionProv = inst.tuition_fees?.provenance as { source_url?: string } | undefined
                     return (
                       <div key={inst.id} className="rounded-lg border border-zinc-200 p-3 text-sm dark:border-zinc-700">
                         <h3 className="font-semibold">{inst.name}</h3>
@@ -145,6 +147,20 @@ export function UniversityExplorer() {
                           Per-credit (official):{' '}
                           {rate != null ? `$${rate.toFixed(2)}` : formatUsdOrUnknown(null)}
                         </p>
+                        {annual ? (
+                          <p className="mt-1">
+                            Annual published {annual.includesFees ? 'tuition + fees' : 'tuition only'}: {formatUsdOrUnknown(annual.amountUsd)}
+                            <span className="block text-xs text-zinc-500">{annual.label}</span>
+                          </p>
+                        ) : null}
+                        {typeof inst.tuition_fees?.notes === 'string' ? (
+                          <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">{inst.tuition_fees.notes}</p>
+                        ) : null}
+                        {tuitionProv?.source_url ? (
+                          <a className="mt-2 block text-teal-800 underline dark:text-teal-300" href={tuitionProv.source_url} target="_blank" rel="noreferrer">
+                            Official tuition source
+                          </a>
+                        ) : null}
                         {inst.known_limitations?.length ? (
                           <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">{inst.known_limitations[0]}</p>
                         ) : null}

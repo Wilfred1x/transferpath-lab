@@ -357,7 +357,7 @@ function PrereqGraphView({
     <>
       <PageHeader
         title="Prerequisite Explorer"
-        description="Explore prerequisite chains for your active pathway, a department, or a single course. The full 333-course catalog is not drawn at once."
+        description="Explore prerequisite chains for your active pathway, a department, or a single course. The full catalog is not drawn at once."
       />
       <Card title="View & filters" className="mb-4">
         <div className="flex flex-wrap gap-4 text-sm">
@@ -573,7 +573,7 @@ function PrereqGraphView({
                     <tr key={c.id} className="border-b border-zinc-100 dark:border-zinc-800">
                       <td className="py-1 pr-2 font-mono">{c.code}</td>
                       <td className="py-1">{c.title}</td>
-                      <td className="py-1 tabular-nums">{c.credits}</td>
+                      <td className="py-1 tabular-nums">{c.credits ?? 'Unverified'}</td>
                       <td className="py-1 text-[10px] leading-tight">{prerequisiteStatusLabel(c.prerequisite_status)}</td>
                     </tr>
                   ))}
@@ -593,7 +593,7 @@ function PrereqGraphView({
                   <dl className="mt-2 grid gap-1 text-xs tpl-muted sm:grid-cols-2">
                     <div>
                       <dt className="font-medium text-zinc-700 dark:text-zinc-300">Credits</dt>
-                      <dd className="tabular-nums">{c.credits}</dd>
+                      <dd className="tabular-nums">{c.credits ?? 'Unverified'}</dd>
                     </div>
                     <div>
                       <dt className="font-medium text-zinc-700 dark:text-zinc-300">Prerequisite data</dt>

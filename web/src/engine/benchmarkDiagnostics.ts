@@ -23,7 +23,7 @@ export function isTermSentinel(row: BenchmarkRow): boolean {
 
 export function sentinelExplanation(row: BenchmarkRow, catalogCourseCount?: number): string {
   const pool = row.course_pool_filter ?? 'scoped'
-  const n = catalogCourseCount ?? 333
+  const n = catalogCourseCount ?? 344
   return (
     `Scenario "${row.scenario_id}" scheduled ${row.baseline_terms} baseline terms — the scheduler ` +
     `stops after ${SCHEDULER_HORIZON_TERMS} terms per catalog policy. This usually means the synthetic ` +

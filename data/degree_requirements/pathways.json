@@ -20,12 +20,13 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.4.0",
+        "record_version": "1.5.0",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
       },
-      "structured_requirement_id": "pathway-cs-transfer-umass"
+      "structured_requirement_id": "pathway-cs-transfer-umass",
+      "institutional_review_required": true
     },
     {
       "id": "a2b-bhcc-cs-concentration-umass-amherst",
@@ -47,12 +48,13 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.4.0",
+        "record_version": "1.5.0",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
       },
-      "structured_requirement_id": "pathway-cs-concentration-umass"
+      "structured_requirement_id": "pathway-cs-concentration-umass",
+      "institutional_review_required": true
     },
     {
       "id": "a2b-bhcc-cit-cs-transfer-umb",
@@ -71,12 +73,13 @@
         "retrieval_date": "2026-12-27",
         "catalog_year": null,
         "effective_date": null,
-        "record_version": "1.4.0",
+        "record_version": "1.5.0",
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
       },
-      "structured_requirement_id": "pathway-cit-cs-transfer-umb"
+      "structured_requirement_id": "pathway-cit-cs-transfer-umb",
+      "institutional_review_required": true
     },
     {
       "id": "map-bhcc-economics-liberal-arts-umass-amherst",

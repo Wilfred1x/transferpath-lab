@@ -41,7 +41,8 @@ VALID_STATUSES = frozenset({"verified", "verified_none", "unverified_missing"})
 def _catalog_verified(course: dict[str, Any]) -> bool:
     url = course.get("prerequisite_verification_source_url") or ""
     block = course.get("prerequisite_catalog_verification") or {}
-    if "catalog.bhcc.edu" in url or "catalog.bhcc.edu" in str(block.get("source_url", "")):
+    if any(host in url or host in str(block.get("source_url", ""))
+           for host in ("catalog.bhcc.edu", "bhcc.catalog.acalog.com")):
         st = course.get("prerequisite_status")
         return st in {"verified", "verified_none"}
     return False

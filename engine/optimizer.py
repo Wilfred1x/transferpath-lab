@@ -40,6 +40,18 @@ def optimize_schedule(
             "optimality_label": "trivial_empty",
         }
 
+    if any(courses[cid].get("credits") is None for cid in ids):
+        fallback = schedule_courses(
+            catalog, course_ids=ids, max_credits_per_term=max_credits_per_term,
+            completed_course_ids=list(completed), completed_grades=grades,
+        )
+        return {
+            **fallback,
+            "optimal": False,
+            "method": "heuristic_fallback_unknown_credits",
+            "optimality_label": "Unverified course credits; cannot establish a feasible schedule",
+        }
+
     try:
         import numpy as np
         from scipy.optimize import LinearConstraint, milp

@@ -8,7 +8,7 @@ describe('data quality report v1.1.1', () => {
     expect(report.completeness?.warning_count).toBeGreaterThan(0)
     expect(
       report.completeness?.warnings?.some((w: string) =>
-        /tuition|pathway|Structured pathway/i.test(w),
+        /2\/344 courses are unverified_missing/i.test(w),
       ),
     ).toBe(true)
   })

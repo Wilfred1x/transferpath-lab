@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use TransferPath Lab in research, please cite:"
 title: "TransferPath Lab: Information Frictions and the Economic Costs of Community College Transfer"
-version: 1.4.0
-date-released: 2026-12-27
+version: 1.5.0
+date-released: 2026-12-28
 authors:
   - given-names: Wilfred
     family-names: Assolloh

@@ -1,5 +1,5 @@
 {
-  "record_version": "1.4.0",
+  "record_version": "1.5.0",
   "pathways": {
     "pathway-biology-umb": {
       "pathway_document_id": "map-bhcc-biology-liberal-arts-umb",
@@ -539,17 +539,8 @@
         }
       ],
       "pending_catalog_courses": [
-        "CSC-120 (Intro to Comp Sci & Object Oriented Prog, 4 cr)",
-        "CSC-237 (C++ Programming, 4 cr)",
-        "CSC-239 (JAVA Programming, 4 cr)",
-        "CSC-242 (Data Structures, 3 cr)",
-        "CSC-285 (Advanced Java Programming, 3 cr)",
-        "CSC-236 (SQL Programming)",
-        "CSC-244 (Android Development With Kotlin)",
-        "CSC-284 (Advanced C++/OOP)",
-        "CSC-287 (Survey New Popular OOPL for Programmers)",
-        "CSC-299 (Computer Science Internship)",
-        "INT-299CSC (Learn & Earn Computer Science Intern)"
+        "CSC-299 (credits and prerequisites not verified for 2026-2027)",
+        "INT-299CSC (prerequisites not verified; current credits need confirmation)"
       ],
       "institutional_review_required": true,
       "advising_note": "BHCC catalog recommends MAT-291 (Linear Algebra) as an elective for UMass Amherst transfer students.",
@@ -560,14 +551,33 @@
         "retrieval_date": "2026-12-28",
         "catalog_year": "2026-2027",
         "effective_date": null,
-        "record_version": "1.4.0",
+        "record_version": "1.5.0",
         "verification_status": "partial",
         "known_limitations": [
-          "CSC-* and INT-299CSC courses from the 2026-2027 BHCC catalog are not yet ingested in bhcc.json and are tracked in pending_catalog_courses.",
+          "Nine formerly pending BHCC CS course records now have verified title, credits and prerequisites. Internship records retain explicit unknowns.",
+          "Course candidates linked from the previously curated program list; exact current program requirements require institutional confirmation.",
           "Destination-specific MassTransfer A2B course-by-course equivalencies require institutional review."
         ],
         "collection_method": "official_primary_source_search"
-      }
+      },
+      "catalog_candidate_course_ids": [
+        "bhcc:CSC120",
+        "bhcc:CSC236",
+        "bhcc:CSC237",
+        "bhcc:CSC239",
+        "bhcc:CSC242",
+        "bhcc:CSC244",
+        "bhcc:CSC284",
+        "bhcc:CSC285",
+        "bhcc:CSC287",
+        "bhcc:CSC299",
+        "bhcc:INT299CSC"
+      ],
+      "catalog_candidate_note": "These BHCC catalog candidates are linked for exploratory planning only. They are not guaranteed mandatory degree requirements or destination course equivalencies.",
+      "prerequisites_unverified_course_ids": [
+        "bhcc:CSC299",
+        "bhcc:INT299CSC"
+      ]
     },
     "pathway-cs-concentration-umass": {
       "pathway_document_id": "a2b-bhcc-cs-concentration-umass-amherst",
@@ -632,17 +642,8 @@
         }
       ],
       "pending_catalog_courses": [
-        "CSC-120 (Intro to Comp Sci & Object Oriented Prog, 4 cr)",
-        "CSC-237 (C++ Programming, 4 cr)",
-        "CSC-239 (JAVA Programming, 4 cr)",
-        "CSC-242 (Data Structures, 3 cr)",
-        "CSC-285 (Advanced Java Programming, 3 cr)",
-        "CSC-236 (SQL Programming)",
-        "CSC-244 (Android Development With Kotlin)",
-        "CSC-284 (Advanced C++/OOP)",
-        "CSC-287 (Survey New Popular OOPL for Programmers)",
-        "CSC-299 (Computer Science Internship)",
-        "INT-299CSC (Learn & Earn Computer Science Intern)"
+        "CSC-299 (credits and prerequisites not verified for 2026-2027)",
+        "INT-299CSC (prerequisites not verified; current credits need confirmation)"
       ],
       "institutional_review_required": true,
       "advising_note": "BHCC A.A. Computer Science Concentration: MAT-197 may be waived by Accuplacer placement; students transferring to UMass Amherst are advised to confirm MAT-291 and discrete math.",
@@ -653,14 +654,33 @@
         "retrieval_date": "2026-12-28",
         "catalog_year": "2026-2027",
         "effective_date": null,
-        "record_version": "1.4.0",
+        "record_version": "1.5.0",
         "verification_status": "partial",
         "known_limitations": [
-          "CSC-* and INT-299CSC courses from the 2026-2027 BHCC catalog are not yet ingested in bhcc.json and are tracked in pending_catalog_courses.",
+          "Nine formerly pending BHCC CS course records now have verified title, credits and prerequisites. Internship records retain explicit unknowns.",
+          "Course candidates linked from the previously curated program list; exact current program requirements require institutional confirmation.",
           "Destination-specific MassTransfer A2B course-by-course equivalencies require institutional review."
         ],
         "collection_method": "official_primary_source_search"
-      }
+      },
+      "catalog_candidate_course_ids": [
+        "bhcc:CSC120",
+        "bhcc:CSC236",
+        "bhcc:CSC237",
+        "bhcc:CSC239",
+        "bhcc:CSC242",
+        "bhcc:CSC244",
+        "bhcc:CSC284",
+        "bhcc:CSC285",
+        "bhcc:CSC287",
+        "bhcc:CSC299",
+        "bhcc:INT299CSC"
+      ],
+      "catalog_candidate_note": "These BHCC catalog candidates are linked for exploratory planning only. They are not guaranteed mandatory degree requirements or destination course equivalencies.",
+      "prerequisites_unverified_course_ids": [
+        "bhcc:CSC299",
+        "bhcc:INT299CSC"
+      ]
     },
     "pathway-cit-cs-transfer-umb": {
       "pathway_document_id": "a2b-bhcc-cit-cs-transfer-umb",
@@ -726,17 +746,8 @@
         }
       ],
       "pending_catalog_courses": [
-        "CSC-120 (Intro to Comp Sci & Object Oriented Prog, 4 cr)",
-        "CSC-237 (C++ Programming, 4 cr)",
-        "CSC-239 (JAVA Programming, 4 cr)",
-        "CSC-242 (Data Structures, 3 cr)",
-        "CSC-285 (Advanced Java Programming, 3 cr)",
-        "CSC-236 (SQL Programming)",
-        "CSC-244 (Android Development With Kotlin)",
-        "CSC-284 (Advanced C++/OOP)",
-        "CSC-287 (Survey New Popular OOPL for Programmers)",
-        "CSC-299 (Computer Science Internship)",
-        "INT-299CSC (Learn & Earn Computer Science Intern)"
+        "CSC-299 (credits and prerequisites not verified for 2026-2027)",
+        "INT-299CSC (prerequisites not verified; current credits need confirmation)"
       ],
       "institutional_review_required": true,
       "advising_note": "BHCC catalog advising note: UMass Boston CS transfers should plan to take CSC-240 (Programming in C) at UMB and transfer it back to BHCC as an elective.",
@@ -747,14 +758,33 @@
         "retrieval_date": "2026-12-28",
         "catalog_year": "2026-2027",
         "effective_date": null,
-        "record_version": "1.4.0",
+        "record_version": "1.5.0",
         "verification_status": "partial",
         "known_limitations": [
-          "CSC-* and INT-299CSC courses from the 2026-2027 BHCC catalog are not yet ingested in bhcc.json and are tracked in pending_catalog_courses.",
+          "Nine formerly pending BHCC CS course records now have verified title, credits and prerequisites. Internship records retain explicit unknowns.",
+          "Course candidates linked from the previously curated program list; exact current program requirements require institutional confirmation.",
           "Destination-specific MassTransfer A2B course-by-course equivalencies require institutional review."
         ],
         "collection_method": "official_primary_source_search"
-      }
+      },
+      "catalog_candidate_course_ids": [
+        "bhcc:CSC120",
+        "bhcc:CSC236",
+        "bhcc:CSC237",
+        "bhcc:CSC239",
+        "bhcc:CSC242",
+        "bhcc:CSC244",
+        "bhcc:CSC284",
+        "bhcc:CSC285",
+        "bhcc:CSC287",
+        "bhcc:CSC299",
+        "bhcc:INT299CSC"
+      ],
+      "catalog_candidate_note": "These BHCC catalog candidates are linked for exploratory planning only. They are not guaranteed mandatory degree requirements or destination course equivalencies.",
+      "prerequisites_unverified_course_ids": [
+        "bhcc:CSC299",
+        "bhcc:INT299CSC"
+      ]
     }
   }
 }

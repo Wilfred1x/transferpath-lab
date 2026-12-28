@@ -61,7 +61,8 @@ export function fullTimeSemesterUsd(inst: Institution): number | null {
 export function tuitionDataQuality(inst: Institution): 'verified' | 'partial' | 'unavailable' {
   const tf = inst.tuition_fees as Record<string, unknown> | undefined
   if (!tf) return 'unavailable'
-  if ((tf.verification_status as string) === 'partial') return 'partial'
+  const provenance = tf.provenance as { verification_status?: string } | undefined
+  if (provenance?.verification_status === 'partial' || tf.verification_status === 'partial') return 'partial'
   if (perCreditTotal(inst) != null || verifiedAnnualTuition(inst) != null) return 'verified'
   return 'unavailable'
 }
@@ -78,6 +79,7 @@ export interface CostProjection {
   ccPerCreditUsd: number | null
   uniPerCreditUsd: number | null
   uniFullTimeSemesterUsd: number | null
+  uniPartTimeFixedFeesPerSemesterUsd: number | null
   uniAnnualTuition: VerifiedAnnualTuition | null
   uniPricingMethod: UniPricingMethod
   uniBillingMethodLabel: string | null
@@ -121,6 +123,7 @@ export function projectTransferCosts(
       ccPerCreditUsd: null,
       uniPerCreditUsd: null,
       uniFullTimeSemesterUsd: null,
+      uniPartTimeFixedFeesPerSemesterUsd: null,
       uniAnnualTuition: null,
       uniPricingMethod: 'none',
       uniBillingMethodLabel: null,
@@ -150,6 +153,7 @@ export function projectTransferCosts(
       ccPerCreditUsd: null,
       uniPerCreditUsd: null,
       uniFullTimeSemesterUsd: null,
+      uniPartTimeFixedFeesPerSemesterUsd: null,
       uniAnnualTuition: null,
       uniPricingMethod: 'none',
       uniBillingMethodLabel: null,
@@ -173,6 +177,8 @@ export function projectTransferCosts(
   const uniRate = perCreditTotal(uni)
   const uniAnnual = verifiedAnnualTuition(uni)
   const semesterFt = fullTimeSemesterUsd(uni)
+  const uniTf = uni.tuition_fees as Record<string, unknown> | undefined
+  const fixedPartTimeFees = (uniTf?.part_time_fixed_mandatory_fees_per_semester_usd as number | undefined) ?? null
   const ccTf = cc.tuition_fees as Record<string, unknown> | undefined
   const ccTuitionLabel = (ccTf?.ay_label as string) ?? null
 
@@ -201,19 +207,23 @@ export function projectTransferCosts(
     uniPricingMethod = 'full_time_flat_band'
     uniCost = universitySemesters * semesterFt
     uniBillingMethodLabel = 'Full-time flat band'
-    uniTuitionLabel =
-      'Full-time flat-band tuition + mandatory fees (≥ 12 cr/term)'
+    uniTuitionLabel = uniTf?.light_load_unit_billing
+      ? 'Regular full-time MIT tuition + Student Life Fee; credits are a scenario input, not MIT units'
+      : 'Full-time flat-band tuition + mandatory fees (≥ 12 cr/term)'
     void uniAnnual
   } else if (!isFullTime && uniRate != null) {
     uniPricingMethod = 'part_time_per_credit'
-    uniCost = uniCredits * uniRate
+    uniCost = uniCredits * uniRate + (creditsPerSemester > 0 ? universitySemesters * (fixedPartTimeFees ?? 0) : 0)
     uniBillingMethodLabel = 'Part-time per-credit'
-    uniTuitionLabel = `Part-time per-credit rate (< ${FULL_TIME_CREDITS_PER_TERM} cr/term)`
+    uniTuitionLabel = `Part-time per-credit rate (< ${FULL_TIME_CREDITS_PER_TERM} cr/term)${fixedPartTimeFees ? ' plus published fixed fees per enrolled term' : ''}`
   } else if (uniAnnual && isFullTime) {
     uniPricingMethod = 'annual'
     uniCost = params.universityYears * uniAnnual.amountUsd
     uniBillingMethodLabel = 'Full-time annual (no semester table)'
     uniTuitionLabel = `${uniAnnual.label}${uniAnnual.includesFees ? ' (tuition + mandatory fees)' : ''}`
+  } else if (!isFullTime && uniTf?.light_load_unit_billing) {
+    uniTuitionWarning =
+      'MIT light-load tuition is billed by MIT unit, not semester credit hour. No reduced-load university cost is modeled using the credits input.'
   } else if (!isFullTime && semesterFt != null && !uniRate) {
     uniTuitionWarning =
       'Only full-time semester/annual rates are published for this institution; part-time per-credit billing is not modeled.'
@@ -238,6 +248,7 @@ export function projectTransferCosts(
     ccPerCreditUsd: ccRate,
     uniPerCreditUsd: uniRate,
     uniFullTimeSemesterUsd: semesterFt,
+    uniPartTimeFixedFeesPerSemesterUsd: fixedPartTimeFees,
     uniAnnualTuition: uniAnnual,
     uniPricingMethod,
     uniBillingMethodLabel,
@@ -253,6 +264,6 @@ export function projectTransferCosts(
     costEstimateComplete,
     uniTuitionWarning,
     disclaimer:
-      'Projected enrollment cost (not guaranteed degree-completion total) using verified published tuition: full-time (≥12 cr/term) uses flat semester rates when available; part-time uses credits/term × terms/yr × years × per-credit rate.',
+      'Projected enrollment cost (not guaranteed degree-completion total) using verified published tuition: full-time (≥12 cr/term) uses flat semester rates when available; part-time uses credits/term × terms/yr × years × per-credit rate plus separately published fixed fees per enrolled term.',
   }
 }

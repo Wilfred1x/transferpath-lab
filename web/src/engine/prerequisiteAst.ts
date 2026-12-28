@@ -12,7 +12,7 @@ export type PrereqNode =
 export type CourseRow = {
   id: string
   code: string
-  credits: number
+  credits: number | null
   developmental?: boolean
   prerequisites_ast?: PrereqNode
 }

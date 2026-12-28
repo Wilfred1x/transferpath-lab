@@ -50,7 +50,7 @@ export type CourseCreditFlags = {
   developmental?: boolean
   is_developmental?: boolean
   counts_toward_degree_credits?: boolean
-  credits: number
+  credits: number | null
 }
 
 export function courseCountsTowardDegree(course: CourseCreditFlags): boolean {
@@ -116,7 +116,7 @@ export function summarizeCredits(
   let earned = 0
   for (const cid of completedCourseIds) {
     const course = coursesById[cid]
-    if (!course) continue
+    if (!course || course.credits == null) continue
     const cr = course.credits
     attempted += cr
     const g = effective[cid] ?? grades[cid]

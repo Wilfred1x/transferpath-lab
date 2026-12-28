@@ -8,7 +8,7 @@ export function CourseLabel({ courses, courseId }: { courses: Course[]; courseId
     <span>
       <span className="font-medium">{c.code}</span>
       <span className="text-zinc-500"> — {c.title}</span>
-      <span className="text-xs text-zinc-400"> ({c.credits} cr)</span>
+      <span className="text-xs text-zinc-400"> ({c.credits == null ? 'credits unverified' : c.credits + ' cr'})</span>
     </span>
   )
 }

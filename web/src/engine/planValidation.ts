@@ -91,7 +91,15 @@ export function validateSemesterPlan(
           severity: 'error',
         })
       }
-      credits += course.credits
+      if (course.credits == null) {
+        issues.push({
+          courseId: cid, termIndex: ti, code: course.code,
+          message: 'Course credits are unverified; confirm with BHCC before planning.',
+          severity: 'error',
+        })
+      } else {
+        credits += course.credits
+      }
     }
     totalCreditsByTerm.push(credits)
     if (credits > maxCreditsPerTerm) {

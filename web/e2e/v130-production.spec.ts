@@ -1,8 +1,11 @@
 import { test, expect } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+
+const release: string = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
 
 const PROD = 'https://wilfred1x.github.io/transferpath-lab/'
 
-test.describe('Production v1.3.5', () => {
+test.describe('Production release', () => {
   test('fresh session: onboarding, version, route recovery, no console errors', async ({ page }) => {
     const errors: string[] = []
     page.on('console', (msg) => {
@@ -21,9 +24,7 @@ test.describe('Production v1.3.5', () => {
     const versionLink = page.getByRole('link', { name: /TransferPath Lab v\d+\.\d+\.\d+/i })
     await expect(versionLink).toBeVisible({ timeout: 30_000 })
     const versionText = (await versionLink.textContent()) ?? ''
-    if (!versionText.includes('1.3.5')) {
-      test.skip(true, `Production is still ${versionText.trim()} — deploy v1.3.5 before enforcing version`)
-    }
+    expect(versionText).toContain(release)
     await expect(page.getByRole('link', { name: 'Create My Academic Profile' })).toBeVisible()
 
     await page.goto(`${PROD}#/nonexistent-route`)

@@ -2027,6 +2027,750 @@
       }
     },
     {
+      "id": "bhcc:CSC120",
+      "institution_id": "bhcc",
+      "code": "CSC 120",
+      "title": "Intro to Comp Sci & Object Oriented Prog",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://bhcc.catalog.acalog.com/preview_course_nopop.php?catoid=15&coid=13200",
+        "publication_date": null,
+        "retrieval_date": "2026-12-28",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.5.0",
+        "verification_status": "verified",
+        "known_limitations": [
+          "Course catalog title, credits and prerequisites verified; section availability and destination equivalencies not verified.",
+          "Some prerequisite courses are outside this partial catalog; external completion/placement must be confirmed. Unlisted higher-level placement is not automatically assumed.",
+          "The course description advises students outside the listed computer science/engineering majors to obtain advisor or lead faculty approval before registration."
+        ],
+        "collection_method": "official_primary_source_search",
+        "catalog_prerequisite_source_url": "https://bhcc.catalog.acalog.com/preview_course_nopop.php?catoid=15&coid=13200",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
+      },
+      "prerequisites_ast": {
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:MAT099",
+            "course_code": "MAT 099",
+            "min_grade": "C"
+          },
+          {
+            "kind": "OR",
+            "children": [
+              {
+                "kind": "AND",
+                "children": [
+                  {
+                    "kind": "COURSE",
+                    "course_id": "bhcc:RDG095",
+                    "course_code": "RDG 095",
+                    "min_grade": "C"
+                  },
+                  {
+                    "kind": "COURSE",
+                    "course_id": "bhcc:ENG095",
+                    "course_code": "ENG 095",
+                    "min_grade": "C"
+                  }
+                ]
+              },
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:ELL103",
+                "course_code": "ELL 103",
+                "min_grade": "C"
+              },
+              {
+                "kind": "PLACEMENT",
+                "test": "BHCC confirmed ELL-103 or higher placement"
+              }
+            ]
+          }
+        ]
+      },
+      "corequisites_ast": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://bhcc.catalog.acalog.com/preview_course_nopop.php?catoid=15&coid=13200",
+      "prerequisite_catalog_verification": {
+        "source_url": "https://bhcc.catalog.acalog.com/preview_course_nopop.php?catoid=15&coid=13200",
+        "retrieved_at": "2026-12-28",
+        "catalog_version": "2026-2027",
+        "catalog_home": "https://catalog.bhcc.edu/",
+        "verification_status": "verified",
+        "prerequisite_text": "MAT-099 , and RDG-095 and ENG-095 or ELL-103 or Higher. Minimum Grade of \u2018C\u2019 required.",
+        "coid": 13200
+      }
+    },
+    {
+      "id": "bhcc:CSC236",
+      "institution_id": "bhcc",
+      "code": "CSC 236",
+      "title": "SQL Programming",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13207&print",
+        "publication_date": null,
+        "retrieval_date": "2026-12-28",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.5.0",
+        "verification_status": "verified",
+        "known_limitations": [
+          "Course catalog title, credits and prerequisites verified; section availability and destination equivalencies not verified.",
+          "Some prerequisite courses are outside this partial catalog; external completion/placement must be confirmed. Unlisted higher-level placement is not automatically assumed."
+        ],
+        "collection_method": "official_primary_source_search",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13207&print",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
+      },
+      "prerequisites_ast": {
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:CIT110",
+            "course_code": "CIT 110"
+          },
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:CIT113",
+            "course_code": "CIT 113"
+          },
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:CSC120",
+            "course_code": "CSC 120"
+          },
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:CMT125",
+            "course_code": "CMT 125"
+          }
+        ]
+      },
+      "corequisites_ast": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13207&print",
+      "prerequisite_catalog_verification": {
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13207&print",
+        "retrieved_at": "2026-12-28",
+        "catalog_version": "2026-2027",
+        "catalog_home": "https://catalog.bhcc.edu/",
+        "verification_status": "verified",
+        "prerequisite_text": "CIT-110 or CIT-113 or CSC-120 or CMT-125 .",
+        "coid": 13207
+      }
+    },
+    {
+      "id": "bhcc:CSC237",
+      "institution_id": "bhcc",
+      "code": "CSC 237",
+      "title": "C++ Programming",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13208",
+        "publication_date": null,
+        "retrieval_date": "2026-12-28",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.5.0",
+        "verification_status": "verified",
+        "known_limitations": [
+          "Course catalog title, credits and prerequisites verified; section availability and destination equivalencies not verified.",
+          "Some prerequisite courses are outside this partial catalog; external completion/placement must be confirmed. Unlisted higher-level placement is not automatically assumed."
+        ],
+        "collection_method": "official_primary_source_search",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13208",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
+      },
+      "prerequisites_ast": {
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:ENG095",
+            "course_code": "ENG 095",
+            "min_grade": "C"
+          },
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:MAT194",
+            "course_code": "MAT 194",
+            "min_grade": "C"
+          },
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:CSC120",
+            "course_code": "CSC 120",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "corequisites_ast": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13208",
+      "prerequisite_catalog_verification": {
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13208",
+        "retrieved_at": "2026-12-28",
+        "catalog_version": "2026-2027",
+        "catalog_home": "https://catalog.bhcc.edu/",
+        "verification_status": "verified",
+        "prerequisite_text": "ENG-095 , MAT-194 and CSC-120 with a grade of C or better.",
+        "coid": 13208
+      }
+    },
+    {
+      "id": "bhcc:CSC239",
+      "institution_id": "bhcc",
+      "code": "CSC 239",
+      "title": "JAVA Programming",
+      "credits": 4,
+      "college_level": true,
+      "developmental": false,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13210",
+        "publication_date": null,
+        "retrieval_date": "2026-12-28",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.5.0",
+        "verification_status": "verified",
+        "known_limitations": [
+          "Course catalog title, credits and prerequisites verified; section availability and destination equivalencies not verified.",
+          "Some prerequisite courses are outside this partial catalog; external completion/placement must be confirmed. Unlisted higher-level placement is not automatically assumed.",
+          "Higher math is modeled conservatively using catalogued STEM progression courses; ask an advisor about other accepted equivalents."
+        ],
+        "collection_method": "official_primary_source_search",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13210",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
+      },
+      "prerequisites_ast": {
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:ENG095",
+            "course_code": "ENG 095",
+            "min_grade": "C"
+          },
+          {
+            "kind": "OR",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:MAT194",
+                "course_code": "MAT 194",
+                "min_grade": "C"
+              },
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:MAT197",
+                "course_code": "MAT 197",
+                "min_grade": "C"
+              },
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:MAT281",
+                "course_code": "MAT 281",
+                "min_grade": "C"
+              },
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:MAT282",
+                "course_code": "MAT 282",
+                "min_grade": "C"
+              },
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:MAT283",
+                "course_code": "MAT 283",
+                "min_grade": "C"
+              },
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:MAT285",
+                "course_code": "MAT 285",
+                "min_grade": "C"
+              },
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:MAT291",
+                "course_code": "MAT 291",
+                "min_grade": "C"
+              }
+            ]
+          },
+          {
+            "kind": "OR",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:CSC120",
+                "course_code": "CSC 120",
+                "min_grade": "C"
+              },
+              {
+                "kind": "PLACEMENT",
+                "test": "CSC-120 Center for Prior Learning test-out exam passed"
+              }
+            ]
+          }
+        ]
+      },
+      "corequisites_ast": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13210",
+      "prerequisite_catalog_verification": {
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13210",
+        "retrieved_at": "2026-12-28",
+        "catalog_version": "2026-2027",
+        "catalog_home": "https://catalog.bhcc.edu/",
+        "verification_status": "verified",
+        "prerequisite_text": "ENG-095 , MAT-194 or higher, and CSC-120 with grade C or better, or passing the CSC-120 \u201ctest out\u201d exam from Center for Prior Learning .",
+        "coid": 13210
+      }
+    },
+    {
+      "id": "bhcc:CSC242",
+      "institution_id": "bhcc",
+      "code": "CSC 242",
+      "title": "Data Structures",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://bhcc.catalog.acalog.com/preview_course_nopop.php?catoid=15&coid=13199",
+        "publication_date": null,
+        "retrieval_date": "2026-12-28",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.5.0",
+        "verification_status": "verified",
+        "known_limitations": [
+          "Course catalog title, credits and prerequisites verified; section availability and destination equivalencies not verified.",
+          "Higher math is modeled conservatively using catalogued STEM progression courses; ask an advisor about other accepted equivalents.",
+          "Historical BHCC 2021\u20132023 program catalog recommended B- or higher in CSC-239; not a mandatory prerequisite in the 2026\u20132027 course entry."
+        ],
+        "collection_method": "official_primary_source_search",
+        "catalog_prerequisite_source_url": "https://bhcc.catalog.acalog.com/preview_course_nopop.php?catoid=15&coid=13199",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
+      },
+      "prerequisites_ast": {
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:CSC239",
+            "course_code": "CSC 239"
+          },
+          {
+            "kind": "OR",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:MAT197",
+                "course_code": "MAT 197"
+              },
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:MAT281",
+                "course_code": "MAT 281"
+              },
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:MAT282",
+                "course_code": "MAT 282"
+              },
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:MAT283",
+                "course_code": "MAT 283"
+              },
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:MAT285",
+                "course_code": "MAT 285"
+              },
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:MAT291",
+                "course_code": "MAT 291"
+              }
+            ]
+          }
+        ]
+      },
+      "corequisites_ast": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://bhcc.catalog.acalog.com/preview_course_nopop.php?catoid=15&coid=13199",
+      "prerequisite_catalog_verification": {
+        "source_url": "https://bhcc.catalog.acalog.com/preview_course_nopop.php?catoid=15&coid=13199",
+        "retrieved_at": "2026-12-28",
+        "catalog_version": "2026-2027",
+        "catalog_home": "https://catalog.bhcc.edu/",
+        "verification_status": "verified",
+        "prerequisite_text": "CSC-239 and MAT-197 or Higher.",
+        "coid": 13199
+      },
+      "prerequisite_advisory": {
+        "note": "Historical program recommendation: B- or higher in CSC-239; verify current advice. Not an enforced prerequisite.",
+        "source_url": "https://www.bhcc.edu/media/01-collegepublications/collegecatalogs/BHCC-2021-2023-College-Catalog.pdf#page=226",
+        "catalog_year": "2021-2023"
+      }
+    },
+    {
+      "id": "bhcc:CSC244",
+      "institution_id": "bhcc",
+      "code": "CSC 244",
+      "title": "Android Development With Kotlin",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13218&print",
+        "publication_date": null,
+        "retrieval_date": "2026-12-28",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.5.0",
+        "verification_status": "verified",
+        "known_limitations": [
+          "Course catalog title, credits and prerequisites verified; section availability and destination equivalencies not verified."
+        ],
+        "collection_method": "official_primary_source_search",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13218&print",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
+      },
+      "prerequisites_ast": {
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:CSC237",
+            "course_code": "CSC 237",
+            "min_grade": "C"
+          },
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:CSC239",
+            "course_code": "CSC 239",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "corequisites_ast": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13218&print",
+      "prerequisite_catalog_verification": {
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13218&print",
+        "retrieved_at": "2026-12-28",
+        "catalog_version": "2026-2027",
+        "catalog_home": "https://catalog.bhcc.edu/",
+        "verification_status": "verified",
+        "prerequisite_text": "CSC-237 OR CSC-239 with at least a grade of C",
+        "coid": 13218
+      }
+    },
+    {
+      "id": "bhcc:CSC284",
+      "institution_id": "bhcc",
+      "code": "CSC 284",
+      "title": "Advanced C++/OOP",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13213&print",
+        "publication_date": null,
+        "retrieval_date": "2026-12-28",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.5.0",
+        "verification_status": "verified",
+        "known_limitations": [
+          "Course catalog title, credits and prerequisites verified; section availability and destination equivalencies not verified.",
+          "Higher math is modeled conservatively using catalogued STEM progression courses; ask an advisor about other accepted equivalents."
+        ],
+        "collection_method": "official_primary_source_search",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13213&print",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
+      },
+      "prerequisites_ast": {
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "AND",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:CSC237",
+                "course_code": "CSC 237"
+              },
+              {
+                "kind": "OR",
+                "children": [
+                  {
+                    "kind": "COURSE",
+                    "course_id": "bhcc:MAT194",
+                    "course_code": "MAT 194"
+                  },
+                  {
+                    "kind": "COURSE",
+                    "course_id": "bhcc:MAT197",
+                    "course_code": "MAT 197"
+                  },
+                  {
+                    "kind": "COURSE",
+                    "course_id": "bhcc:MAT281",
+                    "course_code": "MAT 281"
+                  },
+                  {
+                    "kind": "COURSE",
+                    "course_id": "bhcc:MAT282",
+                    "course_code": "MAT 282"
+                  },
+                  {
+                    "kind": "COURSE",
+                    "course_id": "bhcc:MAT283",
+                    "course_code": "MAT 283"
+                  },
+                  {
+                    "kind": "COURSE",
+                    "course_id": "bhcc:MAT285",
+                    "course_code": "MAT 285"
+                  },
+                  {
+                    "kind": "COURSE",
+                    "course_id": "bhcc:MAT291",
+                    "course_code": "MAT 291"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "PERMISSION"
+          }
+        ]
+      },
+      "corequisites_ast": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13213&print",
+      "prerequisite_catalog_verification": {
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13213&print",
+        "retrieved_at": "2026-12-28",
+        "catalog_version": "2026-2027",
+        "catalog_home": "https://catalog.bhcc.edu/",
+        "verification_status": "verified",
+        "prerequisite_text": "CSC-237 and MAT-194 or higher or permission of the department chair.",
+        "coid": 13213
+      }
+    },
+    {
+      "id": "bhcc:CSC285",
+      "institution_id": "bhcc",
+      "code": "CSC 285",
+      "title": "Advanced Java Programming",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13214",
+        "publication_date": null,
+        "retrieval_date": "2026-12-28",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.5.0",
+        "verification_status": "verified",
+        "known_limitations": [
+          "Course catalog title, credits and prerequisites verified; section availability and destination equivalencies not verified."
+        ],
+        "collection_method": "official_primary_source_search",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13214",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
+      },
+      "prerequisites_ast": {
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:MAT197",
+            "course_code": "MAT 197",
+            "min_grade": "C"
+          },
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:CSC239",
+            "course_code": "CSC 239",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "corequisites_ast": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13214",
+      "prerequisite_catalog_verification": {
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13214",
+        "retrieved_at": "2026-12-28",
+        "catalog_version": "2026-2027",
+        "catalog_home": "https://catalog.bhcc.edu/",
+        "verification_status": "verified",
+        "prerequisite_text": "MAT-197 and CSC-239 with grade of C or better.",
+        "coid": 13214
+      }
+    },
+    {
+      "id": "bhcc:CSC287",
+      "institution_id": "bhcc",
+      "code": "CSC 287",
+      "title": "Survey New Popular OOPL for Programmers",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13215&print",
+        "publication_date": null,
+        "retrieval_date": "2026-12-28",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.5.0",
+        "verification_status": "verified",
+        "known_limitations": [
+          "Course catalog title, credits and prerequisites verified; section availability and destination equivalencies not verified."
+        ],
+        "collection_method": "official_primary_source_search",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13215&print",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
+      },
+      "prerequisites_ast": {
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "OR",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:CSC284",
+                "course_code": "CSC 284",
+                "min_grade": "C"
+              },
+              {
+                "kind": "COURSE",
+                "course_id": "bhcc:CSC285",
+                "course_code": "CSC 285",
+                "min_grade": "C"
+              }
+            ]
+          },
+          {
+            "kind": "COURSE",
+            "course_id": "bhcc:MAT197",
+            "course_code": "MAT 197",
+            "min_grade": "C"
+          }
+        ]
+      },
+      "corequisites_ast": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13215&print",
+      "prerequisite_catalog_verification": {
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13215&print",
+        "retrieved_at": "2026-12-28",
+        "catalog_version": "2026-2027",
+        "catalog_home": "https://catalog.bhcc.edu/",
+        "verification_status": "verified",
+        "prerequisite_text": "CSC-284 or CSC-285 and MAT-197 with a grade of C or better.",
+        "coid": 13215
+      }
+    },
+    {
+      "id": "bhcc:CSC299",
+      "institution_id": "bhcc",
+      "code": "CSC 299",
+      "title": "Computer Science Internship",
+      "credits": null,
+      "college_level": true,
+      "developmental": false,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://www.bhcc.edu/media/01-collegepublications/collegecatalogs/BHCC-2021-2023-College-Catalog.pdf#page=263",
+        "publication_date": null,
+        "retrieval_date": "2026-12-28",
+        "catalog_year": null,
+        "effective_date": null,
+        "record_version": "1.5.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Historical catalog confirms course identity only. AY 2026-2027 credits and prerequisites not independently verified; do not assume or schedule a credit value."
+        ],
+        "collection_method": "official_primary_source_search"
+      },
+      "prerequisites_ast": null,
+      "corequisites_ast": null,
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
+      "credits_verification_status": "unverified"
+    },
+    {
       "id": "bhcc:ECO201",
       "institution_id": "bhcc",
       "code": "ECO 201",
@@ -4971,6 +5715,41 @@
         "prerequisite_text": "ESL-098 &#160; or RDG-095 &#160; ; or ELL-103 &#160; or placement.",
         "coid": 13418
       }
+    },
+    {
+      "id": "bhcc:INT299CSC",
+      "institution_id": "bhcc",
+      "code": "INT 299CSC",
+      "title": "Learn & Earn Computer Science Intern",
+      "credits": 3,
+      "college_level": true,
+      "developmental": false,
+      "availability": {
+        "verification_status": "unverified",
+        "terms": []
+      },
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://selfservice.bhcc.edu/student/Courses/Search?subjects=INT",
+        "publication_date": null,
+        "retrieval_date": "2026-12-28",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.5.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "Course identity and 3 credits supplied from BHCC Self-Service by user and corroborated by official 2021-2023 catalog. Current public search data do not expose prerequisites; confirm current credit value and eligibility with BHCC."
+        ],
+        "collection_method": "official_primary_source_search",
+        "additional_source_urls": [
+          "https://www.bhcc.edu/media/01-collegepublications/collegecatalogs/BHCC-2021-2023-College-Catalog.pdf#page=278"
+        ]
+      },
+      "prerequisites_ast": null,
+      "corequisites_ast": null,
+      "prerequisite_status": "unverified_missing",
+      "prerequisite_verification_source_url": null,
+      "credits_verification_status": "user_provided_historical_corroboration"
     },
     {
       "id": "bhcc:ITL101",

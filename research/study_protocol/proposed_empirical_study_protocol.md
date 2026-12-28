@@ -38,7 +38,7 @@ Community college students planning transfer face information frictions: articul
 | Design | Two-arm parallel randomized controlled pilot |
 | Setting | Single community college site (to be named in IRB submission) |
 | Duration | One academic term recruitment; 6-week follow-up per participant |
-| Blinding | Participants blinded to arm label; advisors conducting audits blinded to arm |
+| Blinding | Participants cannot be blinded to tool access; advisors conducting audits blinded to arm |
 
 ---
 
@@ -46,7 +46,7 @@ Community college students planning transfer face information frictions: articul
 
 ### Arm A — Control
 - Standard institutional transfer materials (public pathway PDF, catalog links) via email/LMS module.
-- No TransferPath Lab account or guided walkthrough.
+- No guided TransferPath Lab walkthrough; the application does not require an account.
 
 ### Arm B — Intervention
 - Same baseline materials **plus** structured TransferPath Lab onboarding (30-minute guided session checklist: pathway selection, degree audit export, semester plan, economic scenario).
@@ -95,7 +95,7 @@ Community college students planning transfer face information frictions: articul
 | Student requirement checklist (free entry) | T1 | Primary outcome source |
 | Advisor blinded audit rubric | T1 | Primary outcome gold standard |
 | Planning confidence Likert (5-item) | T1 | Exploratory |
-| Tool analytics (intervention only): feature use counts | T0–T1 | Process measure |
+| Optional participant-completed usage diary (intervention only; no telemetry) | T0–T1 | Process measure |
 
 ---
 
@@ -110,7 +110,7 @@ J = \frac{|S_{\text{student}} \cap S_{\text{advisor}}|}{|S_{\text{student}} \cup
 **Secondary outcomes:**
 - Self-reported information search hours (T1 minus T0).
 - Planning confidence scale mean.
-- Time-on-tool (intervention arm only).
+- Optional participant-reported time-on-tool (intervention arm only).
 
 **Exploratory:** Subgroup interactions (first-generation × arm); not powered for definitive subgroup claims.
 
@@ -121,7 +121,7 @@ J = \frac{|S_{\text{student}} \cap S_{\text{advisor}}|}{|S_{\text{student}} \cup
 1. **Intent-to-treat:** Compare arms on primary outcome using linear regression of \(J\) on arm indicator, adjusting for baseline pathway major category and credits completed.
 2. **Missing data:** Primary analysis uses available case; sensitivity analysis with multiple imputation if missingness > 10%.
 3. **Secondary outcomes:** Parallel regression models; Holm correction for two secondary tests.
-4. **Process:** Descriptive analytics only for tool usage.
+4. **Process:** Descriptive analysis of optional participant-reported usage diaries only. No in-app telemetry, analytics, or automated data transmission.
 5. **Software:** Pre-registration on OSF before enrollment; analysis in Python (statsmodels) with locked random seed; scripts published under `research/study_protocol/analysis/` upon approval.
 
 **Interim analyses:** None planned before 50% primary outcome collection unless Data Safety Monitoring recommends stopping for harm.
@@ -130,7 +130,7 @@ J = \frac{|S_{\text{student}} \cap S_{\text{advisor}}|}{|S_{\text{student}} \cup
 
 ## 10. Power considerations
 
-Pilot *n* = 80 is chosen for feasibility, not definitive power. Assuming standard deviation of Jaccard similarity ≈ 0.20 (placeholder—**to be replaced with pilot variance**), detecting a 0.15 mean difference between arms at α = 0.05 two-sided requires approximately *n* ≈ 56 per arm (independent two-sample *t*). The proposed pilot is underpowered for confirmatory claims; confirmatory scaling will follow observed effect sizes. No fabricated power calculations are presented as realized results.
+Pilot *n* = 80 is chosen for feasibility, not definitive power. Assuming standard deviation of Jaccard similarity ≈ 0.20 (placeholder—**to be replaced with pilot variance**), detecting a 0.15 mean difference between arms at α = 0.05 two-sided and 80% power yields approximately 28 participants per arm before attrition using the independent equal-variance normal approximation: 2 × 0.20² × (1.96 + 0.84)² / 0.15². These values are illustrative assumptions only, not observed estimates; bounded outcomes, attrition, and site effects may change the required sample. The pilot is not a definitive confirmatory test; sample size must be justified using appropriate evidence before confirmatory recruitment.
 
 ---
 

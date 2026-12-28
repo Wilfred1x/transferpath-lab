@@ -37,12 +37,12 @@ export function buildAdvisorReportCsv(
   for (const id of completed) {
     const c = byId[id]
     if (!c) continue
-    lines.push(`completed,${id},"${c.code}","${c.title.replace(/"/g, '""')}",${c.credits}`)
+    lines.push(`completed,${id},"${c.code}","${c.title.replace(/"/g, '""')}",${c.credits ?? 'unverified'}`)
   }
   for (const id of remaining) {
     const c = byId[id]
     if (!c) continue
-    lines.push(`remaining,${id},"${c.code}","${c.title.replace(/"/g, '""')}",${c.credits}`)
+    lines.push(`remaining,${id},"${c.code}","${c.title.replace(/"/g, '""')}",${c.credits ?? 'unverified'}`)
   }
   return lines.join('\n')
 }

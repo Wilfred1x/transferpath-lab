@@ -15,11 +15,11 @@ type RawInst = {
 }
 
 describe('v1.4.0 data coverage and metadata', () => {
-  it('sets APP_VERSION to 1.4.0', () => {
-    expect(APP_VERSION).toBe('1.4.0')
+  it('sets APP_VERSION to 1.5.0', () => {
+    expect(APP_VERSION).toBe('1.5.0')
   })
 
-  it('has 11/12 verified tuition records and 12/12 transfer policies with official URLs', () => {
+  it('has 12/12 verified tuition records and 12/12 transfer policies with official URLs', () => {
     const insts = institutionsData.institutions as RawInst[]
     expect(insts).toHaveLength(12)
     const verifiedTuition = insts.filter(
@@ -28,15 +28,15 @@ describe('v1.4.0 data coverage and metadata', () => {
     const withPolicies = insts.filter(
       (i) => Boolean(i.transfer_policy?.provenance?.source_url?.startsWith('https://')),
     )
-    expect(verifiedTuition).toHaveLength(11)
+    expect(verifiedTuition).toHaveLength(12)
     expect(withPolicies).toHaveLength(12)
   })
 
-  it('keeps Boston College mandatory-fee total null until verified', () => {
+  it('includes verified continuing Boston College tuition plus mandatory fees', () => {
     const insts = institutionsData.institutions as RawInst[]
     const bc = insts.find((i) => i.id === 'bc')
     expect(bc?.tuition_fees?.annual?.tuition_usd).toBe(75070)
-    expect(bc?.tuition_fees?.annual?.tuition_plus_mandatory_fees_usd).toBeNull()
+    expect(bc?.tuition_fees?.annual?.tuition_plus_mandatory_fees_usd).toBe(76424)
   })
 
   it('includes structured partial specs for all 3 CS/CIT pathways (12/12 total)', () => {

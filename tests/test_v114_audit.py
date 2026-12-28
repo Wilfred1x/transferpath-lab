@@ -140,7 +140,7 @@ def test_benchmark_costs_use_actual_scheduled_credits() -> None:
 def test_bhcc_catalog_coverage_and_mat281_verified() -> None:
     catalog = json.loads((ROOT / "data/course_catalogs/bhcc.json").read_text())
     courses = catalog["courses"] if isinstance(catalog, dict) else catalog
-    assert len(courses) == 333
+    assert len(courses) == 344
     by_status: dict[str, int] = {}
     dev = 0
     for c in courses:
@@ -148,9 +148,9 @@ def test_bhcc_catalog_coverage_and_mat281_verified() -> None:
         by_status[st] = by_status.get(st, 0) + 1
         if c.get("developmental"):
             dev += 1
-    assert by_status.get("verified") == 298
+    assert by_status.get("verified") == 307
     assert by_status.get("verified_none") == 35
-    assert by_status.get("unverified_missing", 0) == 0
+    assert by_status.get("unverified_missing", 0) == 2
     assert dev == 2
 
     mat281 = next(c for c in courses if c.get("code") == "MAT 281")

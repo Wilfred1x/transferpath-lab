@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import institutionsDoc from '../../public/data/institutions/institutions.json'
 import type { Institution } from '../types/data'
 import { formatUsdOrUnknown, UNKNOWN_TUITION_LABEL } from '../lib/money'
-import { projectTransferCosts, verifiedAnnualTuition } from './economicModel'
+import { perCreditTotal, projectTransferCosts, verifiedAnnualTuition } from './economicModel'
 
 describe('economicModel tuition display', () => {
   const institutions = institutionsDoc.institutions as Institution[]
@@ -87,5 +87,52 @@ describe('economicModel tuition display', () => {
       universityYears: 2,
     })
     expect(proj.uniTuitionWarning).toBeTruthy()
+  })
+
+  it('uses official AY26-27 UMB part-time $712.50 rate plus the published $25 per-term fees', () => {
+    const params = {
+      communityCollegeId: 'bhcc',
+      universityId: 'umb',
+      ccTerms: 0,
+      ccCreditsPerTerm: 0,
+      universityYears: 2,
+      universityCreditsPerSemester: 6,
+    }
+    const part = projectTransferCosts(institutions, params)
+    expect(part.uniPricingMethod).toBe('part_time_per_credit')
+    expect(part.uniPerCreditUsd).toBe(712.5)
+    expect(part.uniPartTimeFixedFeesPerSemesterUsd).toBe(25)
+    expect(part.uniCostUsd).toBe(17200)
+    expect(formatUsdOrUnknown(part.uniPerCreditUsd)).toBe('$712.50')
+    const full = projectTransferCosts(institutions, { ...params, universityCreditsPerSemester: 12 })
+    expect(full.uniPricingMethod).toBe('full_time_flat_band')
+    expect(full.uniCostUsd).toBe(34292)
+  })
+
+  it('projects MIT regular tuition plus student life fee, but does not convert MIT units', () => {
+    const params = {
+      communityCollegeId: 'bhcc',
+      universityId: 'mit',
+      ccTerms: 0,
+      ccCreditsPerTerm: 0,
+      universityYears: 2,
+      universityCreditsPerSemester: 15,
+    }
+    const mit = institutions.find((i) => i.id === 'mit')!
+    expect(perCreditTotal(mit)).toBeNull()
+    expect(verifiedAnnualTuition(mit)?.amountUsd).toBe(67140)
+    expect(projectTransferCosts(institutions, params).uniCostUsd).toBe(134280)
+    const reduced = projectTransferCosts(institutions, { ...params, universityCreditsPerSemester: 6 })
+    expect(reduced.uniCostUsd).toBeNull()
+    expect(reduced.totalCostUsd).toBeNull()
+    expect(reduced.uniTuitionWarning).toContain('MIT unit')
+  })
+
+  it('keeps BC extra-course and Brandeis tentative-year prices out of recurring rates', () => {
+    const bc = institutions.find((i) => i.id === 'bc')!
+    const brandeis = institutions.find((i) => i.id === 'brandeis')!
+    expect(perCreditTotal(bc)).toBeNull()
+    expect(verifiedAnnualTuition(bc)?.amountUsd).toBe(76424)
+    expect(verifiedAnnualTuition(brandeis)?.amountUsd).toBe(73678)
   })
 })

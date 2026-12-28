@@ -38,12 +38,12 @@ export interface Course {
   institution_id: string
   code: string
   title: string
-  credits: number
+  credits: number | null
   college_level: boolean
   developmental?: boolean
   is_developmental?: boolean
   counts_toward_degree_credits?: boolean
-  prerequisites_ast: PrereqAst
+  prerequisites_ast: PrereqAst | null
   prerequisite_status?: PrerequisiteStatus
   prerequisite_verification_source_url?: string | null
   corequisites_ast?: PrereqAst | null

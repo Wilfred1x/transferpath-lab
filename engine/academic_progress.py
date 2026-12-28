@@ -144,7 +144,9 @@ def summarize_credits(
         course = courses_by_id.get(cid)
         if not course:
             continue
-        cr = float(course.get("credits") or 0)
+        if course.get("credits") is None:
+            continue  # Unknown credit value is excluded, not interpreted as a verified zero.
+        cr = float(course["credits"])
         attempted += cr
         g = effective.get(cid, grades.get(cid, ""))
         if grade_passes(g) and course_counts_toward_degree(course):

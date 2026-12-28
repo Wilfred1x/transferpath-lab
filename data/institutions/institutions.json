@@ -85,15 +85,37 @@
         "https://www.umb.edu/admissions/transfer-students/"
       ],
       "tuition_fees": {
-        "ay_label": "2026-2027 in-state full-time undergraduate tuition and mandatory fees",
-        "billing_model": "full_time_flat_band",
+        "ay_label": "2026-2027 in-state regular-session undergraduate tuition and mandatory fees",
+        "billing_model": "per_credit_and_full_time_flat_band",
         "annual": {
           "tuition_usd": 16366.0,
           "mandatory_fees_usd": 780.0,
-          "tuition_plus_mandatory_fees_usd": 17146.0,
-          "full_time_semester_usd": 8573.0
+          "tuition_semester_usd": 8183.0,
+          "full_time_semester_before_fixed_fees_usd": 8548.0,
+          "full_time_semester_usd": 8573.0,
+          "tuition_plus_mandatory_fees_usd": 17146.0
         },
-        "notes": "Includes $770 mandatory fees (Technology + Student Activities + MBTA) plus $10 Education Abroad Engagement Fee; excludes one-time new-student fees ($786) and waivable health insurance.",
+        "per_credit": {
+          "tuition_usd": 682.0,
+          "technology_fee_usd": 25.0,
+          "student_activities_fee_usd": 5.5,
+          "mandatory_fees_usd": 30.5,
+          "total_usd": 712.5,
+          "total_tuition_fees_usd": 712.5
+        },
+        "part_time_fixed_mandatory_fees_per_semester_usd": 25.0,
+        "recurring_mandatory_annual_fees": {
+          "technology_fee_usd": 600.0,
+          "student_activities_fee_usd": 130.0,
+          "mbta_subsidy_fee_usd": 40.0,
+          "education_abroad_engagement_fee_usd": 10.0
+        },
+        "one_time_entering_fees": {
+          "new_student_id_fee_usd": 75.0,
+          "orientation_fee_usd": 178.0,
+          "combined_new_student_fee_usd": 533.0
+        },
+        "notes": "Regular-session MA resident part-time rate (1-11 credits) is $712.50/credit: $682 tuition + $25 technology + $5.50 activities. The official part-time table also lists separate $20 MBTA subsidy and $5 Education Abroad engagement per enrolled semester; these $25 fixed charges are added by the model. For 12+ credits, $8,183 tuition + $300 technology + $65 activities = $8,548/semester before these $25 fixed charges, yielding $8,573/semester or $17,146/year.",
         "provenance": {
           "source_institution": "University of Massachusetts Boston",
           "source_url": "https://www.umb.edu/bursar/tuition-fees/tuition-mandatory-fees/",
@@ -101,12 +123,17 @@
           "retrieval_date": "2026-12-28",
           "catalog_year": "2026-2027",
           "effective_date": null,
-          "record_version": "1.4.0",
+          "record_version": "1.5.0",
           "verification_status": "verified",
           "known_limitations": [
-            "Regular-session 2026-2027 per-credit part-time rate not published in the fetched summary table; left null."
+            "Regular sessions only; special program/online rates may differ.",
+            "Excludes new/returning ID, entering, graduation, program-specific, international and waivable insurance fees."
           ],
-          "collection_method": "official_primary_source_search"
+          "collection_method": "official_primary_source_search",
+          "supplemental_source_urls": [
+            "https://www.umb.edu/media/umassboston/editor-uploads/bursar/Fall-2026-and-Spring-2027-Undergraduate-Part-time-Tuition-and-Fees.pdf",
+            "https://www.umb.edu/media/umassboston/editor-uploads/bursar/Fall-2026-and-Spring-2027-Undergraduate-Full-time-Tuition-and-Fees.pdf"
+          ]
         }
       },
       "transfer_admissions_urls": [
@@ -396,28 +423,44 @@
         "https://www.mit.edu/admissions/"
       ],
       "tuition_fees": {
-        "ay_label": "2026-2027 undergraduate tuition and mandatory Student Life Fee",
+        "ay_label": "2026-2027 MIT undergraduate regular tuition and mandatory Student Life Fee",
         "billing_model": "full_time_flat_band",
         "annual": {
           "tuition_usd": 66720.0,
           "mandatory_fees_usd": 420.0,
-          "full_time_semester_usd": 33360.0,
+          "tuition_semester_usd": 33360.0,
+          "full_time_semester_usd": 33570.0,
           "tuition_plus_mandatory_fees_usd": 67140.0
         },
-        "notes": "Light-load billing uses MIT units ($1,030/unit, min $6,180), not semester credit hours; per_credit left null to avoid unit mismatch. Published sticker price before need-based aid.",
+        "per_credit": null,
+        "recurring_mandatory_annual_fees": {
+          "student_life_fee_usd": 420.0
+        },
+        "light_load_unit_billing": {
+          "unit": "MIT unit (NOT semester credit hour)",
+          "tuition_per_unit_usd": 1030.0,
+          "minimum_tuition_usd": 6180.0,
+          "minimum_tuition_covers_units": 6,
+          "source_url": "https://registrar.mit.edu/registration-academics/tuition-fees/undergraduate"
+        },
+        "notes": "Full tuition $33,360/term covers IAP. Annual tuition $66,720 + $420 Student Life Fee = $67,140. The semester figure averages annual fees. Light-load tuition is $1,030/MIT unit, minimum $6,180, covering up to six units. No semester-credit-hour rate is published/assumed; unit tuition is not substituted into generic per-credit projections.",
         "provenance": {
           "source_institution": "Massachusetts Institute of Technology",
-          "source_url": "https://sfs.mit.edu/undergraduate-students/the-cost-of-attendance/coa/",
+          "source_url": "https://registrar.mit.edu/registration-academics/tuition-fees/undergraduate",
           "publication_date": null,
           "retrieval_date": "2026-12-28",
           "catalog_year": "2026-2027",
           "effective_date": null,
-          "record_version": "1.4.0",
+          "record_version": "1.5.0",
           "verification_status": "verified",
           "known_limitations": [
-            "Per-credit rate omitted because MIT bills light-load tuition per MIT unit rather than semester credit hour."
+            "Reduced-load billing is per MIT unit rather than semester credit hour; part-time cost is omitted in the generic semester-credit input model.",
+            "Regular full-time annual scenario used for illustration; excludes housing, food and waivable health insurance."
           ],
-          "collection_method": "official_primary_source_search"
+          "collection_method": "official_primary_source_search",
+          "supplemental_source_urls": [
+            "https://sfs.mit.edu/undergraduate-students/the-cost-of-attendance/coa/"
+          ]
         }
       },
       "transfer_admissions_urls": [
@@ -637,15 +680,30 @@
         "https://www.bc.edu/content/bc-web/admission/apply/transfer.html"
       ],
       "tuition_fees": {
-        "ay_label": "2026-2027 Boston College undergraduate full-time tuition",
+        "ay_label": "2026-2027 Boston College continuing on-campus undergraduate tuition and mandatory fees",
         "billing_model": "full_time_flat_band",
         "annual": {
           "tuition_usd": 75070.0,
-          "mandatory_fees_usd": null,
-          "full_time_semester_usd": 37535.0,
-          "tuition_plus_mandatory_fees_usd": null
+          "mandatory_fees_usd": 1354.0,
+          "tuition_semester_usd": 37535.0,
+          "full_time_semester_usd": 38212.0,
+          "tuition_plus_mandatory_fees_usd": 76424.0
         },
-        "notes": "Tuition set at $37,535/semester ($75,070/year). Total mandatory fees not separately confirmed in fetched summary; tuition_plus_mandatory_fees_usd left null.",
+        "extra_course_per_credit_usd": 2502.0,
+        "recurring_mandatory_annual_fees": {
+          "student_activity_fee_usd": 708.0,
+          "on_campus_only_wellness_fee_usd": 646.0
+        },
+        "one_time_entering_fees": {
+          "first_year_orientation_fee_usd": 670.0,
+          "initial_id_card_fee_usd": 50.0
+        },
+        "annual_scenarios": {
+          "continuing_on_campus": 76424.0,
+          "off_campus_or_commuter": 75778.0,
+          "incoming_on_campus_including_entering_fees": 77144.0
+        },
+        "notes": "Continuing on-campus tuition and recurring fees total $76,424 annually; off-campus/commuter $75,778. Incoming on-campus first-year total is $77,144 including $670 orientation and $50 initial ID (one-time). The $2,502 per-credit tuition rate applies to extra courses only. The full-time semester figure averages annual fees; actual fees are charged in the first semester.",
         "provenance": {
           "source_institution": "Boston College",
           "source_url": "https://www.bc.edu/bc-web/offices/student-services/billing-student-accounts/tuition-fees.html",
@@ -653,12 +711,17 @@
           "retrieval_date": "2026-12-28",
           "catalog_year": "2026-2027",
           "effective_date": null,
-          "record_version": "1.4.0",
-          "verification_status": "partial",
+          "record_version": "1.5.0",
+          "verification_status": "verified",
           "known_limitations": [
-            "Mandatory fees total not itemized separately in fetched excerpt; tuition_plus_mandatory_fees_usd left null."
+            "Default annual projection uses continuing on-campus fees; commuter, entering and extra-course charges are not automatically applied.",
+            "Excludes health insurance (waivable with comparable coverage), housing, food and course-specific charges.",
+            "Official fee schedule is proposed and subject to change."
           ],
-          "collection_method": "official_primary_source_search"
+          "collection_method": "official_primary_source_search",
+          "supplemental_source_urls": [
+            "https://www.bc.edu/bc-web/offices/student-services/financial-aid/undergraduate/how-aid-works.html"
+          ]
         }
       },
       "transfer_admissions_urls": [
@@ -880,28 +943,57 @@
         "https://www.brandeis.edu/admissions/apply/application-process/transfer/index.html"
       ],
       "tuition_fees": {
-        "ay_label": "2026-2027 Brandeis University undergraduate tuition and mandatory activity fee",
+        "ay_label": "2026-2027 Brandeis University undergraduate tuition and recurring activity fee",
         "billing_model": "full_time_flat_band",
         "annual": {
-          "tuition_usd": 76760.0,
+          "tuition_usd": 73080.0,
           "mandatory_fees_usd": 598.0,
-          "full_time_semester_usd": 38679.0,
-          "tuition_plus_mandatory_fees_usd": 77358.0
+          "tuition_semester_usd": 36540.0,
+          "full_time_semester_usd": 36839.0,
+          "tuition_plus_mandatory_fees_usd": 73678.0
         },
-        "notes": "Full-time band covers 12-23 credits/semester ($76,760/yr) + $598 mandatory Student Activity Fee. Note Net Cost Calculator separately displays $1,073 total fees; institutional verification advised.",
+        "recurring_mandatory_annual_fees": {
+          "student_activity_fee_usd": 598.0
+        },
+        "one_time_entering_fees": {
+          "domestic_new_student_fee_usd": 450.0,
+          "international_new_student_fee_usd": 635.0
+        },
+        "annual_scenarios": {
+          "continuing_domestic": 73678.0,
+          "incoming_domestic_including_entering_fee": 74128.0
+        },
+        "tentative_next_academic_year": {
+          "ay_label": "2027-2028 (tentative, pending trustee approval)",
+          "tuition_usd": 76760.0,
+          "recurring_student_activity_fee_usd": 598.0,
+          "one_time_entering_fees": {
+            "domestic_new_student_fee_usd": 475.0,
+            "international_new_student_fee_usd": 685.0
+          },
+          "combined_domestic_entering_student_fees_usd": 1073.0,
+          "source_url": "https://www.brandeis.edu/student-financial-services/tuition-calculator/index.html"
+        },
+        "notes": "AY 2026-2027 domestic continuing annual tuition plus recurring Student Activity Fee is $73,678 (tuition $73,080). Domestic new students pay one-time $450; international new students $635. The tentative AY 2027-2028 calculator instead lists $76,760 tuition, recurring $598 and one-time $475 domestic/$685 international fee; $1,073 ($598 + $475) is a tentative combined entering domestic fee figure, not a recurring annual charge. The tentative year is stored separately, not used in the 2026-2027 model.",
         "provenance": {
           "source_institution": "Brandeis University",
-          "source_url": "https://www.brandeis.edu/student-financial-services/tuition-calculator/index.html",
+          "source_url": "https://www.brandeis.edu/registrar/bulletin/2026-2027/financial-information/tuition-fees-expenses.html",
           "publication_date": null,
           "retrieval_date": "2026-12-28",
           "catalog_year": "2026-2027",
           "effective_date": null,
-          "record_version": "1.4.0",
+          "record_version": "1.5.0",
           "verification_status": "verified",
           "known_limitations": [
-            "Net Cost Calculator lists $1,073 fees vs. $598 Student Activity Fee on tuition calculator page."
+            "Domestic continuing full-time scenario excludes one-time entering fees, senior fees, health insurance, international charges, housing and food.",
+            "Tuition and fees may change annually."
           ],
-          "collection_method": "official_primary_source_search"
+          "collection_method": "official_primary_source_search",
+          "supplemental_source_urls": [
+            "https://www.brandeis.edu/student-financial-services/tuition-calculator/index.html",
+            "https://www.brandeis.edu/registrar/bulletin/provisional/financial-information/tuition-fees-expenses.html",
+            "https://www.brandeis.edu/institutional-research/docs/cds-2025-26.pdf"
+          ]
         }
       },
       "transfer_admissions_urls": [

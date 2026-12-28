@@ -2,7 +2,7 @@ export const UNKNOWN_TUITION_LABEL = 'Unknown / Verify'
 
 export function formatUsdOrUnknown(value: number | null | undefined): string {
   if (value == null || Number.isNaN(value)) return UNKNOWN_TUITION_LABEL
-  return `$${value.toLocaleString(undefined, { maximumFractionDigits: 0 })}`
+  return `$${value.toLocaleString(undefined, { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 })}`
 }
 
 /** User-entered planning assumptions (terms, credits, years). */

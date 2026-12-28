@@ -4,7 +4,7 @@ import type { EquivalencyRecord } from '../types/data'
 import { filterEquivalencies } from '../engine/equivalencies'
 
 export function courseIdsForPathwaySpec(spec: PathwayRequirementsFile['pathways'][string]): string[] {
-  const ids = new Set<string>()
+  const ids = new Set<string>(spec.catalog_candidate_course_ids ?? [])
   for (const g of spec.requirement_groups ?? []) {
     for (const cid of g.one_of ?? g.all_of ?? []) ids.add(cid)
   }

@@ -160,7 +160,7 @@ export function EconomicSimulator() {
                     onChange={(e) => setUniId(e.target.value)}
                   >
                     {data.institutions
-                      .filter((i) => i.type === 'public_university')
+                      .filter((i) => i.type !== 'community_college')
                       .map((i) => (
                         <option key={i.id} value={i.id}>
                           {i.name}
@@ -215,7 +215,10 @@ export function EconomicSimulator() {
                           </dd>
                           <dd className="text-xs text-zinc-500">{projection.uniTuitionLabel}</dd>
                           <dd className="text-xs text-zinc-500">
-                            {projection.uniCredits} credits × rate → {formatUsd(projection.uniCostUsd)}
+                            {projection.uniCredits} credits × rate
+                            {projection.uniPartTimeFixedFeesPerSemesterUsd != null
+                              ? ` + ${projection.universitySemesters} enrolled terms × ${formatUsd(projection.uniPartTimeFixedFeesPerSemesterUsd)} fixed fee`
+                              : ''} → {formatUsd(projection.uniCostUsd)}
                           </dd>
                         </>
                       ) : projection.uniPricingMethod === 'annual' && projection.uniAnnualTuition ? (
@@ -229,8 +232,11 @@ export function EconomicSimulator() {
                           </dd>
                         </>
                       ) : (
-                        <dd className="mt-1 text-zinc-600">No verified per-credit or annual row for this institution.</dd>
+                        <dd className="mt-1 text-zinc-600">No verified billing row matches the credit assumptions.</dd>
                       )}
+                      {typeof uni?.tuition_fees?.notes === 'string' ? (
+                        <dd className="mt-2 text-xs text-zinc-500">{uni.tuition_fees.notes}</dd>
+                      ) : null}
                     </div>
                     <div className="flex justify-between border-t border-zinc-200 pt-2 font-semibold dark:border-zinc-700">
                       <dt>{projection.costEstimateComplete ? 'Projected enrollment total' : 'Total (incomplete — missing verified component)'}</dt>

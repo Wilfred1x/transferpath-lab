@@ -16,6 +16,9 @@ from engine.requirement_groups import (
 )
 
 PATHWAY_EQ_ALIAS: dict[str, str] = {
+    "a2b-bhcc-cs-transfer-umass-amherst": "pathway-cs-transfer-umass",
+    "a2b-bhcc-cs-concentration-umass-amherst": "pathway-cs-concentration-umass",
+    "a2b-bhcc-cit-cs-transfer-umb": "pathway-cit-cs-transfer-umb",
     "map-bhcc-economics-liberal-arts-umass-amherst": "pathway-econ-umass",
     "map-bhcc-economics-liberal-arts-umb": "pathway-econ-umb",
     "map-bhcc-economics-liberal-arts-umass-lowell": "pathway-econ-uml",
@@ -121,6 +124,17 @@ def run_degree_audit(
                     "destination_credits_awarded": rec.get("destination_credits_awarded"),
                 }
             )
+        if spec and spec.get("institutional_review_required"):
+            existing = {row["source_course_id"] for row in transfer_rows}
+            for cid in spec.get("catalog_candidate_course_ids", []):
+                if cid not in existing:
+                    transfer_rows.append({
+                        "source_course_id": cid,
+                        "completed": cid in passing,
+                        "classification": "institutional_review_required",
+                        "destination_course_code": None,
+                        "destination_credits_awarded": None,
+                    })
     elif pathway_document_id and suppress_equiv:
         transfer_rows = []
 

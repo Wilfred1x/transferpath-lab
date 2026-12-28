@@ -131,7 +131,9 @@ def validate_institutions(data: dict[str, Any], report: ValidationReport) -> Non
         has_rate = has_rate or annual.get("tuition_plus_mandatory_fees_usd") is not None
         if has_rate:
             tuition_known += 1
-        prov = inst.get("provenance") or {}
+        if tuition:
+            validate_provenance(tuition, f"institution:{iid}:tuition_fees", report)
+        prov = tuition.get("provenance") or {}
         if prov.get("verification_status") == "verified" and has_rate:
             tuition_verified += 1
     report.stats["institution_count"] = len(institutions)
