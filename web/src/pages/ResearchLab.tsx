@@ -8,6 +8,8 @@ import { dataUrl } from '../lib/paths'
 import {
   isTermSentinel,
   rowsForComparativeChart,
+  chartExclusionReason,
+  toComparativeChartPoint,
   formatBaselineResults,
   formatOptimizerResults,
   scenarioStatusBadge,
@@ -42,15 +44,12 @@ export function ResearchLab() {
 
   const sentinels = useMemo(() => rows.filter((r) => isTermSentinel(r)), [rows])
   const comparable = useMemo(() => rowsForComparativeChart(rows), [rows])
-  const infeasible = useMemo(() => rows.filter((r) => r.scenario_status === 'infeasible'), [rows])
-  const chartData = useMemo(
-    () =>
-      comparable.map((r) => ({
-        ...r,
-        label: r.scenario_id.replace(/^syn-/, ''),
-      })),
-    [comparable],
+  const excludedFromChart = useMemo(
+    () => rows.filter((r) => chartExclusionReason(r) !== ''),
+    [rows],
   )
+  const infeasible = useMemo(() => rows.filter((r) => r.scenario_status === 'infeasible'), [rows])
+  const chartData = useMemo(() => comparable.map(toComparativeChartPoint), [comparable])
   const filteredTable = useMemo(() => {
     const q = search.trim().toLowerCase()
     if (!q) return rows
@@ -122,6 +121,26 @@ export function ResearchLab() {
               <p className="text-sm">
                 {infeasible.map((r) => r.scenario_id).join(', ')} — not included in the term-comparison chart.
               </p>
+            </Card>
+          ) : null}
+          {excludedFromChart.length ? (
+            <Card title="Excluded from term-comparison chart" className="mt-4 border-zinc-300 dark:border-zinc-600">
+              <p className="mb-2 text-xs tpl-muted">
+                Scenarios below appear in the benchmark table with &ldquo;unavailable&rdquo; or infeasible labels, but are
+                not plotted as bars (never coerced to 0). The chart includes only rows where baseline and optimizer term
+                counts are both feasible ({comparable.length} of {rows.length} scenarios).
+              </p>
+              <ul className="list-disc space-y-1 pl-5 text-sm">
+                {excludedFromChart.map((r) => (
+                  <li key={r.scenario_id}>
+                    <span className="font-mono text-xs">{r.scenario_id}</span>
+                    <span className="tpl-muted"> — {chartExclusionReason(r)}</span>
+                    <span className="ml-1 text-xs text-zinc-500 dark:text-zinc-400">
+                      (table: {formatBaselineResults(r)} / {formatOptimizerResults(r)})
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </Card>
           ) : null}
           <div className="mt-4 h-96">

@@ -2,7 +2,12 @@ import { defineConfig, devices } from '@playwright/test'
 
 export default defineConfig({
   testDir: './e2e',
-  testIgnore: process.env.SCREENSHOT_SET ? [] : ['**/capture-screenshots.spec.ts'],
+  testIgnore:
+    process.env.SCREENSHOT_SET || process.env.V122_SCREENSHOTS
+      ? process.env.SCREENSHOT_SET
+        ? []
+        : ['**/capture-screenshots.spec.ts']
+      : ['**/capture-screenshots.spec.ts', '**/v122-verify.spec.ts'],
   timeout: 60_000,
   retries: 0,
   use: {

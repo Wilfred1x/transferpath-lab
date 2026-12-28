@@ -42,7 +42,8 @@ export default function App() {
         <HashRouter>
           <Routes>
             <Route element={<Layout />}>
-              <Route index element={<Home />} />
+              <Route index element={<Dashboard />} />
+              <Route path="home" element={<Home />} />
               <Route path="getting-started" element={<GettingStarted />} />
               <Route path="dashboard" element={<Dashboard />} />
               <Route path="profile" element={<AcademicProfilePage />} />

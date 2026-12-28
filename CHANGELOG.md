@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.2] - 2026-12-28
+
+### Maintenance
+
+- Research Lab term-comparison chart includes only scenarios where baseline and optimizer term counts are both feasible; partial or unavailable rows are listed in an exclusion callout (never plotted as 0).
+- Re-synced `research/results/benchmark_results.json` with `web/public/data/research/benchmark_results.json`.
+- Root hash route (`/#/`) defaults to Overview; dataset landing page moved to `/#/home`.
+
 ## [1.2.1] - 2026-12-28
 
 ### Visual polish (no feature or dataset changes)
