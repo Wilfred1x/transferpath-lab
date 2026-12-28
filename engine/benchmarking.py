@@ -83,7 +83,7 @@ def _classify_run_status(
         if sc.get("expected_feasible") is False:
             return "infeasible"
     opt = advanced.get("optimality_label") or advanced.get("method") or ""
-    if opt == "optimal":
+    if advanced.get("optimal") is True or opt == "optimal":
         return "valid_optimal"
     return "valid_heuristic"
 
@@ -118,6 +118,8 @@ def run_benchmarks(
             remaining,
             max_terms=sc.get("max_terms", 10),
             max_credits_per_term=sc.get("max_credits_per_term", 15),
+            completed_course_ids=completed_ids,
+            completed_grades=completed_grades,
         )
         advanced_ms = (time.perf_counter() - t1) * 1000
 

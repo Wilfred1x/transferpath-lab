@@ -2,7 +2,7 @@
   "valid": true,
   "schema_valid": true,
   "error_count": 0,
-  "warning_count": 2,
+  "warning_count": 1,
   "schema": {
     "valid": true,
     "error_count": 0,
@@ -11,30 +11,28 @@
     "warnings": []
   },
   "completeness": {
-    "warning_count": 2,
+    "warning_count": 1,
     "warnings": [
-      "Institution tuition coverage: 2/12 institutions have verified per-credit or annual tuition (16.67%).",
-      "Structured pathway requirements cover 9/12 pathway documents (75.0%)."
+      "Institution tuition coverage: 11/12 institutions have verified per-credit or annual tuition (91.67%)."
     ],
     "metrics": {
-      "institution_tuition_verified_count": 2,
-      "institution_tuition_known_count": 2,
+      "institution_tuition_verified_count": 11,
+      "institution_tuition_known_count": 11,
       "institution_count": 12,
-      "institution_tuition_verified_percent": 16.67,
+      "institution_tuition_verified_percent": 91.67,
       "prerequisite_status_counts": {
         "verified": 298,
         "verified_none": 35,
         "unverified_missing": 0
       },
       "prerequisite_verified_coverage_percent": 100.0,
-      "structured_pathway_spec_count": 9,
-      "structured_pathway_coverage_percent": 75.0
+      "structured_pathway_spec_count": 12,
+      "structured_pathway_coverage_percent": 100.0
     }
   },
   "errors": [],
   "warnings": [
-    "Institution tuition coverage: 2/12 institutions have verified per-credit or annual tuition (16.67%).",
-    "Structured pathway requirements cover 9/12 pathway documents (75.0%)."
+    "Institution tuition coverage: 11/12 institutions have verified per-credit or annual tuition (91.67%)."
   ],
   "stats": {
     "pathway_count": 12,
@@ -44,7 +42,7 @@
     "prerequisite_status_verified_none": 35,
     "prerequisite_status_unverified_missing": 0,
     "equivalency_count": 41,
-    "pathway_requirement_spec_count": 9,
+    "pathway_requirement_spec_count": 12,
     "prerequisite_cycle_check": "completed",
     "source_count": 32
   }

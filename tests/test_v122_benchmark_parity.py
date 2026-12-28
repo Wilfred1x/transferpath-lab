@@ -20,5 +20,5 @@ def test_chart_excludes_partial_feasibility_scenarios() -> None:
     rows = {r["scenario_id"]: r for r in data["rows"]}
     u = rows["syn-university-comparison"]
     assert u["baseline_feasible"] is True
-    assert u["advanced_feasible"] is False
+    assert u["advanced_feasible"] is True
     assert u["baseline_terms"] >= 1

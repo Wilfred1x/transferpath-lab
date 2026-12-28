@@ -48,6 +48,31 @@
       "masstransfer_ids": {
         "a2b_maps_from_inst_id": 5,
         "equivalencies_from_inst_id": 3
+      },
+      "transfer_policy": {
+        "min_gpa": 2.0,
+        "min_gpa_note": "Minimum cumulative GPA (excluding developmental courses) required for Associate degree graduation.",
+        "max_transfer_credits": null,
+        "residency_credits": 15,
+        "residency_note": "Minimum 15 credits (25% of program credits) earned at BHCC.",
+        "application_deadlines": {
+          "fall": null,
+          "spring": null
+        },
+        "min_transfer_grade": null,
+        "masstransfer_participant": true,
+        "provenance": {
+          "source_institution": "Bunker Hill Community College",
+          "source_url": "https://www.bhcc.edu/studentcentral/academicrecords/graduationinformation/",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "official_primary_source_search"
+        }
       }
     },
     {
@@ -60,22 +85,28 @@
         "https://www.umb.edu/admissions/transfer-students/"
       ],
       "tuition_fees": {
-        "ay_label": "2026-2027 first-year full-time undergraduate (page table)",
+        "ay_label": "2026-2027 in-state full-time undergraduate tuition and mandatory fees",
+        "billing_model": "full_time_flat_band",
         "annual": {
-          "tuition_usd": null,
-          "tuition_plus_mandatory_fees_usd": null
+          "tuition_usd": 16366.0,
+          "mandatory_fees_usd": 780.0,
+          "tuition_plus_mandatory_fees_usd": 17146.0,
+          "full_time_semester_usd": 8573.0
         },
+        "notes": "Includes $770 mandatory fees (Technology + Student Activities + MBTA) plus $10 Education Abroad Engagement Fee; excludes one-time new-student fees ($786) and waivable health insurance.",
         "provenance": {
           "source_institution": "University of Massachusetts Boston",
           "source_url": "https://www.umb.edu/bursar/tuition-fees/tuition-mandatory-fees/",
           "publication_date": null,
-          "retrieval_date": "2026-12-27",
-          "catalog_year": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
           "effective_date": null,
-          "record_version": "1.1.3",
+          "record_version": "1.4.0",
           "verification_status": "verified",
-          "known_limitations": [],
-          "collection_method": "automated_http_fetch"
+          "known_limitations": [
+            "Regular-session 2026-2027 per-credit part-time rate not published in the fetched summary table; left null."
+          ],
+          "collection_method": "official_primary_source_search"
         }
       },
       "transfer_admissions_urls": [
@@ -92,6 +123,31 @@
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
+      },
+      "transfer_policy": {
+        "min_gpa": 2.0,
+        "min_gpa_note": "2.0 minimum cumulative GPA for graduation; 2.5 minimum GPA referenced in MassTransfer articulation agreements for guaranteed admission.",
+        "max_transfer_credits": 70,
+        "max_transfer_credits_note": "Max 70 credits from community colleges; max 90 credits from four-year institutions.",
+        "residency_credits": 30,
+        "application_deadlines": {
+          "fall": "June 15",
+          "spring": "December 15 (suggested; rolling space-available)"
+        },
+        "min_transfer_grade": "C-",
+        "masstransfer_participant": true,
+        "provenance": {
+          "source_institution": "University of Massachusetts Boston",
+          "source_url": "https://catalog.umb.edu/content.php?catoid=54&navoid=9270",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "official_primary_source_search"
+        }
       }
     },
     {
@@ -145,6 +201,31 @@
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
+      },
+      "transfer_policy": {
+        "min_gpa": 2.0,
+        "min_gpa_note": "Minimum 2.0 cumulative GPA for general transfer credit evaluation; MassTransfer tuition credit renewal requires 3.0+ first-year GPA.",
+        "max_transfer_credits": 75,
+        "residency_credits": null,
+        "application_deadlines": {
+          "fall_priority": "March 1",
+          "fall_final": "April 15",
+          "spring_priority": "November 5"
+        },
+        "min_transfer_grade": null,
+        "masstransfer_participant": true,
+        "provenance": {
+          "source_institution": "University of Massachusetts Amherst",
+          "source_url": "https://www.umass.edu/admissions/masstransfer",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "official_primary_source_search"
+        }
       }
     },
     {
@@ -157,21 +238,33 @@
         "https://www.uml.edu/admissions/transfers/default.aspx"
       ],
       "tuition_fees": {
-        "verification_status": "partial",
-        "known_limitations": [
-          "Tuition tables require JavaScript rendering on official site."
-        ],
+        "ay_label": "2026-2027 in-state undergraduate tuition and mandatory fees",
+        "billing_model": "per_credit_and_full_time_flat_band",
+        "per_credit": {
+          "tuition_usd": 725.08,
+          "student_activities_fee_usd": 10.42,
+          "technology_fee_usd": 25.0,
+          "total_usd": 760.5,
+          "total_tuition_fees_usd": 760.5
+        },
+        "annual": {
+          "tuition_usd": 17402.0,
+          "mandatory_fees_usd": 850.0,
+          "full_time_semester_usd": 9126.0,
+          "tuition_plus_mandatory_fees_usd": 18252.0
+        },
+        "notes": "12+ credits billed at full-time semester flat rate ($9,126); 1-11 credits billed per credit ($760.50). Excludes college/department-specific fees and waivable health insurance.",
         "provenance": {
           "source_institution": "University of Massachusetts Lowell",
-          "source_url": "https://www.uml.edu/thesolutioncenter/bill/tuition-fees/",
+          "source_url": "https://www.uml.edu/thesolutioncenter/bill/tuition-fees/undergraduate/",
           "publication_date": null,
-          "retrieval_date": "2026-12-27",
-          "catalog_year": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
           "effective_date": null,
-          "record_version": "1.1.3",
-          "verification_status": "partial",
+          "record_version": "1.4.0",
+          "verification_status": "verified",
           "known_limitations": [],
-          "collection_method": "automated_http_fetch"
+          "collection_method": "official_primary_source_search"
         }
       },
       "transfer_admissions_urls": [
@@ -188,6 +281,30 @@
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
+      },
+      "transfer_policy": {
+        "min_gpa": 2.5,
+        "min_gpa_note": "2.5 GPA with 12+ transferable credits, or 2.0 GPA with 24+ transferable credits.",
+        "max_transfer_credits": null,
+        "residency_credits": 30,
+        "application_deadlines": {
+          "fall": "July 25 (priority)",
+          "spring": "December 12 (priority)"
+        },
+        "min_transfer_grade": null,
+        "masstransfer_participant": true,
+        "provenance": {
+          "source_institution": "University of Massachusetts Lowell",
+          "source_url": "https://www.uml.edu/admissions/transfers/",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "official_primary_source_search"
+        }
       }
     },
     {
@@ -200,21 +317,33 @@
         "https://www.umassd.edu/transfer/"
       ],
       "tuition_fees": {
-        "ay_label": "2026-2027 full academic year undergraduate",
-        "annual": {
-          "tuition_usd": 16773.0
+        "ay_label": "2026-2027 MA resident undergraduate tuition and mandatory fees",
+        "billing_model": "per_credit_and_full_time_flat_band",
+        "per_credit": {
+          "tuition_usd": 664.91,
+          "student_activities_fee_usd": 8.96,
+          "technology_fee_usd": 25.0,
+          "total_usd": 698.87,
+          "total_tuition_fees_usd": 698.87
         },
+        "annual": {
+          "tuition_usd": 15958.0,
+          "mandatory_fees_usd": 815.0,
+          "full_time_semester_usd": 8386.5,
+          "tuition_plus_mandatory_fees_usd": 16773.0
+        },
+        "notes": "Mandatory fees = $215 Student Fee + $600 Technology Fee; excludes waivable $9/semester MASSPIRG fee.",
         "provenance": {
           "source_institution": "University of Massachusetts Dartmouth",
-          "source_url": "https://www.umassd.edu/undergraduate/tuition/",
+          "source_url": "https://www.umassd.edu/bursar/tuition-and-fees/",
           "publication_date": null,
-          "retrieval_date": "2026-12-27",
-          "catalog_year": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
           "effective_date": null,
-          "record_version": "1.1.3",
+          "record_version": "1.4.0",
           "verification_status": "verified",
           "known_limitations": [],
-          "collection_method": "automated_http_fetch"
+          "collection_method": "official_primary_source_search"
         }
       },
       "transfer_admissions_urls": [
@@ -231,6 +360,31 @@
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
+      },
+      "transfer_policy": {
+        "min_gpa": 2.0,
+        "min_gpa_note": "2.0 minimum college GPA with 24+ transferable credits.",
+        "max_transfer_credits": null,
+        "residency_credits": 45,
+        "residency_note": "Articulation agreements cite 45 semester credits in residence (30+ at 300/400 level).",
+        "application_deadlines": {
+          "fall": "March 1 (recommended; rolling)",
+          "spring": "December 1 (recommended; rolling)"
+        },
+        "min_transfer_grade": null,
+        "masstransfer_participant": true,
+        "provenance": {
+          "source_institution": "University of Massachusetts Dartmouth",
+          "source_url": "https://www.umassd.edu/transfer/application-process/",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "official_primary_source_search"
+        }
       }
     },
     {
@@ -241,7 +395,31 @@
       "official_urls": [
         "https://www.mit.edu/admissions/"
       ],
-      "tuition_fees": null,
+      "tuition_fees": {
+        "ay_label": "2026-2027 undergraduate tuition and mandatory Student Life Fee",
+        "billing_model": "full_time_flat_band",
+        "annual": {
+          "tuition_usd": 66720.0,
+          "mandatory_fees_usd": 420.0,
+          "full_time_semester_usd": 33360.0,
+          "tuition_plus_mandatory_fees_usd": 67140.0
+        },
+        "notes": "Light-load billing uses MIT units ($1,030/unit, min $6,180), not semester credit hours; per_credit left null to avoid unit mismatch. Published sticker price before need-based aid.",
+        "provenance": {
+          "source_institution": "Massachusetts Institute of Technology",
+          "source_url": "https://sfs.mit.edu/undergraduate-students/the-cost-of-attendance/coa/",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [
+            "Per-credit rate omitted because MIT bills light-load tuition per MIT unit rather than semester credit hour."
+          ],
+          "collection_method": "official_primary_source_search"
+        }
+      },
       "transfer_admissions_urls": [
         "https://www.mit.edu/admissions/"
       ],
@@ -260,7 +438,35 @@
       "course_equivalency_default_classification": "institutional_review_required",
       "known_limitations": [
         "No public MassTransfer course-by-course equivalency tables; individual BHCC course applicability requires institutional review."
-      ]
+      ],
+      "transfer_policy": {
+        "min_gpa": null,
+        "min_gpa_note": "No published minimum GPA cutoff; holistic review.",
+        "max_transfer_credits": null,
+        "residency_credits": null,
+        "eligibility_terms": {
+          "min_full_time_terms": 2,
+          "max_full_time_terms": 5
+        },
+        "application_deadlines": {
+          "fall": "March 1",
+          "spring": null
+        },
+        "min_transfer_grade": null,
+        "masstransfer_participant": false,
+        "provenance": {
+          "source_institution": "Massachusetts Institute of Technology",
+          "source_url": "https://mitadmissions.org/apply/transfer/transfer-eligibility/",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "official_primary_source_search"
+        }
+      }
     },
     {
       "id": "harvard",
@@ -270,7 +476,29 @@
       "official_urls": [
         "https://college.harvard.edu/admissions/apply/transfer-applicants"
       ],
-      "tuition_fees": null,
+      "tuition_fees": {
+        "ay_label": "2026-2027 Harvard College undergraduate tuition and mandatory fees",
+        "billing_model": "full_time_flat_band",
+        "annual": {
+          "tuition_usd": 62226.0,
+          "mandatory_fees_usd": 6216.0,
+          "full_time_semester_usd": 34221.0,
+          "tuition_plus_mandatory_fees_usd": 68442.0
+        },
+        "notes": "Mandatory fees = $4,272 Student Services + $1,944 Health Services; excludes waivable $4,954 health insurance. Published sticker price before need-based aid.",
+        "provenance": {
+          "source_institution": "Harvard University",
+          "source_url": "https://registrar.fas.harvard.edu/tuition-and-fees",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "official_primary_source_search"
+        }
+      },
       "transfer_admissions_urls": [
         "https://college.harvard.edu/admissions/apply/transfer-applicants"
       ],
@@ -289,7 +517,32 @@
       "course_equivalency_default_classification": "institutional_review_required",
       "known_limitations": [
         "No public MassTransfer course-by-course equivalency tables; individual BHCC course applicability requires institutional review."
-      ]
+      ],
+      "transfer_policy": {
+        "min_gpa": null,
+        "min_gpa_note": "No published minimum GPA cutoff; holistic review.",
+        "max_transfer_credits": null,
+        "residency_credits": null,
+        "application_deadlines": {
+          "fall": "March 1",
+          "spring": null
+        },
+        "spring_admission_note": "Harvard College admits transfer students for Fall semester entrance only.",
+        "min_transfer_grade": "C",
+        "masstransfer_participant": false,
+        "provenance": {
+          "source_institution": "Harvard University",
+          "source_url": "https://college.harvard.edu/admissions/apply/transfer-applicants",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "official_primary_source_search"
+        }
+      }
     },
     {
       "id": "bu",
@@ -299,7 +552,36 @@
       "official_urls": [
         "https://www.bu.edu/admissions/apply/transfer/"
       ],
-      "tuition_fees": null,
+      "tuition_fees": {
+        "ay_label": "2026-2027 Boston University undergraduate tuition and mandatory fees",
+        "billing_model": "per_credit_and_full_time_flat_band",
+        "per_credit": {
+          "tuition_usd": 2282.0,
+          "total_usd": 2282.0,
+          "total_tuition_fees_usd": 2282.0
+        },
+        "annual": {
+          "tuition_usd": 73024.0,
+          "mandatory_fees_usd": 1570.0,
+          "full_time_semester_usd": 37297.0,
+          "tuition_plus_mandatory_fees_usd": 74594.0
+        },
+        "notes": "Part-time rate is $2,282/credit tuition only (excludes $75/sem part-time fee). Published sticker price before financial aid.",
+        "provenance": {
+          "source_institution": "Boston University",
+          "source_url": "https://www.bu.edu/studentfinancials/your-bill/tuition-fees/",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [
+            "Per-credit figure excludes $75/semester part-time student fee."
+          ],
+          "collection_method": "official_primary_source_search"
+        }
+      },
       "transfer_admissions_urls": [
         "https://www.bu.edu/admissions/apply/transfer/"
       ],
@@ -318,7 +600,33 @@
       "course_equivalency_default_classification": "institutional_review_required",
       "known_limitations": [
         "No public MassTransfer course-by-course equivalency tables; individual BHCC course applicability requires institutional review."
-      ]
+      ],
+      "transfer_policy": {
+        "min_gpa": null,
+        "min_gpa_note": "No published university-wide minimum GPA cutoff.",
+        "max_transfer_credits": 68,
+        "max_transfer_credits_note": "68 external/transfer units for full-time on-campus schools; 80 at Metropolitan College.",
+        "residency_credits": null,
+        "application_deadlines": {
+          "fall": "March 15",
+          "spring": "November 1"
+        },
+        "deadline_note": "March 15 / November 1 verified from BU Sargent College transfer admissions page.",
+        "min_transfer_grade": null,
+        "masstransfer_participant": false,
+        "provenance": {
+          "source_institution": "Boston University",
+          "source_url": "https://www.bu.edu/academics/policies/transfer-of-undergraduate-credits/",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "official_primary_source_search"
+        }
+      }
     },
     {
       "id": "bc",
@@ -328,7 +636,31 @@
       "official_urls": [
         "https://www.bc.edu/content/bc-web/admission/apply/transfer.html"
       ],
-      "tuition_fees": null,
+      "tuition_fees": {
+        "ay_label": "2026-2027 Boston College undergraduate full-time tuition",
+        "billing_model": "full_time_flat_band",
+        "annual": {
+          "tuition_usd": 75070.0,
+          "mandatory_fees_usd": null,
+          "full_time_semester_usd": 37535.0,
+          "tuition_plus_mandatory_fees_usd": null
+        },
+        "notes": "Tuition set at $37,535/semester ($75,070/year). Total mandatory fees not separately confirmed in fetched summary; tuition_plus_mandatory_fees_usd left null.",
+        "provenance": {
+          "source_institution": "Boston College",
+          "source_url": "https://www.bc.edu/bc-web/offices/student-services/billing-student-accounts/tuition-fees.html",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "partial",
+          "known_limitations": [
+            "Mandatory fees total not itemized separately in fetched excerpt; tuition_plus_mandatory_fees_usd left null."
+          ],
+          "collection_method": "official_primary_source_search"
+        }
+      },
       "transfer_admissions_urls": [
         "https://www.bc.edu/content/bc-web/admission/apply/transfer.html"
       ],
@@ -347,7 +679,32 @@
       "course_equivalency_default_classification": "institutional_review_required",
       "known_limitations": [
         "No public MassTransfer course-by-course equivalency tables; individual BHCC course applicability requires institutional review."
-      ]
+      ],
+      "transfer_policy": {
+        "min_gpa": null,
+        "min_gpa_note": "No published minimum GPA cutoff.",
+        "max_transfer_credits": 60,
+        "residency_credits": null,
+        "residency_terms": 4,
+        "application_deadlines": {
+          "fall": "March 15",
+          "spring": "November 1"
+        },
+        "min_transfer_grade": "C-",
+        "masstransfer_participant": false,
+        "provenance": {
+          "source_institution": "Boston College",
+          "source_url": "https://www.bc.edu/bc-web/admission/apply/transfer.html",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "official_primary_source_search"
+        }
+      }
     },
     {
       "id": "northeastern",
@@ -357,7 +714,36 @@
       "official_urls": [
         "https://admissions.northeastern.edu/application-information/transfer-applicants/"
       ],
-      "tuition_fees": null,
+      "tuition_fees": {
+        "ay_label": "2026-2027 Northeastern University undergraduate tuition and mandatory fees",
+        "billing_model": "per_credit_and_full_time_flat_band",
+        "per_credit": {
+          "tuition_usd": 2221.0,
+          "total_usd": 2221.0,
+          "total_tuition_fees_usd": 2221.0
+        },
+        "annual": {
+          "tuition_usd": 71050.0,
+          "mandatory_fees_usd": 1650.0,
+          "full_time_semester_usd": 36350.0,
+          "tuition_plus_mandatory_fees_usd": 72700.0
+        },
+        "notes": "Full-time semester tuition is $35,525 ($71,050/year) plus $1,650 annual fees ($825/term). Part-time rate is $2,221/credit tuition only. Published sticker price before aid.",
+        "provenance": {
+          "source_institution": "Northeastern University",
+          "source_url": "https://studentfinance.northeastern.edu/billing-payments/tuition-and-fees/",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [
+            "Per-credit rate reflects tuition only (excludes mandatory fees)."
+          ],
+          "collection_method": "official_primary_source_search"
+        }
+      },
       "transfer_admissions_urls": [
         "https://admissions.northeastern.edu/application-information/transfer-applicants/"
       ],
@@ -376,7 +762,31 @@
       "course_equivalency_default_classification": "institutional_review_required",
       "known_limitations": [
         "No public MassTransfer course-by-course equivalency tables; individual BHCC course applicability requires institutional review."
-      ]
+      ],
+      "transfer_policy": {
+        "min_gpa": null,
+        "min_gpa_note": "No published university-wide minimum GPA cutoff.",
+        "max_transfer_credits": null,
+        "residency_credits": null,
+        "application_deadlines": {
+          "fall": "April 1",
+          "spring": "October 15"
+        },
+        "min_transfer_grade": null,
+        "masstransfer_participant": false,
+        "provenance": {
+          "source_institution": "Northeastern University",
+          "source_url": "https://admissions.northeastern.edu/academics/specialized-entry-programs/admissions-deadlines-decisions/",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "official_primary_source_search"
+        }
+      }
     },
     {
       "id": "tufts",
@@ -386,7 +796,36 @@
       "official_urls": [
         "https://admissions.tufts.edu/apply/applying-as-a-transfer-candida/"
       ],
-      "tuition_fees": null,
+      "tuition_fees": {
+        "ay_label": "2026-2027 Tufts University AS&E undergraduate tuition and mandatory fees",
+        "billing_model": "per_credit_and_full_time_flat_band",
+        "per_credit": {
+          "tuition_usd": 3119.0,
+          "total_usd": 3119.0,
+          "total_tuition_fees_usd": 3119.0
+        },
+        "annual": {
+          "tuition_usd": 74862.0,
+          "mandatory_fees_usd": 1696.0,
+          "full_time_semester_usd": 38279.0,
+          "tuition_plus_mandatory_fees_usd": 76558.0
+        },
+        "notes": "Mandatory fees = $1,288 Health & Wellness + $408 Activity; excludes waivable $4,976 health insurance. Part-time rate is $3,119/credit tuition only.",
+        "provenance": {
+          "source_institution": "Tufts University",
+          "source_url": "https://students.tufts.edu/financial-services/billing/estimate-your-bill",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [
+            "Per-credit rate reflects tuition only (excludes annual mandatory fees)."
+          ],
+          "collection_method": "official_primary_source_search"
+        }
+      },
       "transfer_admissions_urls": [
         "https://admissions.tufts.edu/apply/applying-as-a-transfer-candida/"
       ],
@@ -405,7 +844,32 @@
       "course_equivalency_default_classification": "institutional_review_required",
       "known_limitations": [
         "No public MassTransfer course-by-course equivalency tables; individual BHCC course applicability requires institutional review."
-      ]
+      ],
+      "transfer_policy": {
+        "min_gpa": null,
+        "min_gpa_note": "Explicitly no minimum GPA cutoff; most successful transfer applicants have GPA above 3.0.",
+        "max_transfer_credits": null,
+        "residency_credits": 60,
+        "residency_terms": 4,
+        "application_deadlines": {
+          "fall": "March 15",
+          "spring": null
+        },
+        "min_transfer_grade": null,
+        "masstransfer_participant": false,
+        "provenance": {
+          "source_institution": "Tufts University",
+          "source_url": "https://admissions.tufts.edu/apply/applying-as-a-transfer-candida/faqs/",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "official_primary_source_search"
+        }
+      }
     },
     {
       "id": "brandeis",
@@ -415,7 +879,31 @@
       "official_urls": [
         "https://www.brandeis.edu/admissions/apply/application-process/transfer/index.html"
       ],
-      "tuition_fees": null,
+      "tuition_fees": {
+        "ay_label": "2026-2027 Brandeis University undergraduate tuition and mandatory activity fee",
+        "billing_model": "full_time_flat_band",
+        "annual": {
+          "tuition_usd": 76760.0,
+          "mandatory_fees_usd": 598.0,
+          "full_time_semester_usd": 38679.0,
+          "tuition_plus_mandatory_fees_usd": 77358.0
+        },
+        "notes": "Full-time band covers 12-23 credits/semester ($76,760/yr) + $598 mandatory Student Activity Fee. Note Net Cost Calculator separately displays $1,073 total fees; institutional verification advised.",
+        "provenance": {
+          "source_institution": "Brandeis University",
+          "source_url": "https://www.brandeis.edu/student-financial-services/tuition-calculator/index.html",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [
+            "Net Cost Calculator lists $1,073 fees vs. $598 Student Activity Fee on tuition calculator page."
+          ],
+          "collection_method": "official_primary_source_search"
+        }
+      },
       "transfer_admissions_urls": [
         "https://www.brandeis.edu/admissions/apply/application-process/transfer/index.html"
       ],
@@ -434,7 +922,33 @@
       "course_equivalency_default_classification": "institutional_review_required",
       "known_limitations": [
         "No public MassTransfer course-by-course equivalency tables; individual BHCC course applicability requires institutional review."
-      ]
+      ],
+      "transfer_policy": {
+        "min_gpa": null,
+        "min_gpa_note": "No published minimum GPA cutoff.",
+        "max_transfer_credits": 64,
+        "max_transfer_credits_note": "Up to 64 credits (16 four-credit courses); minimum 4 semesters in residence.",
+        "residency_credits": null,
+        "residency_terms": 4,
+        "application_deadlines": {
+          "fall": "March 15",
+          "spring": null
+        },
+        "min_transfer_grade": null,
+        "masstransfer_participant": false,
+        "provenance": {
+          "source_institution": "Brandeis University",
+          "source_url": "https://www.brandeis.edu/registrar/transfer/transfer.html",
+          "publication_date": null,
+          "retrieval_date": "2026-12-28",
+          "catalog_year": "2026-2027",
+          "effective_date": null,
+          "record_version": "1.4.0",
+          "verification_status": "verified",
+          "known_limitations": [],
+          "collection_method": "official_primary_source_search"
+        }
+      }
     }
   ],
   "fetch_log": [

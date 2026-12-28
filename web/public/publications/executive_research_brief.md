@@ -13,6 +13,6 @@
 
 TransferPath Lab is an unofficial, client-side decision-support framework for Massachusetts community college transfer planning. It combines provenance-tagged institutional data, prerequisite graphs, unofficial degree audits, economic projections from published tuition, and reproducible algorithm benchmarks on synthetic scenarios.
 
-Latest benchmark bundle reports **13** synthetic archetypes (actual scheduled credits priced at BHCC's published $289/cr rate; scenario pools vary from 5 to 15 courses). Aggregate feasibility (baseline scheduler): 0.7692; advanced scheduler: 0.4615. Pairwise comparable scenarios (both baseline and optimizer feasible): **6 of 13**.
+Latest benchmark bundle reports **13** synthetic archetypes (actual scheduled credits priced at BHCC's published $289/cr rate; scenario pools vary from 5 to 15 courses). Aggregate feasibility (baseline scheduler): 0.7692; advanced scheduler: 0.7692. Pairwise comparable scenarios (both baseline and optimizer feasible): **10 of 13**.
 
 BHCC catalog coverage: **333** courses (298 verified prereqs, 35 verified none, 0 unverified/missing, 2 developmental).

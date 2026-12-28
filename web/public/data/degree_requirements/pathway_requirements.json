@@ -1,5 +1,5 @@
 {
-  "record_version": "1.1.3",
+  "record_version": "1.4.0",
   "pathways": {
     "pathway-biology-umb": {
       "pathway_document_id": "map-bhcc-biology-liberal-arts-umb",
@@ -473,6 +473,287 @@
         "verification_status": "verified",
         "known_limitations": [],
         "collection_method": "automated_http_fetch"
+      }
+    },
+    "pathway-cs-transfer-umass": {
+      "pathway_document_id": "a2b-bhcc-cs-transfer-umass-amherst",
+      "equivalency_pathway_id": "pathway-cs-transfer-umass",
+      "audit_scope": "partial_transfer_pathway",
+      "minimum_gpa": null,
+      "minimum_credits_associate": 60,
+      "degree_type_verified": "BS",
+      "requirement_groups": [
+        {
+          "id": "all-of-bhcc-ENG111",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ENG111"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-ENG112",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ENG112"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT281",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT281"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT282",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT282"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-PHY251",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:PHY251"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-PHY252",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:PHY252"
+          ]
+        },
+        {
+          "id": "one-of-pathway-cs-transfer-umass-math-elective",
+          "kind": "RECOMMENDED",
+          "one_of": [
+            "bhcc:MAT291",
+            "bhcc:MAT283",
+            "bhcc:MAT285",
+            "bhcc:HON200"
+          ],
+          "label": "Verified catalog math/honors elective (institutional review required for MassTransfer CS credit)",
+          "choose_n": 1
+        }
+      ],
+      "pending_catalog_courses": [
+        "CSC-120 (Intro to Comp Sci & Object Oriented Prog, 4 cr)",
+        "CSC-237 (C++ Programming, 4 cr)",
+        "CSC-239 (JAVA Programming, 4 cr)",
+        "CSC-242 (Data Structures, 3 cr)",
+        "CSC-285 (Advanced Java Programming, 3 cr)",
+        "CSC-236 (SQL Programming)",
+        "CSC-244 (Android Development With Kotlin)",
+        "CSC-284 (Advanced C++/OOP)",
+        "CSC-287 (Survey New Popular OOPL for Programmers)",
+        "CSC-299 (Computer Science Internship)",
+        "INT-299CSC (Learn & Earn Computer Science Intern)"
+      ],
+      "institutional_review_required": true,
+      "advising_note": "BHCC catalog recommends MAT-291 (Linear Algebra) as an elective for UMass Amherst transfer students.",
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://catalog.bhcc.edu/preview_program.php?catoid=15&poid=1706",
+        "publication_date": null,
+        "retrieval_date": "2026-12-28",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.4.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "CSC-* and INT-299CSC courses from the 2026-2027 BHCC catalog are not yet ingested in bhcc.json and are tracked in pending_catalog_courses.",
+          "Destination-specific MassTransfer A2B course-by-course equivalencies require institutional review."
+        ],
+        "collection_method": "official_primary_source_search"
+      }
+    },
+    "pathway-cs-concentration-umass": {
+      "pathway_document_id": "a2b-bhcc-cs-concentration-umass-amherst",
+      "equivalency_pathway_id": "pathway-cs-concentration-umass",
+      "audit_scope": "partial_transfer_pathway",
+      "minimum_gpa": null,
+      "minimum_credits_associate": 60,
+      "degree_type_verified": "BS",
+      "requirement_groups": [
+        {
+          "id": "all-of-bhcc-ENG111",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ENG111"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-ENG112",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ENG112"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT281",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT281"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT282",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT282"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-PHY251",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:PHY251"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-PHY252",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:PHY252"
+          ]
+        },
+        {
+          "id": "one-of-pathway-cs-concentration-umass-math-elective",
+          "kind": "RECOMMENDED",
+          "one_of": [
+            "bhcc:MAT283",
+            "bhcc:MAT285",
+            "bhcc:HON200"
+          ],
+          "label": "Verified catalog math/honors elective (institutional review required for MassTransfer CS credit)",
+          "choose_n": 1
+        }
+      ],
+      "pending_catalog_courses": [
+        "CSC-120 (Intro to Comp Sci & Object Oriented Prog, 4 cr)",
+        "CSC-237 (C++ Programming, 4 cr)",
+        "CSC-239 (JAVA Programming, 4 cr)",
+        "CSC-242 (Data Structures, 3 cr)",
+        "CSC-285 (Advanced Java Programming, 3 cr)",
+        "CSC-236 (SQL Programming)",
+        "CSC-244 (Android Development With Kotlin)",
+        "CSC-284 (Advanced C++/OOP)",
+        "CSC-287 (Survey New Popular OOPL for Programmers)",
+        "CSC-299 (Computer Science Internship)",
+        "INT-299CSC (Learn & Earn Computer Science Intern)"
+      ],
+      "institutional_review_required": true,
+      "advising_note": "BHCC A.A. Computer Science Concentration: MAT-197 may be waived by Accuplacer placement; students transferring to UMass Amherst are advised to confirm MAT-291 and discrete math.",
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://catalog.bhcc.edu/preview_program.php?catoid=15&poid=1707&returnto=812",
+        "publication_date": null,
+        "retrieval_date": "2026-12-28",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.4.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "CSC-* and INT-299CSC courses from the 2026-2027 BHCC catalog are not yet ingested in bhcc.json and are tracked in pending_catalog_courses.",
+          "Destination-specific MassTransfer A2B course-by-course equivalencies require institutional review."
+        ],
+        "collection_method": "official_primary_source_search"
+      }
+    },
+    "pathway-cit-cs-transfer-umb": {
+      "pathway_document_id": "a2b-bhcc-cit-cs-transfer-umb",
+      "equivalency_pathway_id": "pathway-cit-cs-transfer-umb",
+      "audit_scope": "partial_transfer_pathway",
+      "minimum_gpa": null,
+      "minimum_credits_associate": 60,
+      "degree_type_verified": "BS",
+      "requirement_groups": [
+        {
+          "id": "all-of-bhcc-ENG111",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ENG111"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-ENG112",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:ENG112"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT281",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT281"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-MAT282",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:MAT282"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-PHY251",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:PHY251"
+          ]
+        },
+        {
+          "id": "all-of-bhcc-PHY252",
+          "kind": "MANDATORY",
+          "all_of": [
+            "bhcc:PHY252"
+          ]
+        },
+        {
+          "id": "one-of-pathway-cit-cs-transfer-umb-math-elective",
+          "kind": "RECOMMENDED",
+          "one_of": [
+            "bhcc:MAT283",
+            "bhcc:MAT285",
+            "bhcc:MAT291",
+            "bhcc:HON200"
+          ],
+          "label": "Verified catalog math/honors elective (institutional review required for MassTransfer CS credit)",
+          "choose_n": 1
+        }
+      ],
+      "pending_catalog_courses": [
+        "CSC-120 (Intro to Comp Sci & Object Oriented Prog, 4 cr)",
+        "CSC-237 (C++ Programming, 4 cr)",
+        "CSC-239 (JAVA Programming, 4 cr)",
+        "CSC-242 (Data Structures, 3 cr)",
+        "CSC-285 (Advanced Java Programming, 3 cr)",
+        "CSC-236 (SQL Programming)",
+        "CSC-244 (Android Development With Kotlin)",
+        "CSC-284 (Advanced C++/OOP)",
+        "CSC-287 (Survey New Popular OOPL for Programmers)",
+        "CSC-299 (Computer Science Internship)",
+        "INT-299CSC (Learn & Earn Computer Science Intern)"
+      ],
+      "institutional_review_required": true,
+      "advising_note": "BHCC catalog advising note: UMass Boston CS transfers should plan to take CSC-240 (Programming in C) at UMB and transfer it back to BHCC as an elective.",
+      "provenance": {
+        "source_institution": "Bunker Hill Community College",
+        "source_url": "https://catalog.bhcc.edu/preview_program.php?catoid=15&poid=1706",
+        "publication_date": null,
+        "retrieval_date": "2026-12-28",
+        "catalog_year": "2026-2027",
+        "effective_date": null,
+        "record_version": "1.4.0",
+        "verification_status": "partial",
+        "known_limitations": [
+          "CSC-* and INT-299CSC courses from the 2026-2027 BHCC catalog are not yet ingested in bhcc.json and are tracked in pending_catalog_courses.",
+          "Destination-specific MassTransfer A2B course-by-course equivalencies require institutional review."
+        ],
+        "collection_method": "official_primary_source_search"
       }
     }
   }

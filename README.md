@@ -32,7 +32,7 @@ make pipeline    # acquire, validate, tests, literature, benchmarks, publication
 ```
 
 Publications: `make publications` → `paper/output/` and `web/public/publications/`.  
-**Release:** v1.3.5 — full BHCC 2026–2027 prerequisite verification (333/333 catalog URLs; 298 verified, 35 verified_none), publications and benchmarks synced (see `CHANGELOG.md`).  
+**Release:** v1.4.0 — verified AY 2026–2027 institutional tuition (11/12 fully verified, 12/12 annual tuition published), transfer policies (12/12), structured CS/CIT pathways (12/12), and completed-course-aware SciPy MILP optimizer (10/13 feasible parity with baseline; 9/13 optimal).  
 Audit: see `AUDIT_REPORT.md` (**v1.0.1** institutional accuracy remediation).
 
 ## Citation

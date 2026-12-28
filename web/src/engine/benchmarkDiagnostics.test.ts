@@ -28,13 +28,13 @@ describe('rowsForComparativeChart', () => {
     }
   })
 
-  it('excludes university-comparison when optimizer is infeasible (v1.3.5 prereq graph)', () => {
+  it('includes university-comparison once MILP optimizer honors completed courses (v1.4.0)', () => {
     const u = rows.find((r) => r.scenario_id === 'syn-university-comparison')!
     expect(u.baseline_feasible).toBe(true)
-    expect(u.advanced_feasible).toBe(false)
+    expect(u.advanced_feasible).toBe(true)
     const chart = rowsForComparativeChart(rows)
-    expect(chart.some((r) => r.scenario_id === 'syn-university-comparison')).toBe(false)
-    expect(chartExclusionReason(u)).toBeTruthy()
+    expect(chart.some((r) => r.scenario_id === 'syn-university-comparison')).toBe(true)
+    expect(chartExclusionReason(u)).toBe('')
   })
 
   it('chart bars match table formatters for every included scenario', () => {

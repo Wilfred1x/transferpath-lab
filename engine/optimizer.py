@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from engine.scheduler import schedule_courses
+from engine.prerequisite_ast import StudentContext, course_satisfied
+from engine.scheduler import _seed_completed, schedule_courses
 
 
 def optimize_schedule(
@@ -14,13 +15,30 @@ def optimize_schedule(
     max_terms: int,
     max_credits_per_term: int = 15,
     objective: str = "minimize_terms",
+    completed_course_ids: list[str] | None = None,
+    completed_grades: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Binary x[c,t] assignment with prerequisite ordering constraints."""
 
     courses = {c["id"]: c for c in catalog.get("courses", [])}
-    ids = [cid for cid in course_ids if cid in courses]
+    completed, grades = _seed_completed(completed_course_ids, completed_grades)
+    seen: set[str] = set()
+    ids: list[str] = []
+    for cid in course_ids:
+        if cid in courses and cid not in completed and cid not in seen:
+            seen.add(cid)
+            ids.append(cid)
+
     if not ids:
-        return {"status": "trivial", "optimal": True, "terms": [], "method": "none"}
+        return {
+            "feasible": True,
+            "status": "trivial",
+            "optimal": True,
+            "terms": [],
+            "unscheduled": [],
+            "method": "none",
+            "optimality_label": "trivial_empty",
+        }
 
     try:
         import numpy as np
@@ -30,6 +48,8 @@ def optimize_schedule(
             catalog,
             course_ids=ids,
             max_credits_per_term=max_credits_per_term,
+            completed_course_ids=list(completed),
+            completed_grades=grades,
         )
         return {
             **fallback,
@@ -37,6 +57,43 @@ def optimize_schedule(
             "method": "heuristic_fallback_schedule_courses",
             "optimality_label": "Heuristic baseline (SciPy MILP unavailable)",
         }
+
+    if max_terms <= 0:
+        fallback = schedule_courses(
+            catalog,
+            course_ids=ids,
+            max_credits_per_term=max_credits_per_term,
+            completed_course_ids=list(completed),
+            completed_grades=grades,
+        )
+        return {
+            **fallback,
+            "optimal": False,
+            "method": "heuristic_fallback_infeasible_milp",
+            "optimality_label": "MILP horizon <= 0; heuristic schedule returned",
+        }
+
+    # Verify AST satisfiability assuming all remaining ids are eventually completed with grade A.
+    eventual_grades = {cid: grades[cid] for cid in completed if cid in grades}
+    for cid in ids:
+        eventual_grades.setdefault(cid, "A")
+    eventual_ctx = StudentContext(completed=eventual_grades, placements=set())
+    for cid in ids:
+        prereq = courses[cid].get("prerequisites_ast") or {"kind": "TRUE"}
+        if not course_satisfied(prereq, eventual_ctx, courses):
+            fallback = schedule_courses(
+                catalog,
+                course_ids=ids,
+                max_credits_per_term=max_credits_per_term,
+                completed_course_ids=list(completed),
+                completed_grades=grades,
+            )
+            return {
+                **fallback,
+                "optimal": False,
+                "method": "heuristic_fallback_unsatisfied_prereq",
+                "optimality_label": "Unsatisfied external prerequisite; heuristic result returned",
+            }
 
     n = len(ids)
     index = {cid: i for i, cid in enumerate(ids)}
@@ -58,7 +115,7 @@ def optimize_schedule(
     integrality = np.ones(n_vars)
     bounds = (0, 1)
 
-    # Each course at most once
+    # Each course exactly once
     a_eq_rows = []
     b_eq = []
     for i in range(n):
@@ -82,31 +139,43 @@ def optimize_schedule(
     a_ub = np.vstack(ineq_rows)
     ineq_constraint = LinearConstraint(a_ub, -np.inf * np.ones(max_terms), np.array(b_ub))
 
-    # Prerequisite ordering: if dep in term t, course in term t2 >= t
+    # Prerequisite ordering: build_adjacency(catalog)[cid] returns the prerequisites of cid.
+    # If course cid is taken in term t, each scheduled prerequisite prereq must be in term t2 < t,
+    # i.e. x[cid, t] + sum_{t2 >= t} x[prereq, t2] <= 1.
+    # Completed courses are already excluded from `ids`/`index`, so they do not block scheduling.
     from engine.prerequisite_graph import build_adjacency
 
     adj = build_adjacency(catalog)
     order_constraints = []
     for cid in ids:
-        for dep in adj.get(cid, set()):
-            if dep not in index:
+        for prereq in adj.get(cid, set()):
+            if prereq not in index:
                 continue
             i = index[cid]
-            j = index[dep]
+            j = index[prereq]
             for t in range(max_terms):
-                for t2 in range(t):
-                    row = np.zeros(n_vars)
-                    row[i * max_terms + t2] = 1
-                    row[j * max_terms + t] = 1
-                    order_constraints.append((row, 0, 1))
+                row = np.zeros(n_vars)
+                row[i * max_terms + t] = 1
+                for t2 in range(t, max_terms):
+                    row[j * max_terms + t2] = 1
+                order_constraints.append((row, 0, 1))
 
     constraints = [eq_constraint, ineq_constraint]
-    for row, lb, ub in order_constraints:
-        constraints.append(LinearConstraint(row, lb, ub))
+    if order_constraints:
+        a_ord = np.vstack([r for r, _, _ in order_constraints])
+        lb_ord = np.array([lb for _, lb, _ in order_constraints])
+        ub_ord = np.array([ub for _, _, ub in order_constraints])
+        constraints.append(LinearConstraint(a_ord, lb_ord, ub_ord))
 
     res = milp(c=c, integrality=integrality, bounds=bounds, constraints=constraints)
     if not res.success:
-        fallback = schedule_courses(catalog, course_ids=ids, max_credits_per_term=max_credits_per_term)
+        fallback = schedule_courses(
+            catalog,
+            course_ids=ids,
+            max_credits_per_term=max_credits_per_term,
+            completed_course_ids=list(completed),
+            completed_grades=grades,
+        )
         return {
             **fallback,
             "optimal": False,

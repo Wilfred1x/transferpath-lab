@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.4.0] - 2026-12-28
+
+### Added
+- **Official AY 2026–2027 tuition & mandatory fees (`data/institutions/institutions.json`, synced to `web/public/data/`):** Populated verified tuition and mandatory fee records from official `.edu` bursar/SFS/registrar pages for UMass Boston, UMass Lowell, UMass Dartmouth, MIT, Harvard, Boston University, Boston College (annual tuition `$75,070`, `partial` pending mandatory fees breakdown), Northeastern, Tufts, and Brandeis — bringing tuition coverage from **2/12 → 11/12** verified (`12/12` with published annual tuition).
+- **Transfer policy records (`12/12`):** Added official `transfer_policy` records (deadlines, minimum GPA where published, max transfer credits / residency rules, min transfer grades, MassTransfer participation, exact source URLs) across all 12 institutions.
+- **Structured CS/CIT pathways (`9/12 → 12/12`):** Structured `pathway-cs-transfer-umass`, `pathway-cs-concentration-umass`, and `pathway-cit-cs-transfer-umb` in `data/degree_requirements/pathway_requirements.json` using verified 2026–2027 BHCC catalog courses (`ENG111`, `ENG112`, `MAT281`, `MAT282`, `PHY251`, `PHY252`, plus `RECOMMENDED` `one_of` electives) and explicitly tracking pending `CSC-*` catalog courses for future ingestion and MassTransfer A2B institutional review.
+- **Regression tests:** Added `tests/test_v140_upgrade.py` and `web/src/engine/v140DataAndCoverage.test.ts`.
+
+### Fixed
+- **MILP optimizer (`engine/optimizer.py`, `engine/benchmarking.py`):** Fixed `optimize_schedule()` to accept and honor `completed_course_ids` and `completed_grades` (matching `engine/scheduler.py`), verify prerequisite AST satisfiability, enforce the correct prerequisite ordering direction (`build_adjacency(catalog)[cid]` returns prerequisites of `cid`, so `x[cid, t] + sum_{t2 >= t} x[prereq, t2] <= 1`), pass completed state into fallback calls, and classify `optimal=True` MILP runs as `valid_optimal`.
+- **Benchmarks & publications:** Re-ran `benchmark_algorithms.py` and `build_publications.py` honestly with SciPy MILP active — advanced feasibility rose from **6/13 (46.2%) → 10/13 (76.9%)** (matching baseline **10/13**), with **9/13** solved to `valid_optimal` and **0** unintended term-horizon sentinels.
+
+### Changed
+- **Version metadata sync:** Updated `pyproject.toml`, `CITATION.cff`, `web/package.json`, `web/src/lib/appVersion.ts`, and `README.md` to `1.4.0`.
+
 ## [1.3.5] - 2026-12-28
 
 ### Catalog verification (100% coverage)

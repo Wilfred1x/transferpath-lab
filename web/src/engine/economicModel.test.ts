@@ -56,7 +56,10 @@ describe('economicModel tuition display', () => {
   })
 
   it('withholds combined total unless both CC and university costs known', () => {
-    const proj = projectTransferCosts(institutions, {
+    const nullInstitutions = institutions.map((i) =>
+      i.id === 'umass-lowell' ? { ...i, tuition_fees: undefined } : i,
+    )
+    const proj = projectTransferCosts(nullInstitutions, {
       communityCollegeId: 'bhcc',
       universityId: 'umass-lowell',
       ccTerms: 4,
@@ -73,7 +76,10 @@ describe('economicModel tuition display', () => {
   })
 
   it('warns when university tuition unavailable', () => {
-    const proj = projectTransferCosts(institutions, {
+    const nullInstitutions = institutions.map((i) =>
+      i.id === 'umass-lowell' ? { ...i, tuition_fees: undefined } : i,
+    )
+    const proj = projectTransferCosts(nullInstitutions, {
       communityCollegeId: 'bhcc',
       universityId: 'umass-lowell',
       ccTerms: 4,

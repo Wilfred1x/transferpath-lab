@@ -65,7 +65,7 @@ def test_data_quality_completeness_warnings_separate_from_schema():
     d = report.to_dict()
     assert d["schema"]["valid"] is True
     assert d["schema"]["error_count"] == 0
-    assert d["completeness"]["warning_count"] >= 2
+    assert d["completeness"]["warning_count"] >= 1
     assert any(
         phrase in " ".join(d["completeness"]["warnings"])
         for phrase in ("tuition", "pathway", "Structured pathway")

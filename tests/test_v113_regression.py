@@ -106,8 +106,15 @@ def test_mit_umass_pathway_mismatch_suppresses_direct_equivalencies():
 
 def test_unknown_university_tuition_not_zero_in_economic_model():
     institutions = _load("institutions/institutions.json")
+    null_inst = {
+        **institutions,
+        "institutions": [
+            {**i, "tuition_fees": None} if i["id"] == "umass-lowell" else i
+            for i in institutions["institutions"]
+        ],
+    }
     econ = project_transfer_costs(
-        institutions,
+        null_inst,
         community_college_id="bhcc",
         university_id="umass-lowell",
         cc_terms=4,
