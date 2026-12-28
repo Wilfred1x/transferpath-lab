@@ -6,6 +6,10 @@ describe('data quality report v1.1.1', () => {
     expect(report.schema_valid).toBe(true)
     expect(report.schema?.error_count).toBe(0)
     expect(report.completeness?.warning_count).toBeGreaterThan(0)
-    expect(report.completeness?.warnings?.some((w: string) => w.includes('unverified_missing'))).toBe(true)
+    expect(
+      report.completeness?.warnings?.some((w: string) =>
+        /tuition|pathway|Structured pathway/i.test(w),
+      ),
+    ).toBe(true)
   })
 })

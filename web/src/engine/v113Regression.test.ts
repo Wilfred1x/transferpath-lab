@@ -126,8 +126,16 @@ describe('v1.1.3 regression (vitest)', () => {
   })
 
   it('unknown prerequisites prevent unconditional feasibility (conditional_on_available_data)', () => {
-    const unverified = courses.filter((c) => c.prerequisite_status === 'unverified_missing').slice(0, 5)
-    const sched = scheduleCourses(courses, unverified.map((c) => c.id))
+    const fixture = [
+      ...courses,
+      {
+        ...courses[0]!,
+        id: 'bhcc:TEST998',
+        code: 'TEST 998',
+        prerequisite_status: 'unverified_missing' as const,
+      },
+    ]
+    const sched = scheduleCourses(fixture, ['bhcc:TEST998'])
     expect(sched.feasibilityQualification).toBe('conditional_on_available_data')
   })
 
