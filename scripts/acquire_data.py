@@ -987,6 +987,37 @@ def build_pathways(mapped_html: dict[str, tuple[str, str]]) -> dict:
     return {"pathways": pathways}
 
 
+def preserve_curated_institution_data(generated: dict, existing: dict) -> None:
+    """Keep manually verified AY data and its original provenance during automated refresh."""
+    previous = {row["id"]: row for row in existing.get("institutions", [])}
+    for row in generated["institutions"]:
+        for field in ("tuition_fees", "transfer_policy"):
+            value = previous.get(row["id"], {}).get(field)
+            if value and value.get("provenance", {}).get("collection_method") == "official_primary_source_search":
+                row[field] = value
+
+
+def preserve_curated_pathway_data(generated: dict, requirements: dict, existing: dict) -> None:
+    """Retain manually researched partial pathway specifications and rebuild their links."""
+    by_document = {row["id"]: row for row in generated["pathways"]}
+    for key, spec in existing.get("pathways", {}).items():
+        if spec.get("provenance", {}).get("collection_method") != "official_primary_source_search":
+            continue
+        document = by_document.get(spec.get("pathway_document_id"))
+        if document is None:
+            continue
+        requirements["pathways"].setdefault(key, spec)
+        document["structured_requirement_id"] = key
+        document["provenance"]["record_version"] = spec["provenance"]["record_version"]
+    if any(spec.get("provenance", {}).get("collection_method") == "official_primary_source_search"
+           for spec in requirements["pathways"].values()):
+        requirements["record_version"] = existing["record_version"]
+
+
+def read_persisted_payload(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
 def main() -> None:
     fetch_log: list[FetchResult] = []
     for fname, url in FETCH_TARGETS:
@@ -1031,6 +1062,10 @@ def main() -> None:
         path.mkdir(parents=True, exist_ok=True)
 
     institutions_payload = build_institutions(fetch_log)
+    preserve_curated_institution_data(
+        institutions_payload,
+        read_persisted_payload(ROOT / "data" / "institutions" / "institutions.json"),
+    )
     (ROOT / "data" / "institutions" / "institutions.json").write_text(
         json.dumps(institutions_payload, indent=2), encoding="utf-8"
     )
@@ -1047,11 +1082,16 @@ def main() -> None:
         json.dumps({"records": equivalencies}, indent=2), encoding="utf-8"
     )
 
-    (ROOT / "data" / "degree_requirements" / "pathways.json").write_text(
-        json.dumps(build_pathways(mapped_html_by_pid), indent=2), encoding="utf-8"
-    )
-
+    pathways_payload = build_pathways(mapped_html_by_pid)
     pathway_requirements = build_pathway_requirements_payload(equivalencies, mapped_html_by_pid)
+    preserve_curated_pathway_data(
+        pathways_payload,
+        pathway_requirements,
+        read_persisted_payload(ROOT / "data" / "degree_requirements" / "pathway_requirements.json"),
+    )
+    (ROOT / "data" / "degree_requirements" / "pathways.json").write_text(
+        json.dumps(pathways_payload, indent=2), encoding="utf-8"
+    )
     (ROOT / "data" / "degree_requirements" / "pathway_requirements.json").write_text(
         json.dumps(pathway_requirements, indent=2), encoding="utf-8"
     )
