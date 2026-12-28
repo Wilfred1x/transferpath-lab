@@ -155,13 +155,25 @@ def test_economic_scenario_flags_unequal_outcomes():
 
 
 def test_unknown_prereqs_conditional_feasibility():
-    catalog = _load("course_catalogs/bhcc.json")
-    unverified = [
-        c["id"]
-        for c in catalog["courses"]
-        if c.get("prerequisite_status") == "unverified_missing"
-    ][:6]
-    sched = schedule_courses(catalog, course_ids=unverified, max_credits_per_term=15)
+    catalog = json.loads(json.dumps(_load("course_catalogs/bhcc.json")))
+    catalog["courses"].append(
+        {
+            "id": "bhcc:TEST998",
+            "institution_id": "bhcc",
+            "code": "TEST 998",
+            "title": "Synthetic unverified prereq fixture",
+            "credits": 3,
+            "college_level": True,
+            "developmental": False,
+            "counts_toward_degree_credits": True,
+            "prerequisites_ast": {"kind": "TRUE"},
+            "corequisites_ast": None,
+            "availability": {"verification_status": "unverified", "terms": []},
+            "provenance": {"source_institution": "Test fixture"},
+            "prerequisite_status": "unverified_missing",
+        }
+    )
+    sched = schedule_courses(catalog, course_ids=["bhcc:TEST998"], max_credits_per_term=15)
     assert sched["feasibility_qualification"] == "conditional_on_available_data"
 
 

@@ -4,7 +4,7 @@ import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
 import { CourseLabel } from '../components/CourseLabel'
 import { RequirementGroupsPanel } from '../components/RequirementGroupsPanel'
-import { useProfile } from '../context/ProfileContext'
+import { useProfile } from '../hooks/useProfile'
 import { runDegreeAudit, resolveEquivalencyPathwayId } from '../engine/degreeAudit'
 import { degreeAuditInput } from '../engine/auditContext'
 import { passingCompletedSet } from '../engine/academicProgress'
@@ -17,7 +17,8 @@ import {
   formatScheduleTerms,
 } from '../lib/formatLabels'
 import { prerequisiteStatusLabel } from '../lib/prerequisiteStatus'
-import { ScheduleFeasibilityBadge, conditionalFeasibilityNote } from '../components/ScheduleFeasibilityBadge'
+import { ScheduleFeasibilityBadge } from '../components/ScheduleFeasibilityBadge'
+import { conditionalFeasibilityNote } from '../lib/conditionalFeasibilityNote'
 import { ProfileOnboardingCTA } from '../components/ProfileOnboardingCTA'
 
 export function DegreeAuditPage() {

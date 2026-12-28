@@ -1,23 +1,8 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useMemo, useState, type ReactNode } from 'react'
 import { SYNTHETIC_DEMO_PROFILES } from '../data/demoProfiles'
 import { blankProfile, DASHBOARD_SCHEMA_VERSION, importDashboardJson, loadDashboard, saveDashboard } from '../lib/storage'
 import type { AcademicProfile, SavedDashboard } from '../types/data'
-
-interface ProfileContextValue {
-  dashboard: SavedDashboard
-  activeProfile: AcademicProfile | null
-  setActiveProfileId: (id: string | null) => void
-  upsertProfile: (profile: AcademicProfile) => void
-  deleteProfile: (id: string) => void
-  importJson: (text: string) => void
-  exportJson: () => string
-  resetStorage: () => void
-  loadSyntheticDemo: (id: string) => boolean
-  demoProfiles: AcademicProfile[]
-  createBlankProfile: () => AcademicProfile
-}
-
-const ProfileContext = createContext<ProfileContextValue | null>(null)
+import { ProfileContext, type ProfileContextValue } from './profile-context'
 
 export function ProfileProvider({ children }: { children: ReactNode }) {
   const [dashboard, setDashboard] = useState<SavedDashboard>(() => loadDashboard())
@@ -88,10 +73,4 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
   }
 
   return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>
-}
-
-export function useProfile() {
-  const ctx = useContext(ProfileContext)
-  if (!ctx) throw new Error('useProfile requires ProfileProvider')
-  return ctx
 }

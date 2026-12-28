@@ -511,14 +511,14 @@
     {
       "url": "https://www.umass.edu/admissions/transfer-students",
       "status": 200,
-      "bytes": 270077,
+      "bytes": 269995,
       "error": null,
       "file": "umass_transfer.html"
     },
     {
       "url": "https://www.umass.edu/umccc/masstransfer-admission",
       "status": 200,
-      "bytes": 255289,
+      "bytes": 255207,
       "error": null,
       "file": "umass_masstransfer_admission.html"
     },
@@ -532,7 +532,7 @@
     {
       "url": "https://www.uml.edu/admissions/transfers/default.aspx",
       "status": 200,
-      "bytes": 27695,
+      "bytes": 27417,
       "error": null,
       "file": "uml_transfer.html"
     },
@@ -560,7 +560,7 @@
     {
       "url": "https://college.harvard.edu/admissions/apply/transfer-applicants",
       "status": 200,
-      "bytes": 414038,
+      "bytes": 414329,
       "error": null,
       "file": "harvard_transfer.html"
     },

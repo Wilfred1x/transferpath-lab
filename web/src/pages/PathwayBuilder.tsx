@@ -1,7 +1,7 @@
 import { DataGate } from '../components/DataGate'
 import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
-import { useProfile } from '../context/ProfileContext'
+import { useProfile } from '../hooks/useProfile'
 import { filterEquivalencies } from '../engine/equivalencies'
 import { PATHWAY_EQ_ALIAS } from '../engine/degreeAudit'
 import { passingCompletedSet } from '../engine/academicProgress'

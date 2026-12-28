@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T11:04:21.038822+00:00",
+  "generated_at": "2026-12-28T07:08:18.404124+00:00",
   "retrieval_date": "2026-12-27",
   "sources": [
     {
@@ -97,7 +97,7 @@
       "url": "https://www.umass.edu/admissions/transfer-students",
       "local_snapshot": "data/raw/umass_transfer.html",
       "http_status": 200,
-      "bytes": 270077,
+      "bytes": 269995,
       "retrieval_date": "2026-12-27",
       "error": null
     },
@@ -106,7 +106,7 @@
       "url": "https://www.umass.edu/umccc/masstransfer-admission",
       "local_snapshot": "data/raw/umass_masstransfer_admission.html",
       "http_status": 200,
-      "bytes": 255289,
+      "bytes": 255207,
       "retrieval_date": "2026-12-27",
       "error": null
     },
@@ -124,7 +124,7 @@
       "url": "https://www.uml.edu/admissions/transfers/default.aspx",
       "local_snapshot": "data/raw/uml_transfer.html",
       "http_status": 200,
-      "bytes": 27695,
+      "bytes": 27417,
       "retrieval_date": "2026-12-27",
       "error": null
     },
@@ -160,7 +160,7 @@
       "url": "https://college.harvard.edu/admissions/apply/transfer-applicants",
       "local_snapshot": "data/raw/harvard_transfer.html",
       "http_status": 200,
-      "bytes": 414038,
+      "bytes": 414329,
       "retrieval_date": "2026-12-27",
       "error": null
     },

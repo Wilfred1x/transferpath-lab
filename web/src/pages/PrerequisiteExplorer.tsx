@@ -4,7 +4,7 @@ import { DataGate } from '../components/DataGate'
 import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
 import { CourseLabel } from '../components/CourseLabel'
-import { useProfile } from '../context/ProfileContext'
+import { useProfile } from '../hooks/useProfile'
 import { resolveEquivalencyPathwayId } from '../engine/degreeAudit'
 import { activeCoursesForPathway } from '../engine/requirementGroups'
 import {
@@ -26,7 +26,7 @@ import {
   prerequisiteStatusCounts,
   prerequisiteStatusLabel,
 } from '../lib/prerequisiteStatus'
-import { useTheme } from '../context/ThemeContext'
+import { useTheme } from '../hooks/useTheme'
 
 type ViewMode = 'pathway' | 'department' | 'focus'
 type ContentTab = 'graph' | 'verified_none' | 'unverified' | 'list'
@@ -488,19 +488,25 @@ function PrereqGraphView({
           {contentTab === 'graph' ? (
             <>
               <div className="mb-2 flex flex-wrap gap-1.5" role="toolbar" aria-label="Graph view controls">
-                {(
-                  [
-                    ['Zoom in', () => zoom(1.2)],
-                    ['Zoom out', () => zoom(0.85)],
-                    ['Fit graph', fit],
-                    ['Reset view', resetView],
-                    ['Fullscreen', () => void toggleFullscreen()],
-                  ] as const
-                ).map(([label, fn]) => (
-                  <button key={label} type="button" className="tpl-btn-secondary px-2 py-1 text-xs" onClick={fn}>
-                    {label}
-                  </button>
-                ))}
+                <button type="button" className="tpl-btn-secondary px-2 py-1 text-xs" onClick={() => zoom(1.2)}>
+                  Zoom in
+                </button>
+                <button type="button" className="tpl-btn-secondary px-2 py-1 text-xs" onClick={() => zoom(0.85)}>
+                  Zoom out
+                </button>
+                <button type="button" className="tpl-btn-secondary px-2 py-1 text-xs" onClick={fit}>
+                  Fit graph
+                </button>
+                <button type="button" className="tpl-btn-secondary px-2 py-1 text-xs" onClick={resetView}>
+                  Reset view
+                </button>
+                <button
+                  type="button"
+                  className="tpl-btn-secondary px-2 py-1 text-xs"
+                  onClick={() => void toggleFullscreen()}
+                >
+                  Fullscreen
+                </button>
                 {selected ? (
                   <button type="button" className="rounded border px-2 py-1 text-xs" onClick={() => setSelected(null)}>
                     Clear selection

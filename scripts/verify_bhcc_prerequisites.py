@@ -21,10 +21,13 @@ from scripts.acquire_data import sync_web_public_data  # noqa: E402
 CATOID = "15"
 CATALOG_HOME = "https://catalog.bhcc.edu/"
 COURSE_URL = "https://catalog.bhcc.edu/preview_course_nopop.php?catoid={catoid}&coid={coid}"
-COID_MIN, COID_MAX = 12_800, 13_800
-RETRIEVED_AT = "2026-12-28"
+# v1.3.1 used COID_MAX=13800 and missed arts/PHYS courses in the 13800–14999 Acalog range.
+COID_MIN, COID_MAX = 12_800, 15_000
 CATALOG_VERSION = "2026-2027"
-UA = "TransferPathLab/1.3.1 (catalog verification; wilfred.assolloh@bhcc.edu)"
+COID_PROBE_WORKERS = 16
+COID_FETCH_RETRIES = 3
+UA = "TransferPathLab/1.3.2 (catalog verification; wilfred.assolloh@bhcc.edu)"
+RETRIEVED_AT = "2026-12-28"
 
 
 def norm_catalog_code(code: str) -> str:
@@ -40,16 +43,37 @@ def code_key(code: str) -> str:
 
 def fetch(url: str, *, timeout: float = 12.0) -> str | None:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.read().decode("utf-8", errors="replace")
-    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError):
-        return None
+    for attempt in range(COID_FETCH_RETRIES):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read()
+                if resp.status == 202 and not raw and attempt + 1 < COID_FETCH_RETRIES:
+                    continue
+                if not raw:
+                    return None
+                return raw.decode("utf-8", errors="replace")
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError):
+            if attempt + 1 >= COID_FETCH_RETRIES:
+                return None
+    return None
 
 
 def title_code(html: str) -> str | None:
     m = re.search(r"<title>\s*([A-Z]{2,5}-\d{3}[A-Za-z]?)\s", html)
     return m.group(1).upper() if m else None
+
+
+def load_coid_supplement() -> dict[str, tuple[int, str]]:
+    path = ROOT / "data" / "processed" / "bhcc_catalog_coid_supplement.json"
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    out: dict[str, tuple[int, str]] = {}
+    for key, coid in (data.get("codes") or {}).items():
+        coid_i = int(coid)
+        url = COURSE_URL.format(catoid=CATOID, coid=coid_i)
+        out[key.upper()] = (coid_i, url)
+    return out
 
 
 def build_coid_index() -> dict[str, tuple[int, str]]:
@@ -66,12 +90,20 @@ def build_coid_index() -> dict[str, tuple[int, str]]:
         return (tc, coid, url)
 
     index: dict[str, tuple[int, str]] = {}
-    with ThreadPoolExecutor(max_workers=32) as pool:
+    with ThreadPoolExecutor(max_workers=COID_PROBE_WORKERS) as pool:
         futures = {pool.submit(probe, coid): coid for coid in range(COID_MIN, COID_MAX)}
         for fut in as_completed(futures):
             row = fut.result()
-            if row:
-                index[row[0]] = (row[1], row[2])
+            if not row:
+                continue
+            key, coid, url = row
+            prev = index.get(key)
+            if not prev or coid > prev[0]:
+                index[key] = (coid, url)
+    for key, hit in load_coid_supplement().items():
+        prev = index.get(key)
+        if not prev or hit[0] > prev[0]:
+            index[key] = hit
     return index
 
 
@@ -93,11 +125,70 @@ def parse_requirement_sections(html: str) -> dict[str, str]:
     return sections
 
 
+def search_catalog_coid(code: str) -> tuple[int, str] | None:
+    """Fallback when COID sweep missed a code (keyword search on official catalog)."""
+    from urllib.parse import quote_plus
+
+    catalog_code = norm_catalog_code(code)
+    url = f"https://catalog.bhcc.edu/search.php?catoid={CATOID}&search={quote_plus(catalog_code)}"
+    html = fetch(url, timeout=15.0)
+    if not html:
+        return None
+    coids = [int(m) for m in re.findall(r"preview_course_nopop\.php\?catoid=15&coid=(\d+)", html)]
+    for coid in sorted(set(coids), reverse=True):
+        page_url = COURSE_URL.format(catoid=CATOID, coid=coid)
+        page = fetch(page_url)
+        if page and title_code(page) == catalog_code:
+            return coid, page_url
+    return None
+
+
+def apply_unmatched_note(course: dict, *, reason: str) -> None:
+    block = course.setdefault("prerequisite_catalog_verification", {})
+    block.update(
+        {
+            "catalog_home": CATALOG_HOME,
+            "retrieved_at": RETRIEVED_AT,
+            "catalog_version": CATALOG_VERSION,
+            "verification_status": "unverified_missing",
+            "catalog_match_note": reason,
+        }
+    )
+
+
+def _course_detail_window(html: str) -> str:
+    """Narrow HTML to the Acalog popup course block (avoids catalog chrome matches)."""
+    code = title_code(html)
+    if code:
+        pat = re.compile(rf"<h1[^>]*>\s*{re.escape(code)}[^<]*</h1>", re.I | re.S)
+        m = pat.search(html)
+        if m:
+            start = m.start()
+            end = html.find("Back to Top", start)
+            if end < 0:
+                end = start + 4000
+            return html[start:end]
+    m = re.search(r"<h1[^>]*>.*?</h1>", html, re.I | re.S)
+    if not m:
+        return html[-6000:]
+    start = m.start()
+    return html[start : start + 4000]
+
+
 def classify_page(html: str) -> tuple[str, str | None]:
     """Return (verification_status, prerequisite_text_or_none)."""
-    sections = parse_requirement_sections(html)
+    detail = _course_detail_window(html)
+    sections = parse_requirement_sections(detail)
+    if not sections:
+        sections = parse_requirement_sections(html)
     combined = " ".join(sections.values()).strip()
     if not sections:
+        if re.search(r"<h1[^>]*>", detail, re.I) and not re.search(
+            r"(?:Prerequisites?|Corequisites?|Pre/Corequisites?|Placement)\s*:?",
+            detail,
+            re.I,
+        ):
+            return ("verified_none", None)
         return ("unverified_missing", None)
     lowered = combined.lower()
     if lowered in {"none", "none.", "n/a", "not applicable"} or re.fullmatch(
@@ -137,16 +228,38 @@ def apply_catalog_verification(catalog: dict) -> dict[str, int]:
     courses_sorted = sorted(courses, key=sort_key)
 
     def verify_one(course: dict) -> None:
+        if course.get("prerequisite_catalog_verification", {}).get("verification_status") in {
+            "verified",
+            "verified_none",
+        }:
+            return
         ck = code_key(course.get("code", ""))
         hit = index.get(ck)
         if not hit:
+            hit = search_catalog_coid(course.get("code", ""))
+        if not hit:
+            apply_unmatched_note(
+                course,
+                reason=(
+                    "No matching preview_course_nopop.php page for this course code in catalog "
+                    f"catoid={CATOID} (2026–2027). May be retired or listed only on external MassTransfer snapshots."
+                ),
+            )
             return
         coid, source_url = hit
         html = fetch(source_url)
         if not html:
+            apply_unmatched_note(
+                course,
+                reason="Catalog course page URL resolved but could not be fetched for prerequisite text.",
+            )
             return
         status, prereq_text = classify_page(html)
         if status == "unverified_missing":
+            apply_unmatched_note(
+                course,
+                reason="Official catalog page fetched but prerequisite/corequisite sections were not parseable.",
+            )
             return
         course["prerequisite_status"] = status
         course["prerequisite_verification_source_url"] = source_url

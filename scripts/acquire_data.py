@@ -456,7 +456,9 @@ def merge_persisted_bhcc_catalog_verification(courses_by_id: dict[str, dict]) ->
     )
     for cid, course in courses_by_id.items():
         prev = by_id.get(cid)
-        if not prev or not prev.get("prerequisite_catalog_verification"):
+        if not prev or not (
+            prev.get("prerequisite_catalog_verification") or prev.get("prerequisite_verification_source_url")
+        ):
             continue
         for key in preserve:
             if key in prev:
@@ -551,6 +553,10 @@ def sync_web_public_data() -> None:
             "web/public/data/degree_requirements/pathway_requirements.json",
         ),
         ("data/processed/data_quality_report.json", "web/public/data/processed/data_quality_report.json"),
+        (
+            "data/processed/bhcc_catalog_coid_supplement.json",
+            "web/public/data/processed/bhcc_catalog_coid_supplement.json",
+        ),
         ("research/results/benchmark_results.json", "web/public/data/research/benchmark_results.json"),
     ]
     for src, dst in copy_pairs:

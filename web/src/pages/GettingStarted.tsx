@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { PageHeader } from '../components/PageHeader'
 import { Card } from '../components/Card'
-import { useProfile } from '../context/ProfileContext'
+import { useProfile } from '../hooks/useProfile'
 
 export function GettingStarted() {
   const navigate = useNavigate()

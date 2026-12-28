@@ -17,7 +17,7 @@ import {
   SCHEDULER_HORIZON_TERMS,
   type BenchmarkRow,
 } from '../engine/benchmarkDiagnostics'
-import { useTheme } from '../context/ThemeContext'
+import { useTheme } from '../hooks/useTheme'
 
 type ExtendedRow = BenchmarkRow & {
   scenario_status?: string

@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.2] - 2026-12-28
+
+### Prerequisite catalog completeness
+- Closed the remaining **56** `unverified_missing` courses: v1.3.1 `verify_bhcc_prerequisites.py` stopped at `COID_MAX=13800`, missing arts/theatre/gen-ed pages in Acalog range **13800–14999** (e.g. `COM-211` at `coid=14941`).
+- Added `data/processed/bhcc_catalog_coid_supplement.json` and improved Acalog popup parsing (`verified_none` when the official page has no prerequisite/corequisite/placement lines).
+- **After:** **248** `verified`, **85** `verified_none`, **0** `unverified_missing` (**333/333 = 100%** catalog URL match). **Before (v1.3.1):** 248 / 29 / 56 (83.2%).
+
+### Engineering
+- `acquire_data.py` preserves supplemental catalog verification fields; Playwright upgraded (**0** `npm audit` vulnerabilities); lint warnings cleared; E2E screenshots wait for hydrated Overview before capture (`v132_*` artifacts).
+
+AI-assisted tools were used during project development, including programming, debugging, statistical implementation, cross-checking numerical results, and document preparation.
+
 ## [1.3.1] - 2026-12-28
 
 ### Prerequisite catalog verification

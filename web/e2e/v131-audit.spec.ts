@@ -13,6 +13,13 @@ async function isolateStorage(page: Page) {
   })
 }
 
+async function waitForOverviewHydrated(page: Page) {
+  await expect(page.getByRole('link', { name: /Create My Academic Profile/i })).toBeVisible({
+    timeout: 20_000,
+  })
+  await expect(page.getByText(/Loading (page|verified public datasets)/i)).toHaveCount(0)
+}
+
 async function assertNoOverflow(page: Page) {
   const ok = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)
   expect(ok).toBe(true)
@@ -29,7 +36,7 @@ test.describe('v1.3.1 responsive matrix', () => {
           const btn = page.getByRole('button', { name: /Switch to dark theme/i })
           if (await btn.isVisible()) await btn.click()
         }
-        await expect(page.getByRole('link', { name: /Create My Academic Profile/i })).toBeVisible()
+        await waitForOverviewHydrated(page)
         await assertNoOverflow(page)
         await page.keyboard.press('Tab')
         await expect(page.locator(':focus')).toBeVisible()
@@ -37,16 +44,19 @@ test.describe('v1.3.1 responsive matrix', () => {
     }
   }
 
-  test('capture desktop and mobile artifacts', async ({ page }) => {
+  test('capture v1.3.2 desktop and mobile artifacts', async ({ page }) => {
     await isolateStorage(page)
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/#/')
-    await page.screenshot({ path: path.join(ARTIFACTS, 'v131_desktop.png') })
+    await waitForOverviewHydrated(page)
+    await page.screenshot({ path: path.join(ARTIFACTS, 'v132_desktop_light.png') })
     await page.getByRole('button', { name: /Switch to dark theme/i }).click()
-    await page.screenshot({ path: path.join(ARTIFACTS, 'v131_dark_desktop.png') })
+    await waitForOverviewHydrated(page)
+    await page.screenshot({ path: path.join(ARTIFACTS, 'v132_desktop_dark.png') })
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/#/')
-    await page.screenshot({ path: path.join(ARTIFACTS, 'v131_mobile.png') })
+    await waitForOverviewHydrated(page)
+    await page.screenshot({ path: path.join(ARTIFACTS, 'v132_mobile_light.png') })
   })
 })
 

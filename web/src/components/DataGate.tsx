@@ -16,8 +16,3 @@ export function DataGate({ children }: { children: (data: NonNullable<ReturnType
   }
   return <>{children(data)}</>
 }
-
-export function useAppData() {
-  const { data, error, loading } = useDataLoader()
-  return { data, error, loading }
-}

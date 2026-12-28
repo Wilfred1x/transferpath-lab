@@ -19,9 +19,9 @@ def test_bhcc_catalog_prerequisite_status_values():
     total = len(catalog["courses"])
     assert counts["verified"] + counts["verified_none"] + counts["unverified_missing"] == total
     # v1.3.1+ catalog.bhcc.edu verification run (see scripts/verify_bhcc_prerequisites.py)
-    assert counts["verified"] >= 200
-    assert counts["verified_none"] >= 20
-    assert counts["unverified_missing"] <= 80
+    assert counts["verified"] >= 240
+    assert counts["verified_none"] >= 80
+    assert counts["unverified_missing"] == 0
     for course in catalog["courses"]:
         assert course["prerequisite_status"] in VALID_STATUSES
 
@@ -66,7 +66,10 @@ def test_data_quality_completeness_warnings_separate_from_schema():
     assert d["schema"]["valid"] is True
     assert d["schema"]["error_count"] == 0
     assert d["completeness"]["warning_count"] >= 2
-    assert any("unverified_missing" in w for w in d["completeness"]["warnings"])
+    assert any(
+        phrase in " ".join(d["completeness"]["warnings"])
+        for phrase in ("tuition", "pathway", "Structured pathway")
+    )
 
 
 def test_index_html_title():

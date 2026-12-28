@@ -1,5 +1,5 @@
 import type { Course } from '../types/data'
-import { CourseLabel, courseById } from './CourseLabel'
+import { CourseLabel } from './CourseLabel'
 import { Card } from './Card'
 import type { PathwayRequirementSpec, RequirementGroup } from '../engine/requirementGroups'
 function satisfiedOneOf(group: RequirementGroup, completed: Set<string>): string | null {
@@ -123,11 +123,4 @@ function RequirementGroupCard({
       ) : null}
     </div>
   )
-}
-
-export function courseCodesJoined(group: RequirementGroup, courses: Course[]): string {
-  const ids = group.one_of ?? group.all_of ?? []
-  return ids
-    .map((id) => courseById(courses, id)?.code ?? id)
-    .join(' | ')
 }
