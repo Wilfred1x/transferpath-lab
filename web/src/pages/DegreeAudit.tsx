@@ -18,6 +18,7 @@ import {
 } from '../lib/formatLabels'
 import { prerequisiteStatusLabel } from '../lib/prerequisiteStatus'
 import { ScheduleFeasibilityBadge, conditionalFeasibilityNote } from '../components/ScheduleFeasibilityBadge'
+import { ProfileOnboardingCTA } from '../components/ProfileOnboardingCTA'
 
 export function DegreeAuditPage() {
   const { activeProfile } = useProfile()
@@ -28,7 +29,12 @@ export function DegreeAuditPage() {
       <DataGate>
         {(data) => {
           if (!activeProfile) {
-            return <PageHeader title="Degree Audit" description="Select or create a profile to run an audit." />
+            return (
+              <>
+                <PageHeader title="Degree Audit" description="Review mapped pathway requirements against your completed courses." />
+                <ProfileOnboardingCTA />
+              </>
+            )
           }
           const audit = runDegreeAudit(degreeAuditInput(data, activeProfile))
           const passing = passingCompletedSet(
@@ -67,8 +73,7 @@ export function DegreeAuditPage() {
               {unverifiedRemaining.length > 0 ? (
                 <p className="mb-4 rounded-lg border border-amber-300 bg-amber-50/80 px-3 py-2 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/20 dark:text-amber-100">
                   {unverifiedRemaining.length} remaining pathway course(s) have{' '}
-                  {prerequisiteStatusLabel('unverified_missing').toLowerCase()}. Scheduling and audits still use
-                  catalog AST rows where present; confirm prerequisites with BHCC before registering.
+                  {prerequisiteStatusLabel('unverified_missing')}. Confirm official BHCC prerequisites before registering.
                 </p>
               ) : null}
               <div className="grid gap-4 md:grid-cols-3">

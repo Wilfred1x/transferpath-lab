@@ -216,7 +216,7 @@ export function Dashboard() {
                       <li key={b}>{b}</li>
                     ))}
                     {audit && audit.destinationPathwayCompatibility.compatible && !audit.equivalencySuppressed ? (
-                      <li>Using bundled catalog rows; 324/333 prerequisites unverified in source data.</li>
+                      <li>Prerequisite rows in the bundled BHCC catalog mix verified and unverified sources — confirm before enrolling.</li>
                     ) : null}
                   </ul>
                 </Card>

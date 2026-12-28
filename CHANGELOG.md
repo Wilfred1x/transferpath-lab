@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.3.1] - 2026-12-28
+
+### Prerequisite catalog verification
+- Added `scripts/verify_bhcc_prerequisites.py` to verify courses against official `https://catalog.bhcc.edu/` pages (`catoid=15`, `preview_course_nopop.php`).
+- Coverage after automated run (**2026-12-28**): **248** `verified`, **29** `verified_none`, **56** `unverified_missing` (**277/333 = 83.2%** verified+none). Prior baseline: **7 / 2 / 324 (2.7%)**.
+- Catalog-verified rows preserve `source_url`, `retrieved_at`, and `catalog_version` metadata; unmapped or ambiguous courses remain `unverified_missing`.
+
+### UX, accessibility, and E2E
+- Plain-language pass on student workspaces; semester planner assumptions moved behind a disclosure.
+- **Create Profile** CTAs on Semester Planner and Degree Audit empty states.
+- Consolidated Playwright audit: `web/e2e/v131-audit.spec.ts` (6 widths × light/dark overflow checks + 8 user scenarios).
+
+AI-assisted tools were used during project development, including programming, debugging, statistical implementation, cross-checking numerical results, and document preparation.
+
 ## [1.3.0] - 2026-12-28
 
 ### User experience & reliability

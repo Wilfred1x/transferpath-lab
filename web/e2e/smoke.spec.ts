@@ -5,7 +5,7 @@ async function noHorizontalOverflow(page: import('@playwright/test').Page) {
   expect(overflow).toBe(true)
 }
 
-test.describe('TransferPath Lab v1.3.0 smoke', () => {
+test.describe('TransferPath Lab v1.3.1 smoke', () => {
   test('root URL lands on Overview dashboard', async ({ page }) => {
     await page.goto('/#/')
     await expect(page.getByRole('heading', { name: /Overview/i })).toBeVisible()
@@ -19,7 +19,7 @@ test.describe('TransferPath Lab v1.3.0 smoke', () => {
 
   test('overview workspace and version label', async ({ page }) => {
     await page.goto('/#/dashboard')
-    await expect(page.getByRole('link', { name: /TransferPath Lab v1\.3\.0/i })).toBeVisible()
+    await expect(page.getByRole('link', { name: /TransferPath Lab v1\.3\.1/i })).toBeVisible()
     await expect(page.getByRole('heading', { name: /Overview/i })).toBeVisible()
     await noHorizontalOverflow(page)
   })
@@ -53,7 +53,7 @@ test.describe('TransferPath Lab v1.3.0 smoke', () => {
   test('publications descriptive titles', async ({ page }) => {
     await page.goto('/#/publications')
     await expect(page.getByText('Executive Research Brief')).toBeVisible()
-    await expect(page.getByRole('main').getByText(/bundled with TransferPath Lab v1\.3\.0/)).toBeVisible()
+    await expect(page.getByRole('main').getByText(/bundled with TransferPath Lab v1\.3\.1/)).toBeVisible()
     await noHorizontalOverflow(page)
   })
 

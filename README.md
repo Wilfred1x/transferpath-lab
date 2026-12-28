@@ -32,7 +32,7 @@ make pipeline    # acquire, validate, tests, literature, benchmarks, publication
 ```
 
 Publications: `make publications` → `paper/output/` and `web/public/publications/`.  
-**Release:** v1.3.0 — first-time onboarding, authoritative requirement-group pathway progress, navigation recovery, plain-language semester planning, and profile UX (see `CHANGELOG.md`).  
+**Release:** v1.3.1 — BHCC catalog prerequisite verification (83.2% verified+none coverage), plain-language polish, and responsive/a11y E2E audit (see `CHANGELOG.md`).  
 Audit: see `AUDIT_REPORT.md` (**v1.0.1** institutional accuracy remediation).
 
 ## Citation

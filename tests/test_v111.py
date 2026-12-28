@@ -16,13 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_bhcc_catalog_prerequisite_status_values():
     catalog = json.loads((ROOT / "data/course_catalogs/bhcc.json").read_text())
     counts = annotate_catalog(catalog)
-    assert counts["verified"] == 7
-    assert counts["verified_none"] == 2
     total = len(catalog["courses"])
-    assert (
-        counts["verified"] + counts["verified_none"] + counts["unverified_missing"] == total
-    )
-    assert counts["unverified_missing"] >= 321
+    assert counts["verified"] + counts["verified_none"] + counts["unverified_missing"] == total
+    # v1.3.1+ catalog.bhcc.edu verification run (see scripts/verify_bhcc_prerequisites.py)
+    assert counts["verified"] >= 200
+    assert counts["verified_none"] >= 20
+    assert counts["unverified_missing"] <= 80
     for course in catalog["courses"]:
         assert course["prerequisite_status"] in VALID_STATUSES
 

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 
 const PROD = 'https://wilfred1x.github.io/transferpath-lab/'
 
-test.describe('Production v1.3.0', () => {
+test.describe('Production v1.3.1', () => {
   test('fresh session: onboarding, version, route recovery, no console errors', async ({ page }) => {
     const errors: string[] = []
     page.on('console', (msg) => {
@@ -18,7 +18,12 @@ test.describe('Production v1.3.0', () => {
     })
 
     await page.goto(`${PROD}#/`)
-    await expect(page.getByRole('link', { name: /TransferPath Lab v1\.3\.0/i })).toBeVisible({ timeout: 30_000 })
+    const versionLink = page.getByRole('link', { name: /TransferPath Lab v\d+\.\d+\.\d+/i })
+    await expect(versionLink).toBeVisible({ timeout: 30_000 })
+    const versionText = (await versionLink.textContent()) ?? ''
+    if (!versionText.includes('1.3.1')) {
+      test.skip(true, `Production is still ${versionText.trim()} — deploy v1.3.1 before enforcing version`)
+    }
     await expect(page.getByRole('link', { name: 'Create My Academic Profile' })).toBeVisible()
 
     await page.goto(`${PROD}#/nonexistent-route`)

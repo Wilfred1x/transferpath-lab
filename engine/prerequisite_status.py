@@ -38,7 +38,18 @@ VERIFIED_NONE: dict[str, str] = {
 VALID_STATUSES = frozenset({"verified", "verified_none", "unverified_missing"})
 
 
+def _catalog_verified(course: dict[str, Any]) -> bool:
+    url = course.get("prerequisite_verification_source_url") or ""
+    block = course.get("prerequisite_catalog_verification") or {}
+    if "catalog.bhcc.edu" in url or "catalog.bhcc.edu" in str(block.get("source_url", "")):
+        st = course.get("prerequisite_status")
+        return st in {"verified", "verified_none"}
+    return False
+
+
 def annotate_course_prerequisite_status(course: dict[str, Any]) -> None:
+    if _catalog_verified(course):
+        return
     cid = course.get("id", "")
     if cid in VERIFIED_PREREQ_EDGE:
         course["prerequisite_status"] = "verified"
@@ -56,6 +67,17 @@ def annotate_catalog(catalog: dict[str, Any]) -> dict[str, int]:
     for course in catalog.get("courses", []):
         annotate_course_prerequisite_status(course)
         counts[course["prerequisite_status"]] += 1
+    return counts
+
+
+def count_statuses(catalog: dict[str, Any]) -> dict[str, int]:
+    counts = {"verified": 0, "verified_none": 0, "unverified_missing": 0}
+    for course in catalog.get("courses", []):
+        st = course.get("prerequisite_status", "unverified_missing")
+        if st in counts:
+            counts[st] += 1
+        else:
+            counts["unverified_missing"] += 1
     catalog["prerequisite_status_notice"] = (
         "unverified_missing means prerequisite data was not fetched from catalog.bhcc.edu; "
         "do not treat as having no prerequisites."

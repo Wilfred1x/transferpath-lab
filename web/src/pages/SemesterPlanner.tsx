@@ -14,6 +14,7 @@ import type { Course, EquivalencyRecord, PlannedTerm } from '../types/data'
 import { prerequisiteStatusLabel } from '../lib/prerequisiteStatus'
 import { X } from 'lucide-react'
 import { PathwayMismatchBanner } from '../components/PathwayMismatchBanner'
+import { ProfileOnboardingCTA } from '../components/ProfileOnboardingCTA'
 
 function newTerm(index: number): PlannedTerm {
   return { id: `term-${index}-${crypto.randomUUID()}`, label: `Term ${index + 1}`, courseIds: [] }
@@ -38,10 +39,13 @@ function SemesterPlannerInner({
 
   if (!activeProfile) {
     return (
-      <PageHeader
-        title="Interactive Semester Planner"
-        description="Create or select a profile on the Dashboard before building a plan."
-      />
+      <>
+        <PageHeader
+          title="Semester Planning"
+          description="Build a term-by-term schedule from your remaining pathway courses."
+        />
+        <ProfileOnboardingCTA title="Profile required for semester planning" />
+      </>
     )
   }
 
@@ -149,15 +153,15 @@ function SemesterPlannerInner({
         }`}
         role="status"
       >
-        <p className="font-medium">
-          {banner.state.toUpperCase()} · {banner.mode.replace(/_/g, ' ')} · {banner.feasibility}
-        </p>
-        <p className="mt-1">{banner.message}</p>
-        <ul className="mt-2 list-disc pl-5 text-xs text-zinc-600 dark:text-zinc-400">
-          {banner.assumptions.map((a) => (
-            <li key={a}>{a}</li>
-          ))}
-        </ul>
+        <p className="font-medium">{banner.message}</p>
+        <details className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
+          <summary className="cursor-pointer font-medium text-zinc-700 dark:text-zinc-300">Planning assumptions</summary>
+          <ul className="mt-1 list-disc pl-5">
+            {banner.assumptions.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        </details>
       </div>
       {!validation.valid ? (
         <ErrorAlert

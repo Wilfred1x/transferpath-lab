@@ -438,9 +438,9 @@ function PrereqGraphView({
           </span>
         </div>
         <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
-          Catalog prerequisite coverage: verified {statusCounts.verified} · verified none{' '}
-          {statusCounts.verified_none} · unverified missing {statusCounts.unverified_missing}. Graph edges
-          draw only verified prerequisite chains.
+          Catalog prerequisite coverage: {statusCounts.verified} verified · {statusCounts.verified_none} verified as
+          having none · {statusCounts.unverified_missing} not verified in source data. The graph draws only catalog-verified
+          prerequisite links.
         </p>
         <p className="mt-1 text-xs text-zinc-500">
           Showing {courses.length} course{courses.length === 1 ? '' : 's'} in this subgraph.
@@ -454,8 +454,8 @@ function PrereqGraphView({
           {(
             [
               ['graph', 'Verified graph'],
-              ['verified_none', `No prereqs (verified) (${verifiedNoneList.length})`],
-              ['unverified', `Unverified data (${unverifiedList.length})`],
+              ['verified_none', `No prerequisites verified (${verifiedNoneList.length})`],
+              ['unverified', `Not verified (${unverifiedList.length})`],
               ['list', 'Table / list'],
             ] as const
           ).map(([id, label]) => (

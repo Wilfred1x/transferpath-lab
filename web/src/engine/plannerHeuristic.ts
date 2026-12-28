@@ -22,9 +22,9 @@ export function buildPlannerHeuristicBanner(input: {
 }): PlannerHeuristicBanner {
   const errors = input.issues.filter((i) => i.severity === 'error')
   const assumptions = [
-    `Max ${input.maxCreditsPerTerm} credits per term (your assumption)`,
-    'Greedy validation only — not a MILP optimizer',
-    'Pathway OR-groups already collapsed in remaining pool',
+    `Up to ${input.maxCreditsPerTerm} credits per term (your setting)`,
+    'Checks use catalog prerequisite rules where verified',
+    'Alternative course choices from the pathway map are already resolved in your course list',
   ]
 
   if (input.scheduledCount === 0 && input.poolCount === 0) {
@@ -67,9 +67,9 @@ export function buildPlannerHeuristicBanner(input: {
       feasibility: 'conditional',
       assumptions: [
         ...assumptions,
-        `${input.unverifiedPrereqCourseCount} planned course(s) have unverified_missing prerequisite data`,
+        `${input.unverifiedPrereqCourseCount} planned course(s): prerequisite information not verified in the bundled catalog`,
       ],
-      message: `${CONDITIONAL_FEASIBILITY_LABEL}: ${input.scheduledCount} course(s) pass catalog AST checks, but ${input.unverifiedPrereqCourseCount} require official BHCC prerequisite confirmation.`,
+      message: `${CONDITIONAL_FEASIBILITY_LABEL}: ${input.scheduledCount} course(s) fit your plan so far, but ${input.unverifiedPrereqCourseCount} need prerequisite confirmation in the official BHCC catalog.`,
     }
   }
 
@@ -78,6 +78,6 @@ export function buildPlannerHeuristicBanner(input: {
     mode: 'manual_drag',
     feasibility: 'feasible',
     assumptions,
-    message: `Manual plan covers ${input.scheduledCount} course(s); validation passed under verified or catalog AST prerequisites.`,
+    message: `Your plan includes ${input.scheduledCount} course(s) that pass prerequisite and credit checks with the data available.`,
   }
 }
