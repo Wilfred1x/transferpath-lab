@@ -23,7 +23,7 @@ const courses: Course[] = [
     title: 'A',
     credits: 3,
     college_level: true,
-    prerequisites_ast: { kind: 'NONE' },
+    prerequisites_ast: { kind: 'TRUE' },
     provenance: prov,
   },
   {
@@ -58,7 +58,7 @@ describe('validateSemesterPlan', () => {
         id: 'c',
         code: 'MAT-103',
         credits: 10,
-        prerequisites_ast: { kind: 'NONE' },
+        prerequisites_ast: { kind: 'TRUE' },
       },
     ]
     const r = validateSemesterPlan(heavy, new Set(), [['a', 'c']], 12)

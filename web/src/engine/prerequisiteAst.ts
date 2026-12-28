@@ -22,10 +22,15 @@ export type StudentContext = {
   placements: Set<string>
 }
 
+function normCode(code: string): string {
+  return code.replace(/-/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase()
+}
+
 function resolveCourseId(node: Extract<PrereqNode, { kind: 'COURSE' }>, index: Record<string, CourseRow>): string | undefined {
   if (node.course_id) return node.course_id
   if (node.course_code) {
-    const hit = Object.values(index).find((c) => c.code === node.course_code)
+    const want = normCode(node.course_code)
+    const hit = Object.values(index).find((c) => normCode(c.code) === want)
     return hit?.id
   }
   return undefined

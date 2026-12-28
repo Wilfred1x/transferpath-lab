@@ -9416,7 +9416,9 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "MAT 281",
+        "min_grade": "C"
       },
       "corequisites_ast": null,
       "availability": {
@@ -9428,25 +9430,27 @@
         "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
         "publication_date": null,
         "retrieval_date": "2026-12-27",
-        "catalog_year": null,
+        "catalog_year": "2026-2027",
         "effective_date": null,
         "record_version": "1.1.3",
         "verification_status": "partial",
         "known_limitations": [
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13835",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14858",
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13835",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14858",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13835",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
-        "prerequisite_text": null,
-        "coid": 14858
+        "verification_status": "verified",
+        "prerequisite_text": "MAT-281 with a minimum grade of C",
+        "coid": 13835
       }
     },
     {
@@ -9458,9 +9462,14 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "PHY 251"
       },
-      "corequisites_ast": null,
+      "corequisites_ast": {
+        "kind": "COURSE",
+        "course_code": "MAT 282",
+        "min_grade": "C"
+      },
       "availability": {
         "verification_status": "unverified",
         "terms": []
@@ -9470,25 +9479,27 @@
         "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
         "publication_date": null,
         "retrieval_date": "2026-12-27",
-        "catalog_year": null,
+        "catalog_year": "2026-2027",
         "effective_date": null,
         "record_version": "1.1.3",
         "verification_status": "partial",
         "known_limitations": [
           "Course title and credit hours from A2B pathway map row only; prerequisites not listed on map pages."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13836",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "verified_none",
-      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14859",
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13836",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14859",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13836",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "verified_none",
-        "prerequisite_text": null,
-        "coid": 14859
+        "verification_status": "verified",
+        "prerequisite_text": "PHY-251 ; MAT-282 with a minimum grade of C",
+        "coid": 13836
       }
     },
     {

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Any
 
@@ -12,6 +13,10 @@ from engine.academic_progress import grade_passes
 class StudentContext:
     completed: dict[str, str]  # course_id -> grade letter
     placements: set[str]
+
+
+def _norm_code(code: str) -> str:
+    return re.sub(r"\s+", " ", code.replace("-", " ")).strip().upper()
 
 
 def course_satisfied(node: dict[str, Any], ctx: StudentContext, course_index: dict[str, dict]) -> bool:
@@ -26,9 +31,9 @@ def course_satisfied(node: dict[str, Any], ctx: StudentContext, course_index: di
     if kind == "COURSE":
         cid = node.get("course_id")
         if not cid and node.get("course_code"):
-            code = node["course_code"]
+            code = _norm_code(node["course_code"])
             for c in course_index.values():
-                if c.get("code") == code:
+                if _norm_code(c.get("code", "")) == code:
                     cid = c["id"]
                     break
         if not cid or cid not in ctx.completed:
@@ -46,9 +51,9 @@ def course_satisfied(node: dict[str, Any], ctx: StudentContext, course_index: di
         if req.get("kind") == "COURSE":
             cid = req.get("course_id")
             if not cid and req.get("course_code"):
-                code = req["course_code"]
+                code = _norm_code(req["course_code"])
                 for c in course_index.values():
-                    if c.get("code") == code:
+                    if _norm_code(c.get("code", "")) == code:
                         cid = c["id"]
                         break
             if not cid or cid not in ctx.completed:

@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.3.3] - 2026-12-28
+
+### Scheduling, validation, and benchmark integrity
+- Python and TypeScript schedulers seed **completed courses** into prerequisite checks, evaluate readiness with `course_satisfied` (OR/AND/min-grade aware), and **reject credit-cap violations** instead of returning valid schedules.
+- Benchmark baselines pass completed-course context; unavailable baseline rows dropped from six to two scenarios where the heuristic genuinely cannot finish underspecified pathway pools (`syn-full-time`, `syn-part-time`).
+
+### Catalog verification (PHY-251 / PHY-252 root cause)
+- **Root cause:** COID probing kept the **highest** `coid` per title; stub pages (`coid=14858/14859`) overwrote full catalog pages (`13835/13836`) with empty bodies, which were misclassified as `verified_none`.
+- Fixed COID ranking by page content score, stub detection (`Credits:` required for `verified_none`), curl fallback fetch, COID index cache, and corrected supplement entries for physics courses.
+- PHY-251 / PHY-252 verification restored to `verified` with official prerequisite AST edges (`MAT 281` min C; `PHY 251` + `MAT 282` coreq).
+
+### Dashboard, pathways, and transfer UX
+- Overview **earned/attempted credits** use academic record totals even when no pathway is selected (synthetic biology demo = **8** earned credits).
+- Biology synthetic demo loads with **map-bhcc-biology-liberal-arts-umb**; transfer checklists are institution-specific (no MassTransfer GPA line for MIT).
+- Invalid semester plans archive to **Previous draft** when pathway, destination, or academic record changes.
+
+### Engineering
+- Added `engine/catalog_prerequisite_parser.py`, v1.3.3 regression tests (Python + Vitest), and `bhcc_catalog_coid_index.json` cache support in verify script.
+
+AI-assisted tools were used during project development, including programming, debugging, statistical implementation, cross-checking numerical results, and document preparation.
+
 ## [1.3.2] - 2026-12-28
 
 ### Prerequisite catalog completeness

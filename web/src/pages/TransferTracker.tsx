@@ -10,15 +10,7 @@ import { PathwayMismatchBanner } from '../components/PathwayMismatchBanner'
 import { filterEquivalencies } from '../engine/equivalencies'
 import { resolveEquivalencyPathwayId } from '../engine/degreeAudit'
 import { loadTransferChecklist, saveTransferChecklist } from '../lib/transferChecklist'
-
-const DEFAULT_CHECKLIST = [
-  'Confirm destination admissions deadline',
-  'Request official BHCC transcript',
-  'Verify MassTransfer GPA rule on transferadvisor.org',
-  'Review ONE_OF arts / humanities choices on pathway sheet',
-  'Schedule department review for any departmental_review_required courses',
-  'Submit degree audit questions to BHCC advising',
-]
+import { transferChecklistForDestination } from '../lib/transferChecklistDefaults'
 
 export function TransferTracker() {
   const { activeProfile } = useProfile()
@@ -43,6 +35,7 @@ export function TransferTracker() {
       {(data) => {
         const destId = activeProfile?.destinationInstitutionId
         const dest = destId ? data.institutions.find((i) => i.id === destId) : null
+        const checklistItems = transferChecklistForDestination(destId)
         const audit = activeProfile ? runDegreeAudit(degreeAuditInput(data, activeProfile)) : null
 
         const transferReady = audit
@@ -107,7 +100,7 @@ export function TransferTracker() {
             {activeProfile ? (
               <Card title="Transfer checklist (saved in this browser)" className="mt-4">
                 <ul className="space-y-2 text-sm">
-                  {DEFAULT_CHECKLIST.map((item) => (
+                  {checklistItems.map((item) => (
                     <li key={item}>
                       <label className="flex items-start gap-2">
                         <input

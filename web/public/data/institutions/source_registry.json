@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T07:08:18.404124+00:00",
+  "generated_at": "2026-12-28T07:43:16.722254+00:00",
   "retrieval_date": "2026-12-27",
   "sources": [
     {
@@ -160,7 +160,7 @@
       "url": "https://college.harvard.edu/admissions/apply/transfer-applicants",
       "local_snapshot": "data/raw/harvard_transfer.html",
       "http_status": 200,
-      "bytes": 414329,
+      "bytes": 413938,
       "retrieval_date": "2026-12-27",
       "error": null
     },

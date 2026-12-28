@@ -46,8 +46,13 @@ export function Dashboard() {
         const dest = activeProfile
           ? data.institutions.find((i) => i.id === activeProfile.destinationInstitutionId)
           : undefined
-        const audit =
-          activeProfile?.pathwayId ? runDegreeAudit(degreeAuditInput(data, activeProfile)) : null
+        const audit = activeProfile ? runDegreeAudit(degreeAuditInput(data, activeProfile)) : null
+        const creditSummary = activeProfile
+          ? {
+              earned: audit?.totalCreditsCompleted ?? 0,
+              attempted: audit?.totalCreditsAttempted ?? 0,
+            }
+          : null
         const groupProgress = audit?.mandatoryGroupProgress
         const mappedFraction = groupProgress?.fractionLabel ?? '—'
         const mappedPctLabel = groupProgress?.percentLabel ?? '—'
@@ -139,7 +144,8 @@ export function Dashboard() {
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   <OverviewMetric label="Mandatory groups satisfied" value={mappedFraction} />
                   <OverviewMetric label="Map progress (groups)" value={progressUnavailable ? 'Unavailable' : mappedPctLabel} />
-                  <OverviewMetric label="Earned credits (passing)" value={String(audit?.totalCreditsCompleted ?? 0)} />
+                  <OverviewMetric label="Earned credits (passing)" value={String(creditSummary?.earned ?? 0)} />
+                  <OverviewMetric label="Attempted credits" value={String(creditSummary?.attempted ?? 0)} />
                   <OverviewMetric label="Mapped courses remaining" value={String(audit?.remainingCourseIds.length ?? 0)} />
                   <OverviewMetric label="Planned courses" value={String(planned.length)} />
                   <OverviewMetric label="Planned credits" value={String(plannedCredits)} />

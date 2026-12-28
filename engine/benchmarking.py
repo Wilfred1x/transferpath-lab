@@ -98,14 +98,17 @@ def run_benchmarks(
     rows = []
     for sc in scenarios.get("archetypes", []):
         pool, pool_label = _resolve_pool(catalog, pathway_requirements, sc)
-        completed = set(sc.get("completed_course_ids", []))
-        remaining = [cid for cid in pool if cid not in completed]
+        completed_ids = list(sc.get("completed_course_ids", []))
+        completed_grades = {cid: "A" for cid in completed_ids}
+        remaining = [cid for cid in pool if cid not in set(completed_ids)]
 
         t0 = time.perf_counter()
         baseline = schedule_courses(
             catalog,
             course_ids=remaining,
             max_credits_per_term=sc.get("max_credits_per_term", 15),
+            completed_course_ids=completed_ids,
+            completed_grades=completed_grades,
         )
         baseline_ms = (time.perf_counter() - t0) * 1000
 

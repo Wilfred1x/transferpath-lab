@@ -1,5 +1,5 @@
 import type { Course } from '../types/data'
-import { buildAdjacency } from './prerequisiteGraph'
+import { courseSatisfied, type StudentContext } from './prerequisiteAst'
 import {
   qualifyScheduledCourses,
   scheduledCourseIdsFromTerms,
@@ -30,9 +30,11 @@ export function validateSemesterPlan(
   maxCreditsPerTerm: number,
 ): PlanValidationResult {
   const coursesById = Object.fromEntries(courses.map((c) => [c.id, c]))
-  const adj = buildAdjacency(courses)
   const issues: PlanIssue[] = []
   const seenBefore = new Set(completedCourseIds)
+  const gradesSoFar: Record<string, string> = Object.fromEntries(
+    [...completedCourseIds].map((id) => [id, 'A']),
+  )
   const totalCreditsByTerm: number[] = []
 
   for (let ti = 0; ti < termCourseIds.length; ti++) {
@@ -70,18 +72,24 @@ export function validateSemesterPlan(
           severity: 'warning',
         })
       }
-      const deps = adj.get(cid) ?? new Set()
-      for (const dep of deps) {
-        if (!seenBefore.has(dep)) {
-          const depCourse = coursesById[dep]
-          issues.push({
-            courseId: cid,
-            termIndex: ti,
-            code: course.code,
-            message: `Prerequisite ${depCourse?.code ?? dep} not satisfied before this term.`,
-            severity: 'error',
-          })
-        }
+      const ctx: StudentContext = {
+        completed: Object.fromEntries([...seenBefore].map((id) => [id, gradesSoFar[id] ?? 'A'])),
+        placements: new Set(),
+      }
+      if (
+        !courseSatisfied(
+          (course.prerequisites_ast ?? { kind: 'TRUE' }) as import('./prerequisiteAst').PrereqNode,
+          ctx,
+          coursesById as Record<string, import('./prerequisiteAst').CourseRow>,
+        )
+      ) {
+        issues.push({
+          courseId: cid,
+          termIndex: ti,
+          code: course.code,
+          message: `Prerequisites for ${course.code} are not satisfied before this term.`,
+          severity: 'error',
+        })
       }
       credits += course.credits
     }
@@ -95,7 +103,10 @@ export function validateSemesterPlan(
         severity: 'error',
       })
     }
-    for (const cid of term) seenBefore.add(cid)
+    for (const cid of term) {
+      seenBefore.add(cid)
+      gradesSoFar[cid] = 'A'
+    }
   }
 
   const valid = !issues.some((i) => i.severity === 'error')

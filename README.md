@@ -32,7 +32,7 @@ make pipeline    # acquire, validate, tests, literature, benchmarks, publication
 ```
 
 Publications: `make publications` → `paper/output/` and `web/public/publications/`.  
-**Release:** v1.3.2 — full BHCC catalog prerequisite URL coverage (333/333 verified+none), Playwright/npm audit hardening, and hydrated E2E artifacts (see `CHANGELOG.md`).  
+**Release:** v1.3.3 — scheduler/validator parity, PHY-251/PHY-252 catalog COID correction, dashboard earned-credit fix without pathway, and benchmark baseline integrity (see `CHANGELOG.md`).  
 Audit: see `AUDIT_REPORT.md` (**v1.0.1** institutional accuracy remediation).
 
 ## Citation

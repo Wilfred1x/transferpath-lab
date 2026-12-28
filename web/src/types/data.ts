@@ -103,7 +103,16 @@ export interface AcademicProfile {
   notes: string
   /** User-built semester plan (browser-local only). */
   plannedTerms?: PlannedTerm[]
+  /** Preserved when pathway, destination, or academic record changes invalidate the active plan. */
+  previousPlanDraft?: PreviousPlanDraft
   maxCreditsPerTerm?: number
+}
+
+export interface PreviousPlanDraft {
+  savedAt: string
+  label: string
+  plannedTerms: PlannedTerm[]
+  reason: string
 }
 
 export interface SavedDashboard {

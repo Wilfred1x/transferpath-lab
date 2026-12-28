@@ -19,6 +19,6 @@ def test_chart_excludes_partial_feasibility_scenarios() -> None:
     data = json.loads((ROOT / "research/results/benchmark_results.json").read_text())
     rows = {r["scenario_id"]: r for r in data["rows"]}
     u = rows["syn-university-comparison"]
-    assert u["baseline_feasible"] is False
+    assert u["baseline_feasible"] is True
     assert u["advanced_feasible"] is True
-    assert u["baseline_terms"] == 0
+    assert u["baseline_terms"] >= 1

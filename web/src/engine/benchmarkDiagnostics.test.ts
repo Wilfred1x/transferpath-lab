@@ -28,13 +28,13 @@ describe('rowsForComparativeChart', () => {
     }
   })
 
-  it('excludes partial baseline/optimizer availability (e.g. university-comparison)', () => {
+  it('includes university-comparison when baseline and optimizer are both feasible', () => {
     const u = rows.find((r) => r.scenario_id === 'syn-university-comparison')!
-    expect(u.baseline_feasible).toBe(false)
-    expect(formatBaselineResults(u)).toBe('unavailable')
+    expect(u.baseline_feasible).toBe(true)
+    expect(u.advanced_feasible).toBe(true)
     const chart = rowsForComparativeChart(rows)
-    expect(chart.some((r) => r.scenario_id === 'syn-university-comparison')).toBe(false)
-    expect(chartExclusionReason(u)).toMatch(/baseline unavailable/i)
+    expect(chart.some((r) => r.scenario_id === 'syn-university-comparison')).toBe(true)
+    expect(chartExclusionReason(u)).toBeFalsy()
   })
 
   it('chart bars match table formatters for every included scenario', () => {

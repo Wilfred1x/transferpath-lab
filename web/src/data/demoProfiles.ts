@@ -31,8 +31,8 @@ export const SYNTHETIC_DEMO_PROFILES: AcademicProfile[] = [
     name: 'Sam Rivera (fictional)',
     completedCourseIds: ['bhcc:BIO195', 'bhcc:CHM201'],
     grades: { 'bhcc:BIO195': 'A-', 'bhcc:CHM201': 'B+' },
-    pathwayId: null,
+    pathwayId: 'map-bhcc-biology-liberal-arts-umb',
     destinationInstitutionId: 'umb',
-    notes: 'Synthetic profile; pathway map not selected.',
+    notes: 'Synthetic biology demo aligned with documented UMass Boston liberal arts map.',
   },
 ]

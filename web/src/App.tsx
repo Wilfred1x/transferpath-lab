@@ -2,6 +2,7 @@ import { lazy } from 'react'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { ProfileProvider } from './context/ProfileContext'
+import { ProfilePlanSync } from './components/ProfilePlanSync'
 import { ThemeProvider } from './context/ThemeContext'
 import { Home } from './pages/Home'
 
@@ -41,6 +42,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <ProfileProvider>
+        <ProfilePlanSync />
         <HashRouter>
           <Routes>
             <Route element={<Layout />}>
