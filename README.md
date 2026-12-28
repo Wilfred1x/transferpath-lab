@@ -32,7 +32,7 @@ make pipeline    # acquire, validate, tests, literature, benchmarks, publication
 ```
 
 Publications: `make publications` → `paper/output/` and `web/public/publications/`.  
-**Release:** v1.1.3 — final corrective release: grade-aware audits, destination/pathway guards, unknown-tuition integrity, verified MAT/ACC catalog rows.  
+**Release:** v1.1.4 — final corrective release: grade-aware audits, destination/pathway guards, unknown-tuition integrity, verified MAT/ACC catalog rows.  
 Audit: see `AUDIT_REPORT.md` (**v1.0.1** institutional accuracy remediation).
 
 ## Citation

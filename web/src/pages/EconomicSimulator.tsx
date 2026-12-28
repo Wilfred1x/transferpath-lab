@@ -175,7 +175,7 @@ export function EconomicSimulator() {
                       )}
                     </div>
                     <div className="flex justify-between border-t border-zinc-200 pt-2 font-semibold dark:border-zinc-700">
-                      <dt>Total (known components only)</dt>
+                      <dt>{projection.costEstimateComplete ? 'Projected enrollment total' : 'Total (incomplete — missing verified component)'}</dt>
                       <dd>
                         {projection.totalCostUsd != null
                           ? formatUsd(projection.totalCostUsd)

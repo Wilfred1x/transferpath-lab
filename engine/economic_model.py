@@ -42,6 +42,25 @@ def project_transfer_costs(
     university_credits_per_year: float = 30.0,
     university_credits_per_semester: float | None = None,
 ) -> dict[str, Any]:
+    if (
+        cc_terms < 0
+        or cc_credits_per_term < 0
+        or university_years < 0
+        or university_credits_per_year < 0
+        or (university_credits_per_semester is not None and university_credits_per_semester < 0)
+    ):
+        return {
+            "error": "Inputs cannot be negative. Enter zero or positive values.",
+            "community_college_id": community_college_id,
+            "university_id": university_id,
+            "cc_credits": 0,
+            "uni_credits": 0,
+            "cc_cost_usd": None,
+            "uni_cost_usd": None,
+            "total_cost_usd": None,
+            "cost_estimate_complete": False,
+        }
+
     by_id = {i["id"]: i for i in institutions.get("institutions", [])}
     cc = by_id.get(community_college_id)
     uni = by_id.get(university_id)
@@ -56,9 +75,13 @@ def project_transfer_costs(
         if university_credits_per_semester is not None
         else university_credits_per_year / 2.0
     )
-    university_semesters = max(0, int(round(university_years * 2)))
+    university_semesters = university_years * 2.0
     cc_credits = cc_terms * cc_credits_per_term
-    uni_credits = university_years * university_credits_per_year
+    uni_credits = (
+        university_credits_per_semester * university_semesters
+        if university_credits_per_semester is not None
+        else university_years * university_credits_per_year
+    )
 
     cc_cost = cc_credits * cc_rate if cc_rate is not None else None
 

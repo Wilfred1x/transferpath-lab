@@ -82,7 +82,7 @@ export function PathwayBuilder() {
                         spec={data.pathwayRequirements.pathways[eqId]}
                         courses={data.courses}
                         completedCourseIds={
-                          activeProfile?.pathwayId === pw.id
+                          activeProfile
                             ? passingCompletedSet(
                                 new Set(activeProfile.completedCourseIds),
                                 activeProfile.grades,

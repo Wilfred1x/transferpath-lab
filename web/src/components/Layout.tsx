@@ -96,7 +96,30 @@ function SidebarNav({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?
                     }`
                   }
                 >
-                  {collapsed ? item.label.slice(0, 1) : item.label}
+                  {collapsed
+                    ? ({
+                        '/dashboard': 'Dash',
+                        '/profile': 'Prof',
+                        '/semester-planner': 'Plan',
+                        '/degree-audit': 'Aud',
+                        '/transfer-tracker': 'Trk',
+                        '/pathways': 'Path',
+                        '/prerequisites': 'Pre',
+                        '/equivalencies': 'Eq',
+                        '/universities': 'Uni',
+                        '/economics': 'Econ',
+                        '/research-lab': 'Lab',
+                        '/scenario-lab': 'Scen',
+                        '/publications': 'Pub',
+                        '/methodology': 'Meth',
+                        '/getting-started': 'Strt',
+                        '/data-sources': 'Data',
+                        '/documentation': 'Doc',
+                        '/about': 'Abt',
+                        '/privacy': 'Priv',
+                        '/feedback': 'Fbk',
+                      }[item.to] ?? item.label.slice(0, 3))
+                    : item.label}
                 </NavLink>
               </li>
             ))}
@@ -125,13 +148,13 @@ export function Layout() {
         >
           <div className="sticky top-0 flex max-h-screen flex-col gap-3 overflow-y-auto p-3">
             <div className="border-b border-zinc-100 pb-3 dark:border-zinc-800">
-              <NavLink to="/" className="block hover:opacity-90" aria-label="TransferPath Lab v1.1.3">
+              <NavLink to="/" className="block hover:opacity-90" aria-label="TransferPath Lab v1.1.4">
                 {!sidebarCollapsed ? (
                   <>
                     <p className="text-xs font-medium uppercase tracking-wide text-teal-700 dark:text-teal-400">
                       TransferPath Lab
                     </p>
-                    <p className="text-sm font-semibold">v1.1.3</p>
+                    <p className="text-sm font-semibold">v1.1.4</p>
                   </>
                 ) : (
                   <p className="text-center text-xs font-bold text-teal-700">TP</p>
@@ -160,15 +183,19 @@ export function Layout() {
                 type="button"
                 className="rounded-lg border border-zinc-300 px-2 py-1.5 text-xs dark:border-zinc-600"
                 onClick={() => setSidebarCollapsed((c) => !c)}
+                title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
               >
-                {sidebarCollapsed ? 'Expand' : 'Collapse'}
+                {sidebarCollapsed ? '»' : 'Collapse'}
               </button>
               <button
                 type="button"
                 className="rounded-lg border border-zinc-300 px-2 py-1.5 text-xs dark:border-zinc-600"
                 onClick={toggleTheme}
+                title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               >
-                {theme === 'dark' ? 'Light theme' : 'Dark theme'}
+                {sidebarCollapsed ? (theme === 'dark' ? '☀' : '☾') : theme === 'dark' ? 'Light theme' : 'Dark theme'}
               </button>
             </div>
           </div>

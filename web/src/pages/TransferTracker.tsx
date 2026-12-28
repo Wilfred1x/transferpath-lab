@@ -60,7 +60,7 @@ export function TransferTracker() {
           <>
             <PageHeader
               title="Transfer Requirements Tracker"
-              description="Persistent checklist plus structured ONE_OF pathway requirements (v1.1.3)."
+              description="Persistent checklist plus structured ONE_OF pathway requirements (v1.1.4)."
             />
             {audit ? (
               <PathwayMismatchBanner
@@ -79,12 +79,24 @@ export function TransferTracker() {
               <div className="grid gap-4 md:grid-cols-2">
                 <Card title="Destination">
                   <p className="text-sm font-medium">{dest?.name ?? 'Not set'}</p>
-                  <p className="mt-2 text-sm text-zinc-600">
-                    Verified-direct rows completed: {transferReady.length}
+                  <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
+                    {!activeProfile.pathwayId
+                      ? 'Cannot evaluate — no pathway selected.'
+                      : audit?.equivalencySuppressed
+                        ? 'Unavailable — institutional review required.'
+                        : `Verified-direct rows completed: ${transferReady.length}`}
                   </p>
                 </Card>
                 <Card title="Remaining map courses">
-                  <p className="text-2xl font-semibold">{audit?.remainingCourseIds.length ?? 0}</p>
+                  {!activeProfile.pathwayId ? (
+                    <p className="text-sm text-zinc-600 dark:text-zinc-300">Cannot evaluate — no pathway selected.</p>
+                  ) : audit?.equivalencySuppressed || !audit?.destinationPathwayCompatibility.compatible ? (
+                    <p className="text-sm text-amber-800 dark:text-amber-200">
+                      Unavailable (institutional review required)
+                    </p>
+                  ) : (
+                    <p className="text-2xl font-semibold">{audit.remainingCourseIds.length}</p>
+                  )}
                 </Card>
               </div>
             )}

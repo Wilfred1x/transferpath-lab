@@ -23,8 +23,8 @@
       "institution_count": 12,
       "institution_tuition_verified_percent": 16.67,
       "prerequisite_status_counts": {
-        "verified": 6,
-        "verified_none": 3,
+        "verified": 7,
+        "verified_none": 2,
         "unverified_missing": 324
       },
       "prerequisite_verified_coverage_percent": 2.7,
@@ -42,8 +42,8 @@
     "pathway_count": 12,
     "institution_count": 12,
     "course_count": 333,
-    "prerequisite_status_verified": 6,
-    "prerequisite_status_verified_none": 3,
+    "prerequisite_status_verified": 7,
+    "prerequisite_status_verified_none": 2,
     "prerequisite_status_unverified_missing": 324,
     "equivalency_count": 41,
     "pathway_requirement_spec_count": 9,

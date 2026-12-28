@@ -122,19 +122,7 @@ def run_degree_audit(
                 }
             )
     elif pathway_document_id and suppress_equiv:
-        transfer_rows.append(
-            {
-                "source_course_id": "__policy__",
-                "completed": False,
-                "classification": "institutional_review_required",
-                "destination_course_code": "N/A",
-                "destination_credits_awarded": None,
-                "note": (
-                    "MassTransfer direct equivalencies suppressed: destination and pathway map "
-                    "do not match or destination is not a verified public MassTransfer participant."
-                ),
-            }
-        )
+        transfer_rows = []
 
     total_credits_completed = float(credit_summary["credits_earned"])
     total_credits_attempted = float(credit_summary["credits_attempted"])

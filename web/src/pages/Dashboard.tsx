@@ -32,7 +32,7 @@ export function Dashboard() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Saved profiles">
           {dashboard.profiles.length === 0 ? (
-            <p className="text-sm text-zinc-600">No saved profiles yet.</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300">No saved profiles yet.</p>
           ) : (
             <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
               {dashboard.profiles.map((p) => (
@@ -46,7 +46,7 @@ export function Dashboard() {
                       {p.label}
                       {p.synthetic ? ' (synthetic)' : ''}
                     </button>
-                    <p className="text-xs text-zinc-500">{p.completedCourseIds.length} courses completed</p>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400">{p.completedCourseIds.length} courses completed</p>
                   </div>
                   <button
                     type="button"
@@ -125,7 +125,7 @@ export function Dashboard() {
               }
             }}
           />
-          <p className="mt-3 text-xs text-zinc-500">Last updated: {formatSavedTimestamp(dashboard.updatedAt)}</p>
+          <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">Last updated: {formatSavedTimestamp(dashboard.updatedAt)}</p>
         </Card>
       </div>
       {activeProfile ? (
@@ -133,16 +133,19 @@ export function Dashboard() {
           <p className="text-sm">
             <strong>{activeProfile.label}</strong> — {activeProfile.name || 'No name set'}
           </p>
-          <p className="mt-2 text-sm text-zinc-600">
+          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
             {(() => {
               const pw = data.pathways.find((p) => p.id === activeProfile.pathwayId)
               const audit = activeProfile.pathwayId ? runDegreeAudit(degreeAuditInput(data, activeProfile)) : null
               const pathwayLabel = pw
                 ? formatPathwayHeadline(pw, data.institutions)
-                : activeProfile.pathwayId ?? 'Pathway not set'
+                : activeProfile.pathwayId ?? 'Cannot evaluate — no pathway selected.'
               const scopeLabel = audit ? formatAuditScope(audit.auditScope) : null
+              const mismatch = Boolean(
+                audit && (!audit.destinationPathwayCompatibility.compatible || audit.equivalencySuppressed),
+              )
               const sched =
-                audit && audit.remainingCourseIds.length
+                audit && !mismatch && audit.remainingCourseIds.length
                   ? scheduleCourses(data.courses, audit.remainingCourseIds)
                   : null
               return (

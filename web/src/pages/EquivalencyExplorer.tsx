@@ -58,7 +58,8 @@ function EquivalencyTable({ courses, equivalencies }: { courses: Course[]; equiv
             <thead>
               <tr className="border-b border-zinc-200 dark:border-zinc-700">
                 <th className="py-2">Source</th>
-                <th>Destination</th>
+                <th>Pathway / Destination</th>
+                <th>Destination course</th>
                 <th>Class</th>
                 <th>Credits</th>
               </tr>
@@ -69,6 +70,7 @@ function EquivalencyTable({ courses, equivalencies }: { courses: Course[]; equiv
                   <td className="py-2">
                     <CourseLabel courses={courses} courseId={r.source_course_id} />
                   </td>
+                  <td className="text-xs text-zinc-600 dark:text-zinc-300">{r.pathway_id}</td>
                   <td>
                     {r.destination_course_code} — {r.destination_course_title}
                   </td>

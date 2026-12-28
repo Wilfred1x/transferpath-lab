@@ -177,11 +177,14 @@ export function projectTransferCosts(
   const ccTuitionLabel = (ccTf?.ay_label as string) ?? null
 
   const uniCreditsPerYear = params.universityCreditsPerYear ?? 30
-  const universitySemesters = Math.max(0, Math.round(params.universityYears * 2))
+  const universitySemesters = params.universityYears * 2
   const creditsPerSemester =
     params.universityCreditsPerSemester ?? uniCreditsPerYear / 2
   const ccCredits = params.ccTerms * params.ccCreditsPerTerm
-  const uniCredits = params.universityYears * uniCreditsPerYear
+  const uniCredits =
+    params.universityCreditsPerSemester != null
+      ? params.universityCreditsPerSemester * universitySemesters
+      : params.universityYears * uniCreditsPerYear
 
   const ccCost = ccRate != null ? ccCredits * ccRate : null
 
@@ -250,6 +253,6 @@ export function projectTransferCosts(
     costEstimateComplete,
     uniTuitionWarning,
     disclaimer:
-      'Illustrative model using verified published tuition from institutions.json: full-time (≥12 cr/term) uses flat semester rates when available; part-time uses per-credit rows.',
+      'Projected enrollment cost (not guaranteed degree-completion total) using verified published tuition: full-time (≥12 cr/term) uses flat semester rates when available; part-time uses credits/term × terms/yr × years × per-credit rate.',
   }
 }

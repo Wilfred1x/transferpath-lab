@@ -7,7 +7,8 @@ import {
   passingCompletedSet,
 } from './academicProgress'
 import { projectTransferCosts } from './economicModel'
-import type { Institution } from '../types/data'
+import { runDegreeAudit } from './degreeAudit'
+import type { Course, EquivalencyRecord, Institution } from '../types/data'
 
 const SAMPLE_INSTITUTIONS: Institution[] = [
   {
@@ -32,6 +33,31 @@ const SAMPLE_INSTITUTIONS: Institution[] = [
     },
   },
   {
+    id: 'umass-amherst',
+    name: 'UMass Amherst',
+    type: 'public_university',
+    state: 'MA',
+    mass_transfer_participant: true,
+    tuition_fees: {
+      ay_label: '2026-2027',
+      per_credit: {
+        tuition_usd: 1256.5,
+        mandatory_fees_usd: 0,
+        total_usd: 1256.5,
+      },
+      annual: {
+        full_time_semester_usd: 9606,
+        tuition_plus_mandatory_fees_usd: 19212,
+      },
+      provenance: {
+        source_institution: 'UMass Amherst',
+        source_url: 'https://www.umass.edu/',
+        retrieval_date: '2026-12-27',
+        verification_status: 'verified',
+      },
+    },
+  },
+  {
     id: 'mit',
     name: 'MIT',
     type: 'private_university',
@@ -41,7 +67,35 @@ const SAMPLE_INSTITUTIONS: Institution[] = [
   },
 ] as unknown as Institution[]
 
-describe('Audit remediation regression tests', () => {
+describe('TransferPath Lab v1.1.4 regression tests', () => {
+  it('computes UMass Amherst 6 cr/term x 2 yrs as 24 credits = $30,156', () => {
+    const res = projectTransferCosts(SAMPLE_INSTITUTIONS, {
+      communityCollegeId: 'bhcc',
+      universityId: 'umass-amherst',
+      ccTerms: 0,
+      ccCreditsPerTerm: 0,
+      universityYears: 2,
+      universityCreditsPerSemester: 6,
+    })
+    expect(res.uniPricingMethod).toBe('part_time_per_credit')
+    expect(res.uniCredits).toBe(24)
+    expect(res.uniCostUsd).toBe(30156)
+  })
+
+  it('preserves full-time flat-rate billing for >= 12 cr/term', () => {
+    const res = projectTransferCosts(SAMPLE_INSTITUTIONS, {
+      communityCollegeId: 'bhcc',
+      universityId: 'umass-amherst',
+      ccTerms: 4,
+      ccCreditsPerTerm: 12,
+      universityYears: 2,
+      universityCreditsPerSemester: 15,
+    })
+    expect(res.uniPricingMethod).toBe('full_time_flat_band')
+    expect(res.uniCostUsd).toBe(4 * 9606)
+    expect(res.costEstimateComplete).toBe(true)
+  })
+
   it('treats I / INC / INCOMPLETE as incomplete and non-passing', () => {
     for (const raw of ['I', 'i', 'INC', 'inc', 'Incomplete', 'INCOMPLETE']) {
       expect(normalizeGrade(raw)).toBe('I')
@@ -100,5 +154,20 @@ describe('Audit remediation regression tests', () => {
     expect(res.totalCostUsd).toBeNull()
     expect(res.costEstimateComplete).toBe(false)
     expect(res.ccCostUsd).toBe(4 * 12 * 289)
+  })
+
+  it('does not emit __policy__ placeholder when destination/pathway mismatches', () => {
+    const audit = runDegreeAudit({
+      completedCourseIds: new Set(),
+      grades: {},
+      pathwayDocumentId: 'map-bhcc-economics-liberal-arts-umass-amherst',
+      equivalencies: [] as EquivalencyRecord[],
+      courses: [] as Course[],
+      destinationInstitutionId: 'mit',
+      destinationInstitution: SAMPLE_INSTITUTIONS[2],
+      pathways: [],
+    })
+    expect(audit.equivalencySuppressed).toBe(true)
+    expect(audit.transferCreditRows.some((r) => r.sourceCourseId === '__policy__')).toBe(false)
   })
 })

@@ -36,7 +36,9 @@ export function DegreeAuditPage() {
             activeProfile.grades,
             { attemptsByCourse: activeProfile.gradeAttemptsByCourse },
           )
-          const schedule = scheduleCourses(data.courses, audit.remainingCourseIds)
+          const hasPathway = Boolean(activeProfile.pathwayId)
+          const mismatch = hasPathway && (!audit.destinationPathwayCompatibility.compatible || audit.equivalencySuppressed)
+          const schedule = hasPathway && !mismatch ? scheduleCourses(data.courses, audit.remainingCourseIds) : null
           const unverifiedRemaining = audit.remainingCourseIds.filter((id) => {
             const c = data.courses.find((course) => course.id === id)
             return (c?.prerequisite_status ?? 'unverified_missing') === 'unverified_missing'
@@ -77,8 +79,13 @@ export function DegreeAuditPage() {
                     {audit.totalCreditsAttempted} credits attempted; F/W/developmental rows do not earn degree credit.
                   </p>
                   <p className="mt-3 text-sm">
-                    Scheduled pathway courses still needed: {audit.remainingCourseIds.length} (
-                    {audit.pathwayMappedComplete ? 'mapped groups satisfied' : 'in progress'})
+                    {!hasPathway
+                      ? 'Cannot evaluate — no pathway selected.'
+                      : mismatch
+                        ? 'Unavailable — institutional review required (destination/pathway mismatch).'
+                        : `Scheduled pathway courses still needed: ${audit.remainingCourseIds.length} (${
+                            audit.pathwayMappedComplete ? 'mapped groups satisfied' : 'in progress'
+                          })`}
                   </p>
                   <p className="mt-1 text-xs text-zinc-500">Scope: {formatAuditScope(audit.auditScope)}</p>
                 </Card>
@@ -92,7 +99,13 @@ export function DegreeAuditPage() {
                   )}
                 </Card>
                 <Card title="Suggested schedule (remaining)">
-                  {schedule.feasible ? (
+                  {!hasPathway ? (
+                    <p className="text-sm text-zinc-600 dark:text-zinc-300">Cannot evaluate — no pathway selected.</p>
+                  ) : mismatch ? (
+                    <p className="text-sm text-amber-800 dark:text-amber-200">
+                      Unavailable — destination and pathway do not match. Institutional review required.
+                    </p>
+                  ) : schedule?.feasible ? (
                     <>
                       <p className="text-sm">{formatScheduleTerms(schedule.terms.length)}</p>
                       <p className="mt-2">
@@ -108,7 +121,7 @@ export function DegreeAuditPage() {
                       ) : null}
                     </>
                   ) : (
-                    <p className="text-sm text-amber-700">{schedule.message}</p>
+                    <p className="text-sm text-amber-700">{schedule?.message ?? 'Schedule unavailable.'}</p>
                   )}
                 </Card>
               </div>

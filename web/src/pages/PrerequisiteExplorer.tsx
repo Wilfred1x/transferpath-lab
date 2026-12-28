@@ -237,7 +237,7 @@ function PrereqGraphView({
             'font-size': '13px',
             'font-weight': 'bold',
             'text-wrap': 'wrap',
-            'text-max-width': '120px',
+            'text-max-width': '200px',
             width: '88px',
             height: '88px',
             padding: '6px',

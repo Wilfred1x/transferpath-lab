@@ -123,17 +123,7 @@ export function runDegreeAudit(input: {
       destinationCreditsAwarded: rec.destination_credits_awarded,
     }))
   } else if (input.pathwayDocumentId && suppressEquiv) {
-    transferCreditRows = [
-      {
-        sourceCourseId: '__policy__',
-        completed: false,
-        classification: 'institutional_review_required',
-        destinationCourseCode: 'N/A',
-        destinationCreditsAwarded: null,
-        note:
-          'MassTransfer direct equivalencies suppressed: destination and pathway map do not match or destination is not a verified public MassTransfer participant.',
-      },
-    ]
+    transferCreditRows = []
   }
 
   const gradesSnapshot: Record<string, string> = {}

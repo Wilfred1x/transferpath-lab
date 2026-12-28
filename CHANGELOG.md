@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.4] - 2026-12-27
+- **Critical — Part-time tuition fix:** Fixed `projectTransferCosts` / `project_transfer_costs` to compute billed credits from `universityCreditsPerSemester × 2 × universityYears` when credits/semester is supplied (UMass Amherst 6 cr/term × 2 yrs = **24 credits × $1,256.50 = $30,156**, previously `$75,390`). Added Python negative-input guard and aligned fractional-year math across Python and TypeScript.
+- **Critical — Destination/pathway mismatch & missing pathway:** Removed internal `__policy__` placeholder row from `transferCreditRows` / `transfer_credit_rows`. `DegreeAudit`, `TransferTracker`, and `Dashboard` now suppress `0`-remaining / verified-feasibility displays on mismatch and show `"Cannot evaluate — no pathway selected."` when no pathway is selected.
+- **Prerequisite integrity:** Corrected `MAT 281` (Calculus I) in `bhcc.json` from `verified_none` to `verified` (`MAT 197`, min grade `C`) citing the official BHCC 2026–2027 catalog.
+- **Pathway Builder consistency:** Evaluate passing completed courses against all displayed pathway cards (not only the currently active pathway).
+- **Targeted UI fixes:** Improved collapsed sidebar labels and icon buttons (no clipping), added pathway/destination column in `EquivalencyExplorer`, and synced version labels to `v1.1.4`.
+
 ## [1.1.3] - 2026-12-27
 
 ### Final corrective release (feature freeze)
