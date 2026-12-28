@@ -15,8 +15,8 @@ type RawInst = {
 }
 
 describe('v1.4.0 data coverage and metadata', () => {
-  it('sets APP_VERSION to 1.5.0', () => {
-    expect(APP_VERSION).toBe('1.5.0')
+  it('sets APP_VERSION to 1.5.1', () => {
+    expect(APP_VERSION).toBe('1.5.1')
   })
 
   it('has 12/12 verified tuition records and 12/12 transfer policies with official URLs', () => {

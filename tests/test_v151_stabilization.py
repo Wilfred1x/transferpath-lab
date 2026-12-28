@@ -3,18 +3,15 @@
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
 
 from engine.academic_progress import summarize_credits
 from engine.economic_model import project_transfer_costs
 from engine.prerequisite_ast import StudentContext, course_satisfied
 from engine.scheduler import schedule_courses
 from engine.validation import validate_all
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def _catalog() -> dict:
@@ -118,7 +115,9 @@ def test_04_organic_chemistry_i_and_general_chemistry_prereqs():
 
 def test_05_impossible_credit_limit_rejection():
     catalog = _catalog()
-    res = schedule_courses(catalog, course_ids=["bhcc:MAT281"], max_credits_per_term=3, completed_course_ids=["bhcc:MAT197"])
+    res = schedule_courses(
+        catalog, course_ids=["bhcc:MAT281"], max_credits_per_term=3, completed_course_ids=["bhcc:MAT197"],
+    )
     assert res["feasible"] is False
     assert "4 credits" in (res["message"] or "")
 

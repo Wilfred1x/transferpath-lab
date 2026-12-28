@@ -92,7 +92,10 @@ def schedule_courses(
         ready = [
             cid
             for cid in remaining
-            if _course_ready(courses_map[cid], completed=completed, grades=grades, courses_map=courses_map, placements=active_placements)
+            if _course_ready(
+                courses_map[cid], completed=completed, grades=grades,
+                courses_map=courses_map, placements=active_placements,
+            )
         ]
         if not ready:
             return _finalize(

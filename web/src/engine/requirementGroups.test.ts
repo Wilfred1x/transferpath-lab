@@ -26,7 +26,11 @@ describe('v1.0.1 requirement groups', () => {
     const active = activeCoursesForPathway(econSpec, completed, coursesById)
     const math = new Set(['bhcc:MAT231', 'bhcc:MAT281', 'bhcc:MAT181'])
     expect(active.filter((id) => math.has(id))).toHaveLength(1)
-    const sched = scheduleCourses(courses, active)
+    // The selected math option now enforces MAT-194; match the Python fixture.
+    const sched = scheduleCourses(courses, active, {
+      completedCourseIds: ['bhcc:MAT194'], completedGrades: { 'bhcc:MAT194': 'C' },
+    })
+    expect(sched.feasible).toBe(true)
     const scheduledMath = sched.terms.flatMap((t) => t.courseIds).filter((id) => math.has(id))
     expect(scheduledMath).toHaveLength(1)
   })

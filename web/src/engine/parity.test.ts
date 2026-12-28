@@ -13,7 +13,12 @@ describe('engine smoke / parity anchors', () => {
 
   it('schedules MAT subset feasibly', () => {
     const matIds = courses.filter((c) => c.code.startsWith('MAT')).map((c) => c.id)
-    const result = scheduleCourses(courses, matIds, { maxCreditsPerTerm: 12 })
+    const blocked = scheduleCourses(courses, matIds, { maxCreditsPerTerm: 12 })
+    expect(blocked.feasible).toBe(false)
+    // MAT-097 now requires the MAT-093 gateway (or qualifying placement).
+    const result = scheduleCourses(courses, matIds, {
+      maxCreditsPerTerm: 12, completedCourseIds: ['bhcc:MAT093'],
+    })
     expect(result.feasible).toBe(true)
   })
 })
