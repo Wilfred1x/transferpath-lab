@@ -532,7 +532,7 @@
     {
       "url": "https://www.uml.edu/admissions/transfers/default.aspx",
       "status": 200,
-      "bytes": 27417,
+      "bytes": 27818,
       "error": null,
       "file": "uml_transfer.html"
     },
@@ -560,7 +560,7 @@
     {
       "url": "https://college.harvard.edu/admissions/apply/transfer-applicants",
       "status": 200,
-      "bytes": 413938,
+      "bytes": 413125,
       "error": null,
       "file": "harvard_transfer.html"
     },

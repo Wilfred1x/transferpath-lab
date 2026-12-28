@@ -15,4 +15,4 @@ One-page poster overview of **TransferPath Lab**: unofficial Massachusetts trans
 
 Latest synthetic benchmark scenarios in bundle: **13** (actual scheduled credits x $289/cr; pools vary from 5 to 15 courses).
 
-BHCC catalog coverage: **333** courses (250 verified prereqs, 29 verified none, 54 unverified/missing).
+BHCC catalog coverage: **333** courses (298 verified prereqs, 35 verified none, 0 unverified/missing).

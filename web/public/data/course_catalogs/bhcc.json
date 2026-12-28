@@ -277,7 +277,40 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "MAT 093",
+            "min_grade": "C"
+          },
+          {
+            "kind": "OR",
+            "children": [
+              {
+                "kind": "OR",
+                "children": [
+                  {
+                    "kind": "COURSE",
+                    "course_code": "RDG 095"
+                  },
+                  {
+                    "kind": "COURSE",
+                    "course_code": "ESL 098"
+                  },
+                  {
+                    "kind": "COURSE",
+                    "course_code": "ELL 103"
+                  }
+                ]
+              },
+              {
+                "kind": "PLACEMENT",
+                "test": "catalog_placement"
+              }
+            ]
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -294,22 +327,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13807",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13807",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14830",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13807",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14830,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "Grade of C or higher in MAT-093; and RDG-095/ENG-095 or ESL-098/ENG-095 or ELL-103; or placement.",
+        "prereq_raw": "Prerequisites Grade of C or higher in MAT-093; and RDG-095/ENG-095 or ESL-098/ENG-095 or ELL-103; or placement.",
+        "coid": 13807,
+        "catalog_title": "BIO-108 Human Biology/Lab"
       }
     },
     {
@@ -895,9 +930,23 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "MAT 281",
+            "min_grade": "C"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "CHM 201"
+          }
+        ]
       },
-      "corequisites_ast": null,
+      "corequisites_ast": {
+        "kind": "COURSE",
+        "course_code": "MAT 282"
+      },
       "availability": {
         "verification_status": "unverified",
         "terms": []
@@ -912,22 +961,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13800",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13800",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14823",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13800",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14823,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "Grade of C or higher in MAT-281 and CHM-201. MAT-282",
+        "prereq_raw": "Prerequisites Grade of C or higher in MAT-281 and CHM-201.\nPre/Corequisites MAT-282",
+        "coid": 13800,
+        "catalog_title": "BME-100 Biomedical Engineering I"
       }
     },
     {
@@ -1027,7 +1078,18 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "CHM 120"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "CHM 201",
+            "min_grade": "C"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -1044,22 +1106,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13802",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13802",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14825",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13802",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14825,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "CHM-120 or CHM-201 with a minimum grade of C",
+        "prereq_raw": "Prerequisites CHM-120 or CHM-201 with a minimum grade of C",
+        "coid": 13802,
+        "catalog_title": "CHM-121 Principles of Organic & Chemistry W/Lab"
       }
     },
     {
@@ -1507,7 +1571,19 @@
       "prerequisites_ast": {
         "kind": "TRUE"
       },
-      "corequisites_ast": null,
+      "corequisites_ast": {
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "COM 110"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "COM 171"
+          }
+        ]
+      },
       "availability": {
         "verification_status": "unverified",
         "terms": []
@@ -1522,22 +1598,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13913",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13913",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14936",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13913",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14936,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "COM-110 or COM-171",
+        "prereq_raw": "Pre/Corequisites COM-110 or COM-171",
+        "coid": 13913,
+        "catalog_title": "COM-172 Organizational Communication"
       }
     },
     {
@@ -1593,7 +1671,8 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "COM 110"
       },
       "corequisites_ast": null,
       "availability": {
@@ -1610,22 +1689,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13918",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13918",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14941",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13918",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14941,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "COM-110",
+        "prereq_raw": "Prerequisites COM-110",
+        "coid": 13918,
+        "catalog_title": "COM-211 Communication & Gender"
       }
     },
     {
@@ -1637,7 +1718,8 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "COM 110"
       },
       "corequisites_ast": null,
       "availability": {
@@ -1654,22 +1736,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13917",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13917",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14940",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13917",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14940,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "COM-110",
+        "prereq_raw": "Prerequisites COM-110",
+        "coid": 13917,
+        "catalog_title": "COM-212 Intercultural Communication"
       }
     },
     {
@@ -1857,7 +1941,8 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "COM 172"
       },
       "corequisites_ast": null,
       "availability": {
@@ -1874,22 +1959,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13916",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13916",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14939",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13916",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14939,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "COM-172",
+        "prereq_raw": "Prerequisites COM-172",
+        "coid": 13916,
+        "catalog_title": "COM-272 Strategic Communication"
       }
     },
     {
@@ -1901,7 +1988,8 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "COM 171"
       },
       "corequisites_ast": null,
       "availability": {
@@ -1918,22 +2006,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13849",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13849",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14872",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13849",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14872,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "COM-171",
+        "prereq_raw": "Prerequisites COM-171",
+        "coid": 13849,
+        "catalog_title": "COM-299 Communication Internship"
       }
     },
     {
@@ -2033,7 +2123,41 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "ENV 105"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ENV 110"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ENV 111"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ENV 113"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ENV 115"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ENV 120"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ECO 201"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ECO 202"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -2050,22 +2174,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13895",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13895",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14918",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13895",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14918,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "ENV-105 or ENV-110 or ENV-111 or ENV-113 or ENV-115 or ENV-120 or ECO-201 or ECO-202; minimum grade C",
+        "prereq_raw": "Prerequisites ENV-105 or ENV-110 or ENV-111 or ENV-113 or ENV-115 or ENV-120 or ECO-201 or ECO-202; minimum grade C",
+        "coid": 13895,
+        "catalog_title": "ECO-220 Environmental Economics"
       }
     },
     {
@@ -2385,7 +2511,21 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "ELL 101"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ELL 102"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ELL 103"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -2402,22 +2542,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13843",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13843",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14866",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13843",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14866,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "Placement into ELL-101 or ELL-102 or ELL-103",
+        "prereq_raw": "Prerequisites Placement into ELL-101 or ELL-102 or ELL-103",
+        "coid": 13843,
+        "catalog_title": "ELL-114 Integrated ELL Multi-Level"
       }
     },
     {
@@ -2957,9 +3099,14 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "ENR 260",
+        "min_grade": "C"
       },
-      "corequisites_ast": null,
+      "corequisites_ast": {
+        "kind": "COURSE",
+        "course_code": "MAT 285"
+      },
       "availability": {
         "verification_status": "unverified",
         "terms": []
@@ -2974,22 +3121,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13896",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13896",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14919",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13896",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14919,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "ENR-260, minimum grade of C MAT-285",
+        "prereq_raw": "Prerequisites ENR-260, minimum grade of C\nCorequisites MAT-285",
+        "coid": 13896,
+        "catalog_title": "ENR-267 Strength of Materials"
       }
     },
     {
@@ -3177,7 +3326,44 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "OR",
+            "children": [
+              {
+                "kind": "AND",
+                "children": [
+                  {
+                    "kind": "COURSE",
+                    "course_code": "ENG 095"
+                  },
+                  {
+                    "kind": "COURSE",
+                    "course_code": "RDG 095"
+                  }
+                ]
+              },
+              {
+                "kind": "COURSE",
+                "course_code": "ELL 103"
+              }
+            ]
+          },
+          {
+            "kind": "OR",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_code": "MAT 093"
+              },
+              {
+                "kind": "PLACEMENT",
+                "test": "catalog_placement"
+              }
+            ]
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -3194,22 +3380,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13866",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13866",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14889",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13866",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14889,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "ENG-095 and RDG-095; or ELL-103; and MAT-093 or placement equivalency",
+        "prereq_raw": "Prerequisites ENG-095 and RDG-095; or ELL-103; and MAT-093 or placement equivalency",
+        "coid": 13866,
+        "catalog_title": "ENV-112 Indigenous Perspectives on Landscapes"
       }
     },
     {
@@ -3397,7 +3585,21 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "ENV 105"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ENV 110"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ENG 111"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -3414,22 +3616,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13865",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13865",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14888",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13865",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14888,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "ENV-105 or ENV-110 or ENG-111",
+        "prereq_raw": "Prerequisites ENV-105 or ENV-110 or ENG-111",
+        "coid": 13865,
+        "catalog_title": "ENV-223 Environmental Ethics"
       }
     },
     {
@@ -3441,7 +3645,21 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "ENV 105"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ENV 110"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ENG 111"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -3458,22 +3676,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13864",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13864",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14887",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13864",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14887,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "ENV-105 or ENV-110 or ENG-111",
+        "prereq_raw": "Prerequisites ENV-105 or ENV-110 or ENG-111",
+        "coid": 13864,
+        "catalog_title": "ENV-225 Community Health and the Environment"
       }
     },
     {
@@ -4954,22 +5174,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13914",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified_none",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13914",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14937",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13914",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14937,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified_none",
+        "prerequisite_text": "None",
+        "prereq_raw": "Prerequisites None",
+        "coid": 13914,
+        "catalog_title": "KOR-101 Elementary Korean I"
       }
     },
     {
@@ -4981,7 +5203,7 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "PERMISSION"
       },
       "corequisites_ast": null,
       "availability": {
@@ -4998,22 +5220,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13915",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13915",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14938",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13915",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14938,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "KOR-101 with a grade of C or better, or permission of instructor",
+        "prereq_raw": "Prerequisites KOR-101 with a grade of C or better, or permission of instructor",
+        "coid": 13915,
+        "catalog_title": "KOR-102 Elementary Korean II"
       }
     },
     {
@@ -6888,7 +7112,44 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "AND",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_code": "ESL 088"
+              },
+              {
+                "kind": "COURSE",
+                "course_code": "ESL 089"
+              }
+            ]
+          },
+          {
+            "kind": "AND",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_code": "RDG 090"
+              },
+              {
+                "kind": "COURSE",
+                "course_code": "ENG 090"
+              }
+            ]
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ELL 101",
+            "min_grade": "C"
+          },
+          {
+            "kind": "PLACEMENT",
+            "test": "catalog_placement"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -6905,22 +7166,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13872",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13872",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14895",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13872",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14895,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "ESL-088 and ESL-089; or RDG-090 and ENG-090; or ELL-101; minimum grade C; or exemption by placement testing.",
+        "prereq_raw": "Prerequisites ESL-088 and ESL-089; or RDG-090 and ENG-090; or ELL-101; minimum grade C; or exemption by placement testing.",
+        "coid": 13872,
+        "catalog_title": "MUS-103 Introduction to Music Theory"
       }
     },
     {
@@ -7020,7 +7283,7 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "PERMISSION"
       },
       "corequisites_ast": null,
       "availability": {
@@ -7037,22 +7300,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13897",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13897",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14920",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13897",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14920,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "Instructor permission upon completion of audition",
+        "prereq_raw": "Prerequisites Instructor permission upon completion of audition",
+        "coid": 13897,
+        "catalog_title": "MUS-110 Chamber Music Ensemble"
       }
     },
     {
@@ -7196,7 +7461,7 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "PERMISSION"
       },
       "corequisites_ast": null,
       "availability": {
@@ -7213,22 +7478,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13900",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13900",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14923",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13900",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14923,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "Instructor permission upon completion of audition",
+        "prereq_raw": "Prerequisites Instructor permission upon completion of audition",
+        "coid": 13900,
+        "catalog_title": "MUS-125 Latin Music Ensemble"
       }
     },
     {
@@ -7240,7 +7507,7 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "PERMISSION"
       },
       "corequisites_ast": null,
       "availability": {
@@ -7257,22 +7524,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13898",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13898",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14921",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13898",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14921,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "Instructor permission upon completion of audition",
+        "prereq_raw": "Prerequisites Instructor permission upon completion of audition",
+        "coid": 13898,
+        "catalog_title": "MUS-128 Songwriting Ensemble"
       }
     },
     {
@@ -7328,7 +7597,28 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "AND",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_code": "ENG 090",
+                "min_grade": "C"
+              },
+              {
+                "kind": "COURSE",
+                "course_code": "RDG 090"
+              }
+            ]
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ELL 101",
+            "min_grade": "C"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -7345,22 +7635,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13839",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13839",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14862",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13839",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14862,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "A grade of C or higher in ENG-090 and RDG-090; or a grade of C or higher in ELL-101",
+        "prereq_raw": "Prerequisites A grade of C or higher in ENG-090 and RDG-090; or a grade of C or higher in ELL-101",
+        "coid": 13839,
+        "catalog_title": "MUS-137 Hip-Hop History: Music, Culture, Resistance"
       }
     },
     {
@@ -7416,7 +7708,44 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "AND",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_code": "ESL 088",
+                "min_grade": "C"
+              },
+              {
+                "kind": "COURSE",
+                "course_code": "ESL 089"
+              }
+            ]
+          },
+          {
+            "kind": "AND",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_code": "RDG 090"
+              },
+              {
+                "kind": "COURSE",
+                "course_code": "ENG 090"
+              }
+            ]
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ELL 101"
+          },
+          {
+            "kind": "PLACEMENT",
+            "test": "catalog_placement"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -7433,22 +7762,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13854",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13854",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14877",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13854",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14877,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "Grade of C or higher ESL-088 and ESL-089; or RDG-090 and ENG-090; or ELL-101; or placement",
+        "prereq_raw": "Prerequisites Grade of C or higher ESL-088 and ESL-089; or RDG-090 and ENG-090; or ELL-101; or placement",
+        "coid": 13854,
+        "catalog_title": "MUS-144 Global Musical Traditions"
       }
     },
     {
@@ -7477,22 +7808,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13855",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified_none",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13855",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14878",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13855",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14878,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified_none",
+        "prerequisite_text": "None",
+        "prereq_raw": "Prerequisites None",
+        "coid": 13855,
+        "catalog_title": "MUS-151 Beginning Piano"
       }
     },
     {
@@ -7565,22 +7898,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13899",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified_none",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13899",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14922",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13899",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14922,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified_none",
+        "prerequisite_text": "None",
+        "prereq_raw": "Prerequisites None",
+        "coid": 13899,
+        "catalog_title": "MUS-170 Music Production Analysis"
       }
     },
     {
@@ -7636,7 +7971,8 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "MUS 171"
       },
       "corequisites_ast": null,
       "availability": {
@@ -7653,22 +7989,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13902",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13902",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14925",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13902",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14925,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "MUS-171",
+        "prereq_raw": "Prerequisites MUS-171",
+        "coid": 13902,
+        "catalog_title": "MUS-173 Computer Music and Programming"
       }
     },
     {
@@ -7680,7 +8018,8 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "MUS 171"
       },
       "corequisites_ast": null,
       "availability": {
@@ -7697,22 +8036,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13901",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13901",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14924",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13901",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14924,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "MUS-171",
+        "prereq_raw": "Prerequisites MUS-171",
+        "coid": 13901,
+        "catalog_title": "MUS-175 Audio Recording I"
       }
     },
     {
@@ -7724,7 +8065,8 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "MUS 171"
       },
       "corequisites_ast": null,
       "availability": {
@@ -7741,22 +8083,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13903",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13903",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14926",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13903",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14926,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "MUS-171",
+        "prereq_raw": "Prerequisites MUS-171",
+        "coid": 13903,
+        "catalog_title": "MUS-177 Live Sound"
       }
     },
     {
@@ -8384,7 +8728,18 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "MUS 103",
+            "min_grade": "C"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ENG 111"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -8401,22 +8756,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13873",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13873",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14896",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13873",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14896,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "MUS-103; minimum grade C, or exemption by placement examination. Successfully complete ENG-111.",
+        "prereq_raw": "Prerequisites MUS-103; minimum grade C, or exemption by placement examination. Successfully complete ENG-111.",
+        "coid": 13873,
+        "catalog_title": "MUS-233 Music History I"
       }
     },
     {
@@ -8428,7 +8785,18 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "MUS 103",
+            "min_grade": "C"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ENG 111"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -8445,22 +8813,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13874",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13874",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14897",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13874",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14897,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "MUS-103; minimum grade C, or exemption by placement examination. Successfully complete ENG-111.",
+        "prereq_raw": "Prerequisites MUS-103; minimum grade C, or exemption by placement examination. Successfully complete ENG-111.",
+        "coid": 13874,
+        "catalog_title": "MUS-234 Music History II"
       }
     },
     {
@@ -8472,7 +8842,17 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "MUS 171"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "MUS 173"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -8489,22 +8869,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13906",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13906",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14929",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13906",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14929,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "MUS-171 and MUS-173",
+        "prereq_raw": "Prerequisites MUS-171 and MUS-173",
+        "coid": 13906,
+        "catalog_title": "MUS-274 Sound for Picture and Sound Design"
       }
     },
     {
@@ -8516,7 +8898,8 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "MUS 175"
       },
       "corequisites_ast": null,
       "availability": {
@@ -8533,22 +8916,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13904",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13904",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14927",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13904",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14927,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "MUS-175",
+        "prereq_raw": "Prerequisites MUS-175",
+        "coid": 13904,
+        "catalog_title": "MUS-275 Audio Recording II"
       }
     },
     {
@@ -8560,7 +8945,17 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "MUS 170"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "MUS 171"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -8577,22 +8972,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13905",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13905",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14928",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13905",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14928,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "MUS-170 and MUS-171",
+        "prereq_raw": "Prerequisites MUS-170 and MUS-171",
+        "coid": 13905,
+        "catalog_title": "MUS-278 Mixing"
       }
     },
     {
@@ -8604,7 +9001,7 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "PERMISSION"
       },
       "corequisites_ast": null,
       "availability": {
@@ -8621,22 +9018,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13907",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13907",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14930",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13907",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14930,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "18 credits from core requirements for certificate",
+        "prereq_raw": "Prerequisites 18 credits from core requirements for certificate",
+        "coid": 13907,
+        "catalog_title": "MUS-279 Capstone Project in Music Technology"
       }
     },
     {
@@ -8648,7 +9047,7 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "PERMISSION"
       },
       "corequisites_ast": null,
       "availability": {
@@ -8665,22 +9064,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13908",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13908",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14931",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13908",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14931,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "MUS-180 and 15 additional credits from core requirements for certificate",
+        "prereq_raw": "Prerequisites MUS-180 and 15 additional credits from core requirements for certificate",
+        "coid": 13908,
+        "catalog_title": "MUS-289 Music Technology Internship"
       }
     },
     {
@@ -9498,7 +9899,7 @@
         "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
         "publication_date": null,
         "retrieval_date": "2026-12-27",
-        "catalog_year": "2026-2027",
+        "catalog_year": null,
         "effective_date": null,
         "record_version": "1.1.3",
         "verification_status": "partial",
@@ -9547,7 +9948,7 @@
         "source_url": "https://www.mass.edu/masstransfer/a2b/mapped/biology_umboston.asp?from=3&ccprog=Liberal+Arts+(AA)",
         "publication_date": null,
         "retrieval_date": "2026-12-27",
-        "catalog_year": "2026-2027",
+        "catalog_year": null,
         "effective_date": null,
         "record_version": "1.1.3",
         "verification_status": "partial",
@@ -10740,22 +11141,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13858",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified_none",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13858",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14881",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13858",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14881,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified_none",
+        "prerequisite_text": "None",
+        "prereq_raw": "Prerequisites None",
+        "coid": 13858,
+        "catalog_title": "SCI-105 Introduction to Artificial Intelligence (AI)"
       }
     },
     {
@@ -11647,7 +12050,30 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "ELL 101"
+          },
+          {
+            "kind": "AND",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_code": "RDG 090"
+              },
+              {
+                "kind": "COURSE",
+                "course_code": "ENG 090"
+              }
+            ]
+          },
+          {
+            "kind": "PLACEMENT",
+            "test": "catalog_placement"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -11664,22 +12090,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13878",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13878",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14901",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13878",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14901,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "ELL-101; or RDG-090 and ENG-090; or exemption by placement testing, minimum grade C.",
+        "prereq_raw": "Prerequisites ELL-101; or RDG-090 and ENG-090; or exemption by placement testing, minimum grade C.",
+        "coid": 13878,
+        "catalog_title": "THR-101 Introduction to Theatre"
       }
     },
     {
@@ -11691,7 +12119,30 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "ELL 103"
+          },
+          {
+            "kind": "AND",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_code": "RDG 095"
+              },
+              {
+                "kind": "COURSE",
+                "course_code": "ENG 095"
+              }
+            ]
+          },
+          {
+            "kind": "PLACEMENT",
+            "test": "catalog_placement"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -11708,22 +12159,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13880",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13880",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14903",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13880",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14903,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "ELL-103; or RDG-095 and ENG-095; or exemption by placement testing; minimum grade C.",
+        "prereq_raw": "Prerequisites ELL-103; or RDG-095 and ENG-095; or exemption by placement testing; minimum grade C.",
+        "coid": 13880,
+        "catalog_title": "THR-110 Directing"
       }
     },
     {
@@ -11796,22 +12249,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13879",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified_none",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13879",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14902",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13879",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14902,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified_none",
+        "prerequisite_text": "None",
+        "prereq_raw": "Prerequisites None",
+        "coid": 13879,
+        "catalog_title": "THR-130 Introduction to Performance"
       }
     },
     {
@@ -11823,7 +12278,30 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "ELL 101"
+          },
+          {
+            "kind": "AND",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_code": "RDG 090"
+              },
+              {
+                "kind": "COURSE",
+                "course_code": "ENG 090"
+              }
+            ]
+          },
+          {
+            "kind": "PLACEMENT",
+            "test": "catalog_placement"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -11840,22 +12318,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13881",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13881",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14904",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13881",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14904,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "ELL-101; or RDG-090 and ENG-090; or exemption by placement testing, minimum grade C.",
+        "prereq_raw": "Prerequisites ELL-101; or RDG-090 and ENG-090; or exemption by placement testing, minimum grade C.",
+        "coid": 13881,
+        "catalog_title": "THR-131 Acting for Theatre I"
       }
     },
     {
@@ -11867,9 +12347,44 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "OR",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_code": "ELL 103"
+              },
+              {
+                "kind": "AND",
+                "children": [
+                  {
+                    "kind": "COURSE",
+                    "course_code": "RDG 095"
+                  },
+                  {
+                    "kind": "COURSE",
+                    "course_code": "ENG 095"
+                  }
+                ]
+              },
+              {
+                "kind": "PLACEMENT",
+                "test": "catalog_placement"
+              }
+            ]
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "THR 131"
+          }
+        ]
       },
-      "corequisites_ast": null,
+      "corequisites_ast": {
+        "kind": "COURSE",
+        "course_code": "THR 101"
+      },
       "availability": {
         "verification_status": "unverified",
         "terms": []
@@ -11884,22 +12399,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13882",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13882",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14905",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13882",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14905,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "ELL-103; or RDG-095 and ENG-095; or exemption by placement testing, minimum grade C; and THR-131 THR-101",
+        "prereq_raw": "Prerequisites ELL-103; or RDG-095 and ENG-095; or exemption by placement testing, minimum grade C; and THR-131\nPre/Corequisites THR-101",
+        "coid": 13882,
+        "catalog_title": "THR-132 Acting for Theatre II"
       }
     },
     {
@@ -11911,7 +12428,30 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "ELL 101"
+          },
+          {
+            "kind": "AND",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_code": "RDG 090"
+              },
+              {
+                "kind": "COURSE",
+                "course_code": "ENG 090"
+              }
+            ]
+          },
+          {
+            "kind": "PLACEMENT",
+            "test": "catalog_placement"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -11928,22 +12468,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13883",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13883",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14906",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13883",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14906,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "ELL-101; or RDG-090 and ENG-090; or exemption by placement testing, minimum grade C.",
+        "prereq_raw": "Prerequisites ELL-101; or RDG-090 and ENG-090; or exemption by placement testing, minimum grade C.",
+        "coid": 13883,
+        "catalog_title": "THR-140 Improvisation"
       }
     },
     {
@@ -11955,7 +12497,8 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "THR 131"
       },
       "corequisites_ast": null,
       "availability": {
@@ -11972,22 +12515,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13884",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13884",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14907",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13884",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14907,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "THR-131",
+        "prereq_raw": "Prerequisites THR-131",
+        "coid": 13884,
+        "catalog_title": "THR-142 Voice & Speech"
       }
     },
     {
@@ -11999,7 +12544,8 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "THR 131"
       },
       "corequisites_ast": null,
       "availability": {
@@ -12016,22 +12562,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13886",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13886",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14909",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13886",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14909,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "THR-131",
+        "prereq_raw": "Prerequisites THR-131",
+        "coid": 13886,
+        "catalog_title": "THR-146 Movement for the Actor"
       }
     },
     {
@@ -12060,22 +12608,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13887",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified_none",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13887",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14910",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13887",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14910,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified_none",
+        "prerequisite_text": "None",
+        "prereq_raw": "Prerequisites None",
+        "coid": 13887,
+        "catalog_title": "THR-150 Introduction to Stagecraft"
       }
     },
     {
@@ -12087,9 +12637,13 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "THR 101"
       },
-      "corequisites_ast": null,
+      "corequisites_ast": {
+        "kind": "COURSE",
+        "course_code": "THR 150"
+      },
       "availability": {
         "verification_status": "unverified",
         "terms": []
@@ -12104,22 +12658,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13885",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13885",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14908",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13885",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14908,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "THR-101 THR-150",
+        "prereq_raw": "Prerequisites THR-101\nPre/Corequisites THR-150",
+        "coid": 13885,
+        "catalog_title": "THR-181 Theatre Practicum I"
       }
     },
     {
@@ -12131,7 +12687,8 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "THR 282"
       },
       "corequisites_ast": null,
       "availability": {
@@ -12148,22 +12705,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13891",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13891",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14914",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13891",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14914,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "THR-282",
+        "prereq_raw": "Prerequisites THR-282",
+        "coid": 13891,
+        "catalog_title": "THR-195 The Business of Theatre"
       }
     },
     {
@@ -12175,7 +12734,17 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "THR 101"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ENG 111"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -12192,22 +12761,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13889",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13889",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14912",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13889",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14912,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "THR-101 and ENG-111",
+        "prereq_raw": "Prerequisites THR-101 and ENG-111",
+        "coid": 13889,
+        "catalog_title": "THR-201 Theatre History I"
       }
     },
     {
@@ -12219,7 +12790,17 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "AND",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "THR 101"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ENG 111"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -12236,22 +12817,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13890",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13890",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14913",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13890",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14913,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "THR-101 and ENG-111",
+        "prereq_raw": "Prerequisites THR-101 and ENG-111",
+        "coid": 13890,
+        "catalog_title": "THR-202 Theatre History II"
       }
     },
     {
@@ -12263,7 +12846,8 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "THR 132"
       },
       "corequisites_ast": null,
       "availability": {
@@ -12280,22 +12864,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13888",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13888",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14911",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13888",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14911,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "THR-132",
+        "prereq_raw": "Prerequisites THR-132",
+        "coid": 13888,
+        "catalog_title": "THR-235 Acting for the Camera"
       }
     },
     {
@@ -12307,7 +12893,8 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "THR 181"
       },
       "corequisites_ast": null,
       "availability": {
@@ -12324,22 +12911,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13892",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13892",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14915",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13892",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14915,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "THR-181",
+        "prereq_raw": "Prerequisites THR-181",
+        "coid": 13892,
+        "catalog_title": "THR-282 Theatre Practicum II"
       }
     },
     {
@@ -12351,7 +12940,8 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "THR 282"
       },
       "corequisites_ast": null,
       "availability": {
@@ -12368,22 +12958,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13893",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13893",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14916",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13893",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14916,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "THR-282",
+        "prereq_raw": "Prerequisites THR-282",
+        "coid": 13893,
+        "catalog_title": "THR-283 Theatre Practicum III"
       }
     },
     {
@@ -12395,7 +12987,8 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "COURSE",
+        "course_code": "THR 282"
       },
       "corequisites_ast": null,
       "availability": {
@@ -12412,22 +13005,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13894",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13894",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14917",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13894",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14917,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "THR-282",
+        "prereq_raw": "Prerequisites THR-282",
+        "coid": 13894,
+        "catalog_title": "THR-299 Theatre Internship"
       }
     },
     {
@@ -12439,7 +13034,26 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "ENG 095"
+          },
+          {
+            "kind": "AND",
+            "children": [
+              {
+                "kind": "COURSE",
+                "course_code": "ELL 103"
+              },
+              {
+                "kind": "COURSE",
+                "course_code": "MAT 093"
+              }
+            ]
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -12456,22 +13070,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13826",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13826",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14849",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13826",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14849,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "ENG-095 or ELL-103, and MAT-093 or higher.",
+        "prereq_raw": "Prerequisites ENG-095 or ELL-103, and MAT-093 or higher.",
+        "coid": 13826,
+        "catalog_title": "VMA-100 Cultures and Careers in Visual Art"
       }
     },
     {
@@ -12703,7 +13319,17 @@
       "college_level": true,
       "developmental": false,
       "prerequisites_ast": {
-        "kind": "TRUE"
+        "kind": "OR",
+        "children": [
+          {
+            "kind": "COURSE",
+            "course_code": "ENG 095"
+          },
+          {
+            "kind": "COURSE",
+            "course_code": "ELL 103"
+          }
+        ]
       },
       "corequisites_ast": null,
       "availability": {
@@ -12720,22 +13346,24 @@
         "record_version": "1.1.3",
         "verification_status": "verified",
         "known_limitations": [
-          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page.",
-          "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+          "Course title and credit hours from MassTransfer Gen Ed eligible course list for BHCC (inst=3); prerequisites and full catalog metadata not listed on this page."
         ],
-        "collection_method": "automated_http_fetch"
+        "collection_method": "automated_http_fetch",
+        "catalog_prerequisite_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13877",
+        "catalog_prerequisite_retrieval_date": "2026-12-28"
       },
-      "prerequisite_status": "unverified_missing",
-      "prerequisite_verification_source_url": null,
+      "prerequisite_status": "verified",
+      "prerequisite_verification_source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13877",
       "prerequisite_catalog_verification": {
-        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=14900",
+        "source_url": "https://catalog.bhcc.edu/preview_course_nopop.php?catoid=15&coid=13877",
         "retrieved_at": "2026-12-28",
         "catalog_version": "2026-2027",
         "catalog_home": "https://catalog.bhcc.edu/",
-        "verification_status": "unverified_missing",
-        "prerequisite_text": null,
-        "coid": 14900,
-        "catalog_match_note": "Official catalog COID in 14800+ stub range without verifiable course page body in this release; marked unverified_missing until a non-rate-limited index fetch resolves the real COID."
+        "verification_status": "verified",
+        "prerequisite_text": "ENG-095 or ELL-103",
+        "prereq_raw": "Prerequisites ENG-095 or ELL-103",
+        "coid": 13877,
+        "catalog_title": "VMA-107 Anime: Themes, History, Fans"
       }
     },
     {
@@ -14674,6 +15302,5 @@
         "coid": 13767
       }
     }
-  ],
-  "prerequisite_status_notice": "unverified_missing means prerequisite data was not fetched from catalog.bhcc.edu; do not treat as having no prerequisites."
+  ]
 }

@@ -32,7 +32,7 @@ make pipeline    # acquire, validate, tests, literature, benchmarks, publication
 ```
 
 Publications: `make publications` → `paper/output/` and `web/public/publications/`.  
-**Release:** v1.3.4 — stub COID courses marked unverified_missing, pathway mismatch one-click fixes, publications synced to 10/13 comparable benchmarks (see `CHANGELOG.md`).  
+**Release:** v1.3.5 — full BHCC 2026–2027 prerequisite verification (333/333 catalog URLs; 298 verified, 35 verified_none), publications and benchmarks synced (see `CHANGELOG.md`).  
 Audit: see `AUDIT_REPORT.md` (**v1.0.1** institutional accuracy remediation).
 
 ## Citation

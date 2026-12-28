@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.5] - 2026-12-28
+
+### Catalog verification (100% coverage)
+- Applied official **2026–2027** BHCC catalog (`catoid=15`) prerequisite/corequisite records for all **54** previously `unverified_missing` courses with real COIDs **13800–13918** (no stub `14800+` IDs remain).
+- **After:** **298** `verified`, **35** `verified_none`, **0** `unverified_missing` (**333/333**). Each row includes `prerequisite_verification_source_url`, `prereq_raw`, and AST edges parsed via `engine/catalog_prerequisite_parser.py`.
+- Expanded parser for BHCC prose (`; or` / `; and`, trailing minimum-grade qualifiers, certificate credit gates as `PERMISSION`, grade “or higher” masking).
+
+### Data and publications
+- Regenerated validation report, benchmarks (**6/13** pairwise comparable scenarios after stricter prereq graph), six PDFs + Markdown briefs, and synced `web/public/data/` and `web/public/publications/`.
+
+AI-assisted tools were used during project development, including programming, debugging, statistical implementation, cross-checking numerical results, and document preparation.
+
 ## [1.3.4] - 2026-12-28
 
 ### Catalog integrity (stub COIDs)

@@ -5,7 +5,7 @@ async function noHorizontalOverflow(page: import('@playwright/test').Page) {
   expect(overflow).toBe(true)
 }
 
-test.describe('TransferPath Lab v1.3.4 smoke', () => {
+test.describe('TransferPath Lab v1.3.5 smoke', () => {
   test('root URL lands on Overview dashboard', async ({ page }) => {
     await page.goto('/#/')
     await expect(page.getByRole('heading', { name: /Overview/i })).toBeVisible()

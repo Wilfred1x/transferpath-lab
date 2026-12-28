@@ -11,6 +11,17 @@ MIN_GRADE_RE = re.compile(
     r"(?:minimum|min\.?)\s+grade\s+(?:of\s+)?([A-F][+-]?)|grade\s+of\s+([A-F][+-]?)\s+or\s+higher",
     re.I,
 )
+_GRADE_OR_PLACEHOLDER = "\u0001"
+
+
+def _mask_grade_or_phrases(text: str) -> str:
+    text = re.sub(r"\bor\s+higher\b", f"{_GRADE_OR_PLACEHOLDER}or higher", text, flags=re.I)
+    text = re.sub(r"\bor\s+better\b", f"{_GRADE_OR_PLACEHOLDER}or better", text, flags=re.I)
+    return text
+
+
+def _unmask_grade_or_phrases(text: str) -> str:
+    return text.replace(_GRADE_OR_PLACEHOLDER, "")
 
 
 def _clean_text(raw: str) -> str:
@@ -44,9 +55,65 @@ def _course_node(code: str, text: str) -> dict[str, Any]:
     return node
 
 
+def _normalize_prereq_prose(text: str) -> str:
+    """Strip trailing catalog grade qualifiers that are not separate requirement clauses."""
+    text = _clean_text(text)
+    text = re.sub(r";\s*minimum\s+grade\s+[A-F][+-]?\.?$", "", text, flags=re.I)
+    text = re.sub(r",\s*minimum\s+grade\s+[A-F][+-]?\.?$", "", text, flags=re.I)
+    return text.strip()
+
+
 def _split_and_clauses(text: str) -> list[str]:
     parts = re.split(r"\s*;\s*|\s+and\s+", text, flags=re.I)
     return [p.strip() for p in parts if p.strip()]
+
+
+def _parse_conjunction_segment(segment: str) -> dict[str, Any] | None:
+    segment = _clean_text(segment)
+    if re.search(r"\s+and\s+", segment, re.I) and CODE_RE.search(segment):
+        codes = CODE_RE.findall(segment)
+        if len(codes) >= 2 and not re.search(r";\s*or\s+", segment, re.I):
+            pieces = re.split(r"\s+and\s+", segment, flags=re.I)
+            nodes: list[dict[str, Any]] = []
+            for piece in pieces:
+                node = _parse_or_clause(piece)
+                if node is None:
+                    return None
+                if node.get("kind") != "TRUE":
+                    nodes.append(node)
+            if len(nodes) == 1:
+                return nodes[0]
+            if nodes:
+                return {"kind": "AND", "children": nodes}
+    return _parse_or_clause(segment)
+
+
+def _parse_or_group(text: str) -> dict[str, Any] | None:
+    text = _unmask_grade_or_phrases(_clean_text(text))
+    if not text:
+        return None
+    masked = _mask_grade_or_phrases(text)
+    if re.search(r";\s*or\s+", masked, re.I):
+        segments = [_unmask_grade_or_phrases(s) for s in re.split(r";\s*or\s+", masked, flags=re.I)]
+    elif re.search(r"\s+or\s+", masked, re.I) and len(CODE_RE.findall(text)) > 1:
+        segments = [_unmask_grade_or_phrases(s) for s in re.split(r"\s+or\s+", masked, flags=re.I)]
+    else:
+        segments = [text]
+    children: list[dict[str, Any]] = []
+    for seg in segments:
+        seg = seg.strip()
+        if not seg:
+            continue
+        node = _parse_conjunction_segment(seg)
+        if node is None:
+            return None
+        if node.get("kind") != "TRUE":
+            children.append(node)
+    if not children:
+        return {"kind": "TRUE"}
+    if len(children) == 1:
+        return children[0]
+    return {"kind": "OR", "children": children}
 
 
 def _parse_or_clause(clause: str) -> dict[str, Any] | None:
@@ -62,13 +129,16 @@ def _parse_or_clause(clause: str) -> dict[str, Any] | None:
         return {"kind": "PLACEMENT", "test": "catalog_placement"}
     if re.search(r"\bpermission\b", lowered):
         return {"kind": "PERMISSION"}
+    if re.search(r"\bcredits?\s+from\s+core\s+requirements", lowered):
+        return {"kind": "PERMISSION"}
 
     codes = CODE_RE.findall(clause)
     if not codes:
         return None
 
-    or_parts = re.split(r"\s+or\s+", clause, flags=re.I)
-    or_segments = [p.strip() for p in or_parts if p.strip()]
+    masked_clause = _mask_grade_or_phrases(clause)
+    or_parts = re.split(r"\s+or\s+", masked_clause, flags=re.I)
+    or_segments = [_unmask_grade_or_phrases(p.strip()) for p in or_parts if p.strip()]
     if len(or_segments) > 1:
         children: list[dict[str, Any]] = []
         for seg in or_segments:
@@ -99,14 +169,21 @@ def parse_prerequisite_text(text: str | None) -> dict[str, Any] | None:
     if lowered in {"none", "none.", "n/a", "not applicable"} or re.search(r"\bno\s+prerequisites?\b", lowered):
         return {"kind": "TRUE"}
 
-    and_clauses = _split_and_clauses(cleaned)
-    nodes: list[dict[str, Any]] = []
-    for clause in and_clauses:
-        node = _parse_or_clause(clause)
+    cleaned = _normalize_prereq_prose(cleaned)
+    if re.search(r";\s+and\s+", cleaned, re.I) or re.search(r";\s*or\s+", cleaned, re.I):
+        and_clauses = re.split(r"\s*;\s+and\s+", cleaned, flags=re.I)
+        nodes: list[dict[str, Any]] = []
+        for clause in and_clauses:
+            node = _parse_or_group(clause)
+            if node is None:
+                return None
+            if node.get("kind") != "TRUE":
+                nodes.append(node)
+    else:
+        node = _parse_or_group(cleaned)
         if node is None:
             return None
-        if node.get("kind") != "TRUE":
-            nodes.append(node)
+        nodes = [] if node.get("kind") == "TRUE" else [node]
 
     if not nodes:
         return {"kind": "TRUE"}

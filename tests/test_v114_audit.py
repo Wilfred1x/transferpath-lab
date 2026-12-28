@@ -124,16 +124,17 @@ def test_benchmark_costs_use_actual_scheduled_credits() -> None:
 
     ft = rows["syn-full-time"]
     pt = rows["syn-part-time"]
-    # After fixing MAT 281 to require MAT 197 (min grade C), baseline stops at 15 cr (infeasible -> None cost)
-    # while advanced schedules all 19 cr for both full-time and part-time at $289/cr = $5,491.
+    # v1.3.5: full prerequisite graph on business pathway pool leaves 15/19 cr schedulable; both schedulers infeasible.
     assert ft["baseline_feasible"] is False
     assert pt["baseline_feasible"] is False
+    assert ft["advanced_feasible"] is False
+    assert pt["advanced_feasible"] is False
     assert ft["baseline_cost_usd"] is None
     assert pt["baseline_cost_usd"] is None
-    assert ft["advanced_scheduled_credits"] == 19
-    assert pt["advanced_scheduled_credits"] == 19
-    assert ft["advanced_cost_usd"] == 5491.0
-    assert pt["advanced_cost_usd"] == 5491.0
+    assert ft["advanced_scheduled_credits"] == 15
+    assert pt["advanced_scheduled_credits"] == 15
+    assert ft["advanced_cost_usd"] is None
+    assert pt["advanced_cost_usd"] is None
 
 
 def test_bhcc_catalog_coverage_and_mat281_verified() -> None:
@@ -147,9 +148,9 @@ def test_bhcc_catalog_coverage_and_mat281_verified() -> None:
         by_status[st] = by_status.get(st, 0) + 1
         if c.get("developmental"):
             dev += 1
-    assert by_status.get("verified") == 250
-    assert by_status.get("verified_none") == 29
-    assert by_status.get("unverified_missing", 0) == 54
+    assert by_status.get("verified") == 298
+    assert by_status.get("verified_none") == 35
+    assert by_status.get("unverified_missing", 0) == 0
     assert dev == 2
 
     mat281 = next(c for c in courses if c.get("code") == "MAT 281")

@@ -1,4 +1,4 @@
-"""Regression tests for TransferPath Lab v1.3.3 stabilization release."""
+"""Regression tests for TransferPath Lab v1.3.3+ stabilization release."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from engine.catalog_prerequisite_parser import parse_prerequisite_text
+from engine.prerequisite_status import annotate_catalog
 from engine.scheduler import schedule_courses
 from scripts.verify_bhcc_prerequisites import classify_page, page_content_score
 
@@ -46,16 +47,18 @@ def test_scheduler_seeds_completed_and_respects_credit_cap() -> None:
     assert not result.get("feasible") or all(t["credits"] <= 8 for t in result["terms"])
 
 
-def test_stub_coid_courses_marked_unverified_missing() -> None:
+def test_bhcc_catalog_fully_verified_v135() -> None:
     catalog = json.loads((ROOT / "data" / "course_catalogs" / "bhcc.json").read_text())
+    counts = annotate_catalog(catalog)
+    assert len(catalog["courses"]) == 333
+    assert counts == {"verified": 298, "verified_none": 35, "unverified_missing": 0}
     stubs = [
         c
         for c in catalog["courses"]
         if int((c.get("prerequisite_catalog_verification") or {}).get("coid") or 0) >= 14800
-        and c["id"] not in ("bhcc:PHY251", "bhcc:PHY252")
     ]
-    assert len(stubs) == 54
-    assert all(c.get("prerequisite_status") == "unverified_missing" for c in stubs)
+    assert stubs == []
+    assert all(c.get("prerequisite_status") != "unverified_missing" for c in catalog["courses"])
 
 
 def test_phy251_not_verified_none_in_catalog() -> None:
@@ -67,3 +70,38 @@ def test_phy251_not_verified_none_in_catalog() -> None:
     if status == "verified":
         ast = phy.get("prerequisites_ast") or {}
         assert ast.get("kind") != "TRUE" or phy.get("prerequisite_status") == "verified_none"
+    assert phy["prerequisite_catalog_verification"]["coid"] == 13835
+
+
+def test_verified_batch_spot_checks() -> None:
+    catalog = json.loads((ROOT / "data" / "course_catalogs" / "bhcc.json").read_text())
+    by_code = {c["code"]: c for c in catalog["courses"]}
+
+    bme = by_code["BME 100"]
+    assert bme["prerequisite_catalog_verification"]["coid"] == 13800
+    assert bme["corequisites_ast"] == {"kind": "COURSE", "course_code": "MAT 282"}
+    assert bme["prerequisites_ast"]["kind"] == "AND"
+
+    chm = by_code["CHM 121"]
+    assert chm["prerequisites_ast"]["kind"] == "OR"
+    assert chm["prerequisite_catalog_verification"]["coid"] == 13802
+
+    enr = by_code["ENR 267"]
+    assert enr["prerequisites_ast"] == {
+        "kind": "COURSE",
+        "course_code": "ENR 260",
+        "min_grade": "C",
+    }
+    assert enr["corequisites_ast"] == {"kind": "COURSE", "course_code": "MAT 285"}
+
+    eco = by_code["ECO 220"]
+    assert eco["prerequisites_ast"]["kind"] == "OR"
+    assert len(eco["prerequisites_ast"]["children"]) == 8
+
+    kor = by_code["KOR 101"]
+    assert kor["prerequisite_status"] == "verified_none"
+    assert kor["prerequisites_ast"] == {"kind": "TRUE"}
+
+    phy252 = by_code["PHY 252"]
+    assert phy252["prerequisite_status"] == "verified"
+    assert phy252["prerequisite_catalog_verification"]["coid"] == 13836

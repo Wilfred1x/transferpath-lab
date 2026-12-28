@@ -15,4 +15,4 @@ This working paper connects transfer credit loss and advising frictions (see ver
 
 ## Methods & Coverage Disclosures
 
-Data acquisition from public pages with full provenance; dual Python/TypeScript engines; MILP scheduling where SciPy is available; GitHub Pages deployment without a backend. Current BHCC catalog includes 333 courses; 54 (16.2%) have unverified/missing prerequisite metadata. Missing university tuition is preserved as null (never coerced to $0). Benchmark tuition uses actual scheduled credits rather than fixed 12-credit term assumptions.
+Data acquisition from public pages with full provenance; dual Python/TypeScript engines; MILP scheduling where SciPy is available; GitHub Pages deployment without a backend. Current BHCC catalog includes 333 courses; 0 (0.0%) have unverified/missing prerequisite metadata. Missing university tuition is preserved as null (never coerced to $0). Benchmark tuition uses actual scheduled credits rather than fixed 12-credit term assumptions.
